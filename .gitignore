@@ -1,0 +1,17 @@
+/api/config.local.php
+/installed.lock
+/logs/
+/uploads/
+/node_modules/
+/bin/
+.env*
+.DS_Store
+._*
+*.log
+*.pem
+*.key
+*.bak
+*.dump
+*.zip
+/config/ai/*local*
+__pycache__/

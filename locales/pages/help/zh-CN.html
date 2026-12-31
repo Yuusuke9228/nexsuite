@@ -1,0 +1,1000 @@
+<div class="container-fluid mt-3 mb-5">
+<div class="row g-3">
+<aside class="col-lg-3">
+<div class="card help-sidebar-card">
+<div class="card-header">帮助搜索</div>
+<div class="card-body">
+<input class="form-control mb-3" id="help-search" placeholder="按功能名称/操作搜索"/>
+<div class="small text-muted mb-2">菜单</div>
+<nav class="help-tree" id="help-tree">
+<details class="help-group" open="">
+<summary>介绍</summary>
+<ul>
+<li><a data-search="最快启动 简介 初始设置 路线图" href="#help-start">最短起始时间</a></li>
+<li><a data-search="登录 新注册 权限管理员 编辑者 查看者" href="#help-login">登录和权限</a></li>
+<li><a data-search="权限列表 用户 组织 工作类型 管理员 编辑者 查看者 系统设置" href="#help-role-matrix">权限列表</a></li>
+<li><a data-search="屏幕配置 菜单导航" href="#help-screen">屏幕配置</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>人工管理</summary>
+<ul>
+<li><a data-search="手动列表过滤器搜索标签规划表" href="#help-project-list">列表和搜索</a></li>
+<li><a data-search="创建新手册保存草稿" href="#help-project-create">创造新的</a></li>
+<li><a data-search="编辑 更新 详细说明 状态 批准 分享" href="#help-project-edit">编辑</a></li>
+<li><a data-search="删除管理员直接删除列表卡" href="#help-project-delete">删除（仅限管理员）</a></li>
+<li><a data-search="模板 样本 重复分发 批量分发" href="#help-template">模板/样本</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>视频编辑</summary>
+<ul>
+<li><a data-search="智能手机视频PC导入传输iPhone Android USB" href="#help-phone-transfer">将智能手机视频传输到 PC</a></li>
+<li><a data-search="媒体上传视频图像缩略图" href="#help-media">媒体</a></li>
+<li><a data-search="元素文本形状箭头图像叠加" href="#help-elements">元素编辑</a></li>
+<li><a data-search="时间轴 显示时间 拖动 调整大小 搜索" href="#help-timeline">时间线</a></li>
+<li><a data-search="字幕 STT 音频转录旁白" href="#help-subtitle">字幕/STT</a></li>
+<li><a data-search="测验理解确认测试通过标准" href="#help-quiz">测验</a></li>
+<li><a data-search="版本历史 变更历史 差异" href="#help-version">变更历史记录</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>分享/查看</summary>
+<ul>
+<li><a data-search="共享链接 到期日期 停止共享 复制" href="#help-share">共享链接</a></li>
+<li><a data-search="html下载导出" href="#help-download">下载</a></li>
+<li><a data-search="查看屏幕 智能手机 响应式字幕 叠加旁白" href="#help-view">观看屏幕</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>知识管理</summary>
+<ul>
+<li><a data-search="知识搜索组织树过滤体标签" href="#help-knowledge-search">搜索和过滤</a></li>
+<li><a data-search="富文本正文创建更新视图编辑" href="#help-knowledge-edit">创建/更新</a></li>
+<li><a data-search="附件文件 OCR pdf 图像 Office" href="#help-knowledge-attachment">附件和 OCR</a></li>
+<li><a data-search="披露范围 部门 全公司 权限" href="#help-knowledge-permission">权威规则</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>人力资源开发</summary>
+<ul>
+<li><a data-search="技能图 主要项目 次要项目 难度等级 习得次数" href="#help-skill-map">技能图创建</a></li>
+<li><a data-search="用户学习分析进度矩阵" href="#help-skill-analytics">收购分析</a></li>
+<li><a data-search="OJT 教育计划甘特任务" href="#help-ojt">教育计划（在职培训甘特图）</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>运营管理</summary>
+<ul>
+<li><a data-search="创建计划任务书签甘特图" href="#help-ops">计划/任务/书签</a></li>
+<li><a data-search="组织工作类型审批途径" href="#help-departments">组织/工作类型</a></li>
+<li><a data-search="用户管理员编辑者查看者更改" href="#help-users">用户管理</a></li>
+<li><a data-search="通知铃声列表读取批准考勤提醒" href="#help-notification">通知中心</a></li>
+<li><a data-search="浏览日志报告仪表板" href="#help-report">查看报告</a></li>
+<li><a data-search="课程截止日期提醒 错过课程提醒" href="#help-learning">学习管理</a></li>
+<li><a data-search="审批流程 可选 等待审批 拒绝申请" href="#help-approval">审批流程</a></li>
+<li><a data-search="sso saml scim idp" href="#help-sso-scim">SSO/SAML/SCIM</a></li>
+<li><a data-search="审计日志篡改哈希链" href="#help-audit">审计日志/篡改检测</a></li>
+<li><a data-search="管理员启动手册 简介 初始设置" href="#help-admin-manual">管理员启动手册</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>补充</summary>
+<ul>
+<li><a data-search="如何使用帮助搜索树屏幕截图放大" href="#help-help-page">如何使用此帮助</a></li>
+<li><a data-search="快捷键键盘" href="#help-shortcut">捷径</a></li>
+<li><a data-search="故障排除错误解决方案" href="#help-trouble">故障排除</a></li>
+<li><a data-search="使用条款 共享政策" href="#help-terms">服务条款</a></li>
+<li><a data-search="API端点集成" href="#help-api">API概览</a></li>
+</ul>
+</details>
+</nav>
+<div class="small text-muted mt-2" id="help-empty" style="display:none;">没有找到匹配的项目。</div>
+</div>
+</div>
+</aside>
+<main class="col-lg-9" id="help-content">
+<section class="card help-cover mb-3">
+<div class="card-body">
+<div class="help-cover-kicker">完整的操作手册</div>
+<h1 class="help-cover-title">您可以在查看屏幕时使用的帮助。</h1>
+<div class="help-anchor-grid">
+<a class="help-anchor-card" href="#help-start">
+<div class="help-anchor-title">首先要做的事</div>
+<div class="help-anchor-text">检查实施第一天您触摸它们的顺序。</div>
+</a>
+<a class="help-anchor-card" href="#help-phone-transfer">
+<div class="help-anchor-title">导入视频</div>
+<div class="help-anchor-text">我将解释将智能手机拍摄的视频导入到电脑的步骤。</div>
+</a>
+<a class="help-anchor-card" href="#help-project-create">
+<div class="help-anchor-title">手动创建</div>
+<div class="help-anchor-text">查看从创建新页面到编辑和共享的所有内容。</div>
+</a>
+<a class="help-anchor-card" href="#help-view">
+<div class="help-anchor-title">观看者的视角</div>
+<div class="help-anchor-text">比较并检查它在 PC 和智能手机上的外观。</div>
+</a>
+</div>
+</div>
+</section>
+<section class="card help-section" data-search="最快启动 简介 初始设置 路线图" id="help-start">
+<div class="card-header">最短起始时间</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>这是第一个入口。首先，以管理员身份进入并检查您可以看到哪些菜单。</figcaption>
+</figure>
+<figure class="help-shot">
+<img alt="手动管理顶部屏幕" src="docs/manuals.png"/>
+<figcaption>这是登录后的起点。在 PC 上，左侧有一个用于探索的侧边栏，右侧有一个包含需要操作的项目列表的主区域。</figcaption>
+</figure>
+</div>
+<p class="help-lead">安装后无需立即记住所有功能。您可以通过完成以下三点开始操作：“创建一个”、“查看一次”和“分配给一个组织”。</p>
+<ol class="help-step-list mb-0">
+<li>使用管理员帐户登录，确认顶部菜单中可以看到“人工管理”、“知识管理”、“人力资源开发”等管理菜单。</li>
+<li>在“手动管理”中，检查左侧探索侧边栏和右侧列表主区域之间的角色划分。</li>
+<li>单击“添加手册”创建草稿，输入标题、部门、工作类型和描述，然后保存。</li>
+<li>如果您只有用智能手机拍摄的视频，请首先阅读“将智能手机视频传输到您的电脑”一章，并将文件传输到您的电脑。</li>
+<li>保存后，依次点击“媒体上传”、“共享选项”、“学习管理”、“审批流程”。</li>
+<li>从“浏览”中检查PC和智能手机的外观，最后为“组织管理”和“用户管理”准备操作基础。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="登录 新注册 权限管理员 编辑者 查看者" id="help-login">
+<div class="card-header">登录和权限</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>徽标下方有一个登录/新注册选项卡。可见菜单会根据您的角色而变化。</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>在“登录”选项卡上输入您的用户名和密码，然后按“登录”。</li>
+<li>仅当初始安装时没有用户时，才可以从“新注册”选项卡进行注册。</li>
+<li>登录后，确认右上角显示用户名菜单。</li>
+<li>如果您看不到“组织管理”或“用户管理”，很可能是由于角色差异而不是故障。</li>
+</ol>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">行政人员</div>
+<p class="mb-0">可用的全部功能。负责用户管理、组织本身、审批设置、系统设置和课程分配。</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">编辑</div>
+<p class="mb-0">您可以创建手册、更新知识、更新工作类型、更新人力资源开发。您无法管理用户或更改组织本身。</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">观众</div>
+<p class="mb-0">重点是浏览和学习。您可以查看所需的手册和知识，还可以查看用户列表和组织信息。</p>
+</div>
+</div>
+</div>
+</section>
+<section class="card help-section" data-search="权限列表 用户 组织 工作类型 管理员 编辑者 查看者 系统设置" id="help-role-matrix">
+<div class="card-header">权限列表</div>
+<div class="card-body">
+<div class="help-note mb-3">
+<strong>经营方针</strong><br/>
+                            只有管​​理员才能管理用户并更改组织本身。编辑者和查看者还可以查看用户列表和组织信息。管理员和编辑可以更新工作类型。系统设置仅供管理员使用。
+                        </div>
+<div class="table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>功能</th>
+<th>观众</th>
+<th>编辑</th>
+<th>行政人员</th>
+<th>补充</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户列表/详细信息</td>
+<td>可以查看</td>
+<td>可以查看</td>
+<td>可以查看</td>
+<td>只有管​​理员可以添加、编辑、删除</td>
+</tr>
+<tr>
+<td>组织列表/组织详细信息</td>
+<td>可以查看</td>
+<td>可以查看</td>
+<td>可以查看</td>
+<td>只有管​​理员可以添加、编辑和删除组织机构。</td>
+</tr>
+<tr>
+<td>工作类型</td>
+<td>仅供查看</td>
+<td>添加/编辑/删除可能</td>
+<td>添加/编辑/删除可能</td>
+<td>选择一个组织并进行设置</td>
+</tr>
+<tr>
+<td>手动的</td>
+<td>在公共范围内浏览</td>
+<td>新创造成为可能</td>
+<td>所有项目均可管理</td>
+<td>发布范围仅限于创作者/部门内/特定用户/特定组织/整个公司。只有创建者或管理员可以更新主机，并且只有管理员可以删除它。</td>
+</tr>
+<tr>
+<td>知识</td>
+<td>在公共范围内浏览</td>
+<td>创建/更新/删除自己的部门部分</td>
+<td>所有项目均可管理</td>
+<td>项目清单和数量受公开范围控制。您可以选择多个特定组织。</td>
+</tr>
+<tr>
+<td>人力资源开发（技能/在职培训）</td>
+<td>浏览您的部门</td>
+<td>更新自己的部门</td>
+<td>更新所有组织</td>
+<td>只有管​​理员可以删除技能图</td>
+</tr>
+<tr>
+<td>学习管理（课程作业/提醒）</td>
+<td>检查您的注册状态</td>
+<td>以浏览为中心</td>
+<td>可分配、更新、删除、提醒</td>
+<td>课程摘要也适用于管理员。</td>
+</tr>
+<tr>
+<td>系统设置</td>
+<td>不可能</td>
+<td>不可能</td>
+<td>可以查看/更新</td>
+<td>包含 SSO/STT/API 设置</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="help-note mb-0">
+<strong>补充</strong><br/>
+                            根据当前要求，您可以使用三个级别进行操作：“查看者 = 只读”、“编辑者 = 业务数据更新”和“管理员 = 常规设置和管理”，而无需添加新角色。
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="屏幕配置 菜单导航" id="help-screen">
+<div class="card-header">屏幕配置</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="手动管理画面整体截图" src="docs/manuals.png"/>
+<figcaption>您可以通过顶部菜单切换屏幕，在“手动管理”中，您可以在左侧进行搜索，在右侧进行查看和操作。</figcaption>
+</figure>
+<ul class="mb-0">
+<li>“手册管理”是创建和搜索手册的入口点。在 PC 上，使用以下顺序：“左转缩小 → 右转查看 → 按原样操作”。</li>
+<li>“知识管理”是组织文档和程序的地方。在PC上，使用以下流程：“在列表屏幕上搜索→在查看屏幕上阅读→在编辑屏幕上创建。”</li>
+<li>“人力资源开发”涉及技能图、学习分析和在职培训规划。</li>
+<li>管理员还将看到“组织管理”、“用户管理”和“操作可视化”。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="手册列表 过滤器 搜索 标签 规划表 组织树 目录" id="help-project-list">
+<div class="card-header"><i class="fas fa-folder-tree me-2"></i>手动列表和搜索</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="手册清单、组织树、计划表屏幕" src="docs/manuals.png"/>
+<figcaption>在PC上，左侧组织的是“组织树”、“详细细化”和“创作计划表”，右侧排列的是“必需行动”和“列表卡”。列表卡底部的操作以图标为中心，鼠标悬停在图标上即可了解含义。</figcaption>
+</figure>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-chart-column me-2"></i>总结卡</div>
+<p class="mb-0">我将首先查看“完整手册”、“已发布”、“草稿”、“模板”、“计划”和“需要采取行动”，然后决定今天要讨论的内容。</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-folder-tree me-2"></i>组织树</div>
+<p class="mb-0">左侧的“按组织搜索”就像目录一样使用。如果您在查看数字徽章时选择一个部门，则可以缩小该部门下的所有项目范围。</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-filter me-2"></i>详细筛选</div>
+<p class="mb-0">左侧的“高级过滤器”通常保持关闭状态。仅当树本身不够时才开放。</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-calendar-check me-2"></i>创作计划表</div>
+<p class="mb-0">「创作计划表」也在左边，默认是关闭的。仅当您需要确认日程或注册时才会打开。</p>
+</div>
+</div>
+<h3 class="h5 mt-3">如何使用此屏幕</h3>
+<ol class="help-step-list mb-0">
+<li>首先，检查顶部的摘要卡，看看是否有很多“需要采取行动”或“草稿”。</li>
+<li>接下来，使用左侧的“按组织搜索”选择目标部门。数字徽章表示该部门下的手册数量。</li>
+<li>只有当条目数量仍然较多时，才打开左侧的“详细过滤器”，输入“作品详细信息”、“手册名称”、“全文关键字”和“标签”。</li>
+<li>查看右侧“显示的手册”的数量，以确保您没有过度缩小搜索范围。</li>
+<li>右侧列表卡底部有“眼睛=查看”、“加号=添加手册”、“铅笔=编辑”、“垃圾箱=删除”等操作图标。在 PC 上，将鼠标悬停在其上方时会出现说明。</li>
+<li>如果您想创建新的，请使用右上角的“添加手册”，或者如果您想从模板开始，请使用“从模板创建”。</li>
+<li>只有当你想记录未来计划创作的内容时，才打开左侧的“创作计划”。使用“甘特图显示”检查长期前景。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="创建新手册保存草稿" id="help-project-create">
+<div class="card-header">创建新手册</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>宽阔的编辑屏幕，左侧为基本信息，中间为预览和时间轴，右侧为编辑工具和素材列表。保存前后可用的功能会发生变化。</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>按列表屏幕上的“添加手册”。</li>
+<li>在左侧输入“标题”。如果为空，则无法保存。</li>
+<li>选择“部门”。如果没有候选人，请要求您的管理员注册您的组织。</li>
+<li>选择“工作类型”。如果找不到，则该工作类型可能未注册。</li>
+<li>在“描述”中写一个简短的摘要，并在“详细解释”中写一个长的解释或注释。 《详细解释》是按照你所看到的方式编辑的，而不是 Markdown。</li>
+<li>输入以逗号分隔的“标签”。例如：“安全，新人，日常检查”。</li>
+<li>如果您启用“视为模板”，则可以将其重复用作模板。</li>
+<li>“状态”通常以“草稿”开头，当您准备好发布时切换到“发布”。</li>
+<li>点击“保存”后，您将可以使用媒体上传、共享、学习管理等。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="编辑 更新 详细说明 状态 批准 分享" id="help-project-edit">
+<div class="card-header">手动编辑</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>该屏幕可以同时处理从解释、批准、共享、课程作业到视频编辑的所有内容。</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>一旦您获得左侧的基本信息，请按“保存”并检查右侧的编辑功能是否按预期工作。</li>
+<li>“描述”是对查看屏幕的简短介绍，因此如果不是太长，会更容易阅读。</li>
+<li>“详细说明”可以按原样编辑，包括标题、要点、粗体和链接。请按照知识屏幕上相同的方式输入。</li>
+<li>使用中间的“预览/传输”调整播放位置，然后从右侧的素材列表中选择视频或图像。</li>
+<li>您可以通过使用“在步骤时间中插入当前位置”和“从当前位置创建字幕”来减少时间输入。</li>
+<li>在将“状态”更改为“发布”之前，请检查预览、字幕、共享和智能手机显示等所有内容。</li>
+<li>按“返回”返回列表，但保存前所做的更改不会反映。如有疑问，请先保存。</li>
+</ol>
+<div class="help-note mb-0">
+<strong>使用审批流程时</strong><br/>
+                            开启“使用批准流程（可选）”的手册假定为通过保存后申请批准来操作。如需公开，请先提交申请。
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="删除管理员直接删除列表卡" id="help-project-delete">
+<div class="card-header">手动删除（仅限管理员）</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="从列表卡操作的屏幕" src="docs/manuals.png"/>
+<figcaption>可以直接从列表卡中执行删除。使用组织树或过滤器缩小目标范围后，可以安全地执行。</figcaption>
+</figure>
+<div class="help-note help-warning">
+<strong>笔记</strong><br/>
+                            一旦删除，就无法撤消，包括关联的媒体、元素、字幕、共享和历史记录。
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="模板 样本 重复分发 批量分发" id="help-template">
+<div class="card-header">模板/样本</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="进入模板管理的列表屏幕" src="docs/manuals.png"/>
+<figcaption>列表右上方的“模板管理”和“使用模板创建”是模板操作的入口。如果在创建之前先在组织树中查看目标部门，会更容易迷失方向。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>打开现有手册，打开“视为模板”并保存。</li>
+<li>如有必要，添加“模板分类”，以便更轻松地按目的搜索。</li>
+<li>返回列表并按“从模板创建”以通过复制模板来创建新手册。</li>
+<li>如果在模板主体打开的情况下使用“批量分发到部门”，则可以将相同的标准部署到多个部门。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="智能手机视频PC导入传输iPhone Android USB" id="help-phone-transfer">
+<div class="card-header">将智能手机拍摄的视频传输到电脑</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>从智能手机传输到 PC 的视频可用于此“媒体上传”。第一步是将视频文件放置在您的电脑上。</figcaption>
+</figure>
+<p class="help-lead">本章是操作该应用程序的第一步。如果您可以“将用智能手机拍摄的视频放在电脑桌面或下载文件夹中”，则可以继续上传应用程序。</p>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">首先要准备什么</div>
+<ul class="mb-0">
+<li>智能手机机身</li>
+<li>PC</li>
+<li>USB线</li>
+<li>拍摄视频</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">常见错误</div>
+<ul class="mb-0">
+<li>使用专用充电线</li>
+<li>智能手机保持锁定状态</li>
+<li>您尚未在 iPhone 上按下“信任这台计算机”。</li>
+<li>Android USB 设置保持“仅充电”</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">预计完成时间</div>
+<p class="mb-0">视频文件在您电脑上的文件夹中可见，双击即可播放。一旦到达这一点，您就可以上传它。</p>
+</div>
+</div>
+<h3 class="h5 mt-3">最可靠的方法：使用USB线传输</h3>
+<ol class="help-step-list mb-3">
+<li>确保您用智能手机拍摄的视频位于“照片”或“图库”中。</li>
+<li>在智能手机屏幕解锁的情况下，使用 USB 电缆将其连接到 PC。</li>
+<li>当智能手机上出现确认屏幕时，对于 iPhone 选择“信任”，对于 Android 选择“文件传输”或“MTP”。</li>
+<li>打开电脑上的文件夹。在 Mac 上使用 Finder 或照片，在 Windows 上使用资源管理器。</li>
+<li>打开“DCIM”、“Camera”、“Movies”、“Videos”等文件夹，找到您拍摄的视频。</li>
+<li>通过将找到的视频拖到电脑的“桌面”或“下载”来复制它。</li>
+<li>复制完成后，在电脑上双击视频进行播放并确认传输正确。</li>
+</ol>
+<h3 class="h5">适用于iPhone</h3>
+<ol class="help-step-list mb-3">
+<li>“你信任这台电脑吗？当您看到“时，请按“信任”并输入您的设备密码。</li>
+<li>如果您使用的是 Mac，还可以使用 AirDrop。从共享按钮中选择 Mac。</li>
+<li>在 Windows 上，在资源管理器中打开 iPhone，然后在“内部存储”中查找视频。</li>
+</ol>
+<h3 class="h5">对于安卓</h3>
+<ol class="help-step-list mb-3">
+<li>当 USB 出现在通知字段中时，将其打开并选择“文件传输”。</li>
+<li>如果将其保留为“仅充电”模式，您将无法在电脑上观看视频。如果您看不到它，请先检查此设置。</li>
+<li>查找“内部共享存储”、“DCIM”、“相机”、“电影”等文件夹。</li>
+</ol>
+<h3 class="h5">检查是否没有找到</h3>
+<ul class="mb-0">
+<li>重新插入电缆</li>
+<li>更改为另一个 USB 端口</li>
+<li>更换另一根电缆</li>
+<li>保持智能手机屏幕解锁</li>
+<li>再次按智能手机上的确认对话框</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="媒体上传视频图像缩略图" id="help-media">
+<div class="card-header">媒体管理</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>从左下角的“媒体上传”注册视频和图像，并通过从右侧的预览/缩略图列表切换来编辑它们。</figcaption>
+</figure>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">上传之前需要做什么</div>
+<ul class="mb-0">
+<li>输入标题并保存</li>
+<li>将视频文件放到您的电脑上</li>
+<li>保持文件名简短且易于理解</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">主要兼容格式</div>
+<p class="mb-0">视频假定为 MP4 / WebM / Ogg，图像假定为 JPEG / PNG / GIF / SVG。</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">不显示时</div>
+<p class="mb-0">可能是文件未保存、上传未完成、文件已删除或路径已过期。</p>
+</div>
+</div>
+<h3 class="h5 mt-3">详细上传说明</h3>
+<ol class="help-step-list mb-0">
+<li>在左侧的“手册信息”中至少输入一个“标题”，然后按“保存”。</li>
+<li>保存后，确认左下角显示“媒体上传”卡。</li>
+<li>按“选择文件”打开 PC 上的文件选择屏幕。</li>
+<li>打开从“桌面”、“下载”或智能手机复制的文件夹，然后选择要包含的一个视频或图像。</li>
+<li>当文件名出现时，按“上传”。</li>
+<li>完成后，检查屏幕底部媒体列表中的缩略图数量是否已增加。</li>
+<li>单击缩略图并检查右侧预览中是否显示正确的视频/图像。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="元素文本形状箭头图像叠加" id="help-elements">
+<div class="card-header">元素编辑</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>将解释性元素叠加在预览之上。顶部的快捷按钮和底部的编辑工具是相同的元素添加功能。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>您可以添加“文本”、“标题”、“箭头”、“正方形”、“圆形”和“静态图像叠加”。</li>
+<li>添加完成后，单击元素将其选中并调整其位置和大小。</li>
+<li>使用“Duplicate”、“Front”和“Back”来排列堆叠顺序。</li>
+<li>“箭头+短句”在现场比长句更容易传达。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="时间轴 显示时间 拖动 调整大小 搜索" id="help-timeline">
+<div class="card-header">时间线</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>使用三个轨道管理显示时序：媒体、元素和字幕。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>使用预览下方的“搜索”滑块、“后退/前进 1 秒”和“后退/前进 5 秒”调整当前位置。</li>
+<li>单击“时间轴”栏以选择目标。</li>
+<li>您可以通过拖动来调整字幕栏的起始位置，并通过左右调整其大小来调整其长度。</li>
+<li>增加“缩放”可以更轻松地进行精细的定时调整。如果先展开再进行细节调整，工作起来会更容易。</li>
+<li>播放时检查显示时序是否自然，如有差异则重新调整。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="字幕 STT 音频转录旁白" id="help-subtitle">
+<div class="card-header">字幕/STT/旁白</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>字幕语言、转录、字幕列表、旁白覆盖和波形编辑合并为一块。</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>选择要添加字幕的视频并勾选“字幕语言”。</li>
+<li>按“生成字幕转录库”或“运行实际音频 STT”来创建第一个候选字幕。</li>
+<li>如果您想零费用操作，请在系统设置中注册“faster-whisper command”，然后使用“实际语音STT执行”。</li>
+<li>您可以通过输入“翻译目的地”并按“本地翻译”将生成的字幕复制为另一种语言。</li>
+<li>从字幕列表中选择一行，修改“开始”、“结束”、“字幕文本”和“保存”。</li>
+<li>通过移动时间线上的字幕栏来调整时间。</li>
+<li>如果您想使用不同的声音，请将文件放入“音频覆盖（旁白）”中并上传。</li>
+</ol>
+<div class="help-note mb-0">
+<strong>发布前确认</strong><br/>
+                            最好不要省略字幕，因为字幕通常在片场无声播放。
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="测验理解确认测试通过标准" id="help-quiz">
+<div class="card-header">问答功能</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>已注册测验的手册将在查看屏幕的后半部分显示为“理解检查”，您可以选择选项并对其进行“评分”。</figcaption>
+</figure>
+<ul class="mb-0">
+<li>答案结果将发送到查看日志，并用于确定仪表板和学习管理上的平均分数。</li>
+<li>如果课程作业中设定了“及格标准”，测验结果也会影响课程状态。</li>
+<li>在此版本中，用于直接输入问题的专用编辑面板不在前台。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="版本历史 变更历史 差异" id="help-version">
+<div class="card-header">变更历史记录</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>编辑屏幕底部的“更改历史记录”显示保存和更新的记录。</figcaption>
+</figure>
+<ul class="mb-0">
+<li>当您更新并保存手册时，会累积历史记录。</li>
+<li>您可以查看日期和时间、更新者以及更新的详细信息。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="共享链接 到期日期 停止共享 复制" id="help-share">
+<div class="card-header">共享链接</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>保存的手册将有一个“共享选项”。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>当您按“生成共享链接”时，将显示共享 URL 和到期日期。</li>
+<li>将网址用“copy”分发出去，打开看是否可以看到内容。</li>
+<li>“下载为 HTML”的打印布局还包含共享 QR 码，因此如果将其放在纸质文档上，在智能手机上打开会更容易。</li>
+<li>要停止，请按“停止共享”。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="html下载导出" id="help-download">
+<div class="card-header">下载/导出</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>“下载为 HTML”是一种打开 HTML 查看器进行分发的功能。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>按“下载为 HTML”。</li>
+<li>查看打开的内容并检查说明、媒体和元素是否正确可见。</li>
+<li>您可以直接从顶部的“打印/保存 PDF”打印或转换为 PDF。</li>
+<li>如果已生成共享链接，则打印布局上也会显示共享二维码。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="查看屏幕 智能手机 响应式字幕 叠加旁白" id="help-view">
+<div class="card-header">查看屏幕（兼容智能手机）</div>
+<div class="card-body">
+<div class="help-view-compare">
+<figure class="help-shot help-shot-desktop">
+<div class="help-shot-media help-shot-media-desktop">
+
+</div>
+<figcaption>字幕会自然地覆盖您电脑上的视频。正常显示是叠加字幕，当视频全屏时，可以读取原生字幕。</figcaption>
+</figure>
+<figure class="help-shot help-shot-mobile">
+<div class="help-shot-media help-shot-media-mobile">
+
+</div>
+<figcaption>在智能手机上，我们基本上使用“内联播放”，并确保即使屏幕设置为全屏字幕也不会消失。即使在小屏幕上，您也可以用更少的眼球运动来阅读。</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-3">
+<li>从列表卡上的“眼睛图标”或共享链接打开查看屏幕。</li>
+<li>验证屏幕顶部的标题、部门、工作类型和作者是否正确。</li>
+<li>检查您的视频播放、媒体切换、字幕语言和音频覆盖选择。</li>
+<li>使用字幕时，请确保文本在正常视图下自然地与视频底部重叠，并且即使在全屏下字幕也仍然可见。</li>
+<li>阅读“详细说明”并查看“相关手册/屏幕底部”。 ` 检查您接下来要展示的材料。</li>
+<li>发布前请在您的 PC 和智能手机上检查一次。</li>
+</ol>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">检查电脑时的注意事项</div>
+<p class="mb-0">看看文字量、视频上的字幕是否太分散注意力、解说的长度、多种媒体之间切换的难易程度以及测验的显示位置。</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">检查智能手机时的注意事项</div>
+<p class="mb-0">检查重要信息是否在第一个屏幕上可见，是否易于点击，文本是否太小，并且字幕足够大，以便在正常视图和全屏下阅读。</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">推荐操作</div>
+<p class="mb-0">说明很简短，开头就提供了注意事项，需要字幕，并且可以直接从二维码打开的操作与网站兼容。</p>
+</div>
+</div>
+<div class="help-note mb-0">
+<strong>查看支票订单</strong><br/>
+                            1. 视频可播放  2. 可在视频上阅读字幕  3. 可通过音频或详细说明补充  4. 手机上没有难以点击的位置。按此顺序检查可减少遗漏。
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="知识搜索组织树过滤体标签" id="help-knowledge-search">
+<div class="card-header">知识搜索和过滤</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>在列表屏幕上，左侧为组织树和搜索，右侧为知识卡列表。顶部操作和卡片操作均以图标为中心，让您可以专注于您要查找的内容。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>首先，在左上角的“按组织搜索”树中选择部门。如果按父组织，子组织也会缩小范围。</li>
+<li>仅在必要时添加“关键字”、“类型”和“状态”以缩小搜索范围。</li>
+<li>按列表卡上的“眼睛图标”移动到查看屏幕，按“铅笔图标”移动到编辑屏幕。</li>
+<li>您不仅可以将要查找的单词包含在标题中，还可以将其包含在文本、摘要和标签中，这样可以更轻松地找到您要查找的单词。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="富文本正文创建更新视图编辑" id="help-knowledge-edit">
+<div class="card-header">知识创造/更新</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>新的创建和编辑是在单独的编辑屏幕上完成的。这是一个工作台配置，其中输入字段显示在左侧，水平预览始终显示在右侧。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>要创建新的，请按列表屏幕上的“新建”，要修改现有的，请按查看屏幕上的“编辑”。</li>
+<li>在编辑屏幕左侧设置标题、类型、状态、公开范围、部门和工作类型。</li>
+<li>在“摘要”中编写 2-3 行摘要，并在富文本编辑器中使用标题、粗体和项目符号来组织“正文”。</li>
+<li>查看右侧的并排预览时进行调整，然后单击顶部的“保存”进行确认。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="附件文件 OCR pdf 图像 Office" id="help-knowledge-attachment">
+<div class="card-header">附件和 OCR</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>从编辑屏幕的底部块管理附件。只能上传已保存的知识。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>在编辑屏幕上打开目标知识并先“保存”。</li>
+<li>按底部“附件”下的“选择文件”，然后选择文档。</li>
+<li>按“上传”并检查附件列表中是否显示文件名、大小、日期和时间。</li>
+<li>OCR 搜索增强功能取决于服务器端设置。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="披露范围 部门 组织机构 特定用户 特定组织机构 全公司 权限" id="help-knowledge-permission">
+<div class="card-header">知识权限规则</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>在编辑屏幕上设置公开范围和状态。保存后，在单独的查看屏幕上检查外观和底部的建议。</figcaption>
+</figure>
+<ul class="mb-0">
+<li>“仅限作者”适用于个人草稿。</li>
+<li>“部门内”是指部门的程序和教育材料。</li>
+<li>当您想要单独共享时，请使用“特定用户”。</li>
+<li>当您想要与包括其他组织在内的多个组织共享时，请使用“特定组织”。</li>
+<li>“Companywide”适用于通用法规和安全标准。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="技能图 主要项目 次要项目 难度等级 习得次数 CSV 导入" id="help-skill-map">
+<div class="card-header">技能图创建（按组织）</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>左侧是技能图列表，中间是项目编辑，右侧是分析/OJT 选项卡。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>打开“人力资源开发”并选择目标部门。</li>
+<li>要创建新月份，请选择上个月的版本并按“新技能图”。您可以根据当前选择的版本创建下个月的版本。</li>
+<li>在创建对话框中输入“目标年份和月份（YYYY-MM）”。将根据目标年份和月份而不是当前日期做出判断。</li>
+<li>检查标题、当前版本和注释。创建新月份时，通常会打开“当前版本”。</li>
+<li>输入“主要项目”和“次要项目”、难度级别、获取数量和说明。</li>
+<li>单击“保存项目”进行确认，并在必要时使用“保存历史记录”留下快照。</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>请不要重写过去版本中的“年/月”并继续使用它。正确的操作是保留过去的版本并添加新的月份。</li>
+<li>示例：如果选择3月版本，并指定“新技能图”→“2026-04”，则可以在3月版本的基础上创建4月版本。</li>
+<li>即使您创建了四月版本，三月版本仍保留在列表中，因此您可以将其用于过去的比较和审核。</li>
+<li>管理员可以从“CSV模板”输出用于批量注册的模板。</li>
+<li>输入“department_name”作为组织名称，“version_month”作为“YYYY-MM”。无需身份证件。</li>
+<li>模板开头的“#”行是解释行。您可以将其保留原样并导入。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="用户学习分析进度矩阵" id="help-skill-analytics">
+<div class="card-header">学习分析（按用户）</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>在“学习分析”选项卡中，可以查看目标人数、项目数、达成率和矩阵。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>切换到“学习分析”选项卡，然后选择顶部的“分析年份和月份”。</li>
+<li>如果该月没有版本，则会自动接管并显示最近的过去版本。</li>
+<li>通过按每个用户的“Enter”，您可以注册掌握次数、级别和备忘录。</li>
+<li>通过对每个用户按下“分析”，您可以通过技能图查看他们当时所属的组织以及他们的成就状态。</li>
+<li>使用“习得矩阵”查看谁在何种程度上掌握了哪些技能。</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>示例：如果您创建二月版本并添加四月版本，则二月版本将继承并显示在三月视图中。</li>
+<li>学习状态也是按月维护的，当你打开过去一个月的时候，会显示该月最后更新的内容。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="OJT 教育计划甘特任务" id="help-ojt">
+<div class="card-header">教育计划（在职培训甘特图）</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>在甘特视图中遵循在职培训计划和任务。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>在“教育计划 (OJT 甘特图)”选项卡上创建新计划。</li>
+<li>选择您创建的计划并在其下添加您的在职培训任务。</li>
+<li>检查右侧甘特图是否有重叠和滞后，并更新进度和状态。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="创建计划任务书签甘特图" id="help-ops">
+<div class="card-header">计划/任务/书签</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>顶部的创建计划和甘特图屏幕用于管理要维护的过程的进度。</figcaption>
+</figure>
+<ul class="mb-0">
+<li>「创作计划表（各组织）」是对今后准备的手册的日程管理。</li>
+<li>编辑屏幕上的“任务说明”是用于留下个人修正请求和作业的字段。</li>
+<li>查看屏幕上的书签用于保存常用手册以供个人使用。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="组织工作类型审批路径 CSV 导入" id="help-departments">
+<div class="card-header">组织/工作类型管理</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>一次性管理包含父子关系、审批流程公司设置、工作类型和审批路径定义的组织树。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>在“组织管理”中选择目标组织。</li>
+<li>创建新组织时，设置名称、上级组织、描述和审批路径。</li>
+<li>在“工作类型”中，添加组织处理的工作分类。</li>
+<li>在“审批路径定义”中，创建管理员审批或特定用户审批的步骤。</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>管理员可以从“CSV模板”输出用于批量注册组织的模板，并使用“CSV导入”一次性更新所有模板。</li>
+<li>“parent_name”是上级组织名称，“approval_route_name”是审批路径名称。不需要父 ID 或根 ID。</li>
+<li>即使您将子组织的行写在父组织之前，如果模板中的组织名称匹配，它们也会按顺序解析和导入。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="用户管理员编辑器查看器更改CSV导入" id="help-users">
+<div class="card-header">用户管理</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>管理用户注册、隶属关系、权限、转移日期和历史记录。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>注册为“新用户”。</li>
+<li>如有必要，请设置您的用户名、电子邮件、姓名、部门、​​角色和初始密码。</li>
+<li>如果教育进度数字不正确，请首先检查您的部门和角色是否正确。</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>管理员可以从“CSV模板”输出用于批量注册的模板，并使用“CSV导入”一次性注册/更新所有内容。</li>
+<li>对于“department_name”，输入您的组织的名称。如果将“password”留空，则只会自动生成新用户，并单独输出结果 CSV。</li>
+<li>`transfer_ effective_date` 的格式为 `YYYY-MM-DD`。模板开头的“#”行用于解释目的，因此您可以保留原样。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="通知铃声列表读取批准考勤提醒" id="help-notification">
+<div class="card-header">通知中心</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>按右上角的通知铃，打开未读计数和最新通知。</figcaption>
+</figure>
+<figure class="help-shot">
+
+<figcaption>按“列表”移动到通知中心。</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-0">
+<li>当出现红色数字时，点击右上角的通知铃。</li>
+<li>如有必要，请在“列表”中打开通知中心。</li>
+<li>单击“全部已读”可一次性删除所有未读内容。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="浏览日志报告仪表板" id="help-report">
+<div class="card-header">查看日志/报告</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>查看观看率、完成率、测验平均分、手动总分、观看者总分。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>打开“操作可视化”并使用顶部的指标卡检查总体趋势。</li>
+<li>通过“手动”，识别未看到或完成率较低的步骤。</li>
+<li>“按观看者”查看谁观看了以及观看了多少。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="课程截止日期提醒 错过课程提醒" id="help-learning">
+<div class="card-header">学习管理（课程截止日期、自动提醒、缺勤提醒）</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>保存的手册将显示“学习管理”卡。</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>必要时设置“作业目标组织”、“课程截止时间”、“通过标准分数”和“提醒间隔”。</li>
+<li>按“将课程分配给组织”将其分配给目标人员。</li>
+<li>通过列表屏幕上的“出勤提醒”和通知来跟踪错过的课程和过期日期。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="审批流程 可选 等待审批 拒绝申请" id="help-approval">
+<div class="card-header">审批流程（可选）</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>审批路径的基础是在“组织管理”中创建的。</figcaption>
+</figure>
+<figure class="help-shot">
+
+<figcaption>申请和还押也将发送到通知铃。</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-0">
+<li>管理员创建批准路径。</li>
+<li>编辑器打开“使用审批流程（可选）”并保存。</li>
+<li>使用“提交批准请求”提交审核请求。</li>
+<li>审批者可以“批准并发布”或“返回”。</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="sso saml scim idp" id="help-sso-scim">
+<div class="card-header">SSO / SAML / SCIM</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>SSO 设置由管理员 API 处理。</li>
+<li>可以使用“type=sso&amp;action=metadata”获取 SAML 元数据。</li>
+<li>发行 SCIM 令牌后，可以使用“type=scim” API 创建、更新和停用用户。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="审计日志篡改哈希链" id="help-audit">
+<div class="card-header">审计日志/篡改检测</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>更新 API 会自动记录在审核日志中。</li>
+<li>可以使用哈希链来检测篡改。</li>
+<li>管理员使用“type=audit&amp;action=logs”和“verify”进行验证。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="管理员启动手册 简介 初始设置" id="help-admin-manual">
+<div class="card-header">管理员启动手册</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>这是专门为管理员提供的介绍/设置页面。</figcaption>
+</figure>
+<a class="btn btn-outline-primary btn-sm" href="admin-manual.html" rel="noopener noreferrer" target="_blank">
+<i class="fas fa-user-shield"></i> 打开管理员启动手册
+                        </a>
+</div>
+</section>
+<section class="card help-section" data-search="如何使用帮助搜索树屏幕截图放大" id="help-help-page">
+<div class="card-header">如何使用此帮助</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>搜索和树位于左侧，文本位于右侧。</figcaption>
+</figure>
+<ul class="mb-0">
+<li>如果您在左上角的搜索栏中输入“字幕”、“分享”、“批准”等，则只会保留相关章节。</li>
+<li>您可以使用左侧的树按功能组浏览章节。</li>
+<li>每个屏幕截图都可以通过点击放大。</li>
+<li>该帮助仅包含静态图像和文本。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="快捷键键盘" id="help-shortcut">
+<div class="card-header">捷径</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>`空格`：播放/暂停</li>
+<li>`Ctrl/Cmd + Z`: Undo</li>
+<li>`Ctrl/Cmd + Y`: Redo</li>
+<li>`Ctrl/Cmd + D`：重复元素</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="故障排除错误解决方案" id="help-trouble">
+<div class="card-header">故障排除</div>
+<div class="card-body">
+<div class="help-note">
+<strong>首先看 3 件商品</strong><br/>
+                            请先检查您是否已登录、是否保存了目标数据、是否有足够的权限。
+                        </div>
+<ul class="mb-0">
+<li>登录失败：检查用户名、密码以及是否被禁用。</li>
+<li>媒体丢失：可能未保存、已删除，或者路径可能已过期。</li>
+<li>上传失败：检查“上传”的文件大小限制和写入权限。</li>
+<li>字幕生成失败：检查是否选择了视频并启用了 STT 设置。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="使用条款 共享政策" id="help-terms">
+<div class="card-header">服务条款</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>使用条款页面可以从页脚打开。</figcaption>
+</figure>
+<ul class="mb-0">
+<li>对外共享前，请检查信息是否可以共享，权限范围没有问题。</li>
+<li>包含版权或个人信息的媒体将在确定操作规则后发布。</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="API端点集成" id="help-api">
+<div class="card-header">主要API概述</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>身份验证：“登录”、“注册”</li>
+<li>视频手册：`项目`、`媒体`、`元素`、`步骤`、`字幕`、`旁白`、`测验`、`版本`、`日志`</li>
+<li>知识：“知识”、“知识文件”、“知识搜索”</li>
+<li>操作：“计划”、“工作任务”、“书签”、“模板”、“用户”、“通知”、“批准”、“学习”</li>
+<li>人力资源开发：“技能地图”、“技能进步”、“ojt 计划”、“ojt 任务”</li>
+</ul>
+</div>
+</section>
+</main>
+</div>
+</div><div aria-hidden="true" class="help-image-modal" id="help-image-modal">
+<button aria-label="关闭" class="help-image-close" id="help-image-close" type="button">
+<i class="fas fa-times"></i>
+</button>
+<div class="help-image-stage">
+<img alt="" id="help-image-preview"/>
+<div class="help-image-caption" id="help-image-caption"></div>
+</div>
+</div><footer class="app-footer">
+<div class="container app-footer-inner">
+<div class="app-footer-sign">
+<span class="app-footer-dot"></span>
+<span>NexSuite</span>
+</div>
+<div class="app-footer-copy">NexSuite Community</div>
+<div class="app-footer-meta">
+<span class="app-footer-version">Version 1.0.0</span>
+<span class="app-footer-links">
+<a class="app-footer-link" href="terms.html" rel="noopener noreferrer" target="_blank">服务条款</a>
+</span>
+</div>
+</div>
+</footer>

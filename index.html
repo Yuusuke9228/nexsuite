@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NexSuite</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="favicon.svg?v=20260310" rel="icon" type="image/svg+xml"/>
+<link href="css/style.css?v=20260324a" rel="stylesheet"/>
+<script src="js/install-guard.js?v=20260313b"></script>
+<script src="js/i18n.js?v=20260409a"></script>
+</head>
+<body>
+<!-- navigation bar -->
+<nav class="navbar navbar-expand-lg navbar-light app-navbar">
+<div class="container">
+<a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+<img alt="NexSuite logo" class="app-logo" src="nexsuite-logo.svg"/>
+<span>NexSuite</span>
+</a>
+<button aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav">
+<li class="nav-item">
+<a class="nav-link" href="index.html" id="nav-projects"><i class="fas fa-layer-group app-nav-icon"></i><span data-i18n="common.manuals">マニュアル管理</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="knowledge.html"><i class="fas fa-book-open app-nav-icon"></i><span data-i18n="knowledge.browser.title">ナレッジ管理</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#" id="nav-skills"><i class="fas fa-graduation-cap app-nav-icon"></i><span data-i18n="common.training">人材育成</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="index.html#departments" id="nav-departments"><i class="fas fa-sitemap app-nav-icon"></i><span data-i18n="common.departments">組織管理</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="#" id="nav-users"><i class="fas fa-user-gear app-nav-icon"></i><span data-i18n="common.users">ユーザー管理</span></a>
+</li>
+<li class="nav-item admin-only" style="display: none;">
+<a class="nav-link" href="#" id="nav-dashboard"><i class="fas fa-chart-line app-nav-icon"></i><span data-i18n="common.analytics">運用可視化</span></a>
+</li>
+<li class="nav-item admin-only" style="display: none;">
+<a class="nav-link" href="#" id="nav-system-settings"><i class="fas fa-sliders app-nav-icon"></i><span data-i18n="common.settings">システム設定</span></a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="help.html" rel="noopener noreferrer" target="_blank"><i class="fas fa-circle-question app-nav-icon"></i><span data-i18n="common.help">ヘルプ</span></a>
+</li>
+</ul>
+<ul class="navbar-nav ms-auto align-items-center">
+<li class="nav-item dropdown me-2" id="notification-menu" style="display: none;">
+<a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="notification-dropdown" role="button">
+<i class="fas fa-bell"></i>
+<span class="badge rounded-pill bg-danger notification-badge" id="notification-count" style="display: none;">0</span>
+</a>
+<div aria-labelledby="notification-dropdown" class="dropdown-menu dropdown-menu-end notification-dropdown">
+<div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+<strong class="small">通知</strong>
+<div class="d-flex align-items-center gap-2">
+<button class="btn btn-link btn-sm p-0" id="btn-open-notification-center" type="button">一覧</button>
+<button class="btn btn-link btn-sm p-0" id="btn-notification-read-all" type="button">すべて既読</button>
+</div>
+</div>
+<div class="notification-list" id="notification-list"></div>
+<div class="small text-muted px-3 py-3" id="notification-empty">通知はありません。</div>
+</div>
+</li>
+<li class="nav-item dropdown" id="user-menu" style="display: none;">
+<a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="user-dropdown" role="button">
+<i class="fas fa-user"></i> <span id="username"></span>
+</a>
+<ul aria-labelledby="user-dropdown" class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item" href="#" id="btn-logout" data-i18n="common.logout">ログアウト</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Main content -->
+<div class="container mt-4">
+<!-- Login screen -->
+<div class="row justify-content-center" id="login-container">
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<ul class="nav nav-tabs card-header-tabs" id="auth-tabs" role="tablist">
+<li class="nav-item" role="presentation">
+<button aria-controls="login-panel" aria-selected="true" class="nav-link active" data-bs-target="#login-panel" data-bs-toggle="tab" id="login-tab" role="tab" type="button">Login</button>
+</li>
+<li class="nav-item" role="presentation">
+<button aria-controls="register-panel" aria-selected="false" class="nav-link" data-bs-target="#register-panel" data-bs-toggle="tab" hidden id="register-tab" role="tab" type="button">New registration</button>
+</li>
+</ul>
+</div>
+<div class="card-body">
+<div class="tab-content" id="auth-tab-content">
+<!-- login form -->
+<div aria-labelledby="login-tab" class="tab-pane fade show active" id="login-panel" role="tabpanel">
+<form id="login-form">
+<div class="mb-3">
+<label class="form-label" for="login-username">username</label>
+<input autocomplete="username" class="form-control" id="login-username" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="login-password">password</label>
+<input autocomplete="current-password" class="form-control" id="login-password" required="" type="password"/>
+</div>
+<div class="alert alert-danger" id="login-error" style="display: none;"></div>
+<button class="btn btn-primary" type="submit">Login</button>
+</form>
+</div>
+<!-- New registration form -->
+<div aria-labelledby="register-tab" class="tab-pane fade" id="register-panel" role="tabpanel">
+<form id="register-form">
+<div class="mb-3">
+<label class="form-label" for="register-username">username</label>
+<input autocomplete="username" class="form-control" id="register-username" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="register-email">email address</label>
+<input autocomplete="email" class="form-control" id="register-email" required="" type="email"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="register-fullname">full name</label>
+<input class="form-control" id="register-fullname" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="register-password">password</label>
+<input autocomplete="new-password" class="form-control" id="register-password" required="" type="password"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="register-password-confirm">Password (confirm)</label>
+<input autocomplete="new-password" class="form-control" id="register-password-confirm" required="" type="password"/>
+</div>
+<div class="alert alert-danger" id="register-error" style="display: none;"></div>
+<button class="btn btn-primary" type="submit">Registration</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Manual list (with filter function) -->
+<div id="projects-container" style="display: none;">
+<section class="projects-hero mb-4">
+<div class="projects-hero-head">
+<h1 class="projects-hero-title"><i class="fas fa-layer-group"></i> Manuals</h1>
+<div class="projects-hero-actions">
+<a aria-label="How to use this screen" class="btn btn-light workspace-action-btn" href="help.html#help-project-list" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<button aria-label="template management" class="btn btn-outline-light workspace-action-btn" id="btn-open-template-panel" title="template management">
+<i class="fas fa-layer-group"></i><span class="action-label">template management</span>
+</button>
+<button aria-label="Create with template" class="btn btn-outline-light workspace-action-btn" id="btn-new-from-template" title="Create with template">
+<i class="fas fa-clone"></i><span class="action-label">Create with template</span>
+</button>
+<button aria-label="Add manual" class="btn btn-warning workspace-action-btn" id="btn-new-project" title="Add manual">
+<i class="fas fa-video"></i><span class="action-label">Add manual</span>
+</button>
+</div>
+</div>
+<div class="projects-overview-grid">
+<article class="projects-stat-card">
+<span class="projects-stat-label">All manual</span>
+<strong class="projects-stat-value" id="home-stat-total">0</strong>
+<span class="projects-stat-note" id="home-stat-total-note">Registered</span>
+</article>
+<article class="projects-stat-card">
+<span class="projects-stat-label">Now open to the public</span>
+<strong class="projects-stat-value" id="home-stat-published">0</strong>
+<span class="projects-stat-note">Status that can be shared</span>
+</article>
+<article class="projects-stat-card">
+<span class="projects-stat-label">draft</span>
+<strong class="projects-stat-value" id="home-stat-draft">0</strong>
+<span class="projects-stat-note">The proposal being edited subject</span>
+</article>
+<article class="projects-stat-card">
+<span class="projects-stat-label">template</span>
+<strong class="projects-stat-value" id="home-stat-template">0</strong>
+<span class="projects-stat-note">reusable base</span>
+</article>
+<article class="projects-stat-card">
+<span class="projects-stat-label">plan</span>
+<strong class="projects-stat-value" id="home-stat-plans">0</strong>
+<span class="projects-stat-note" id="home-stat-plans-note">including in progress</span>
+</article>
+<article class="projects-stat-card projects-stat-card-alert">
+<span class="projects-stat-label">Action required</span>
+<strong class="projects-stat-value" id="home-stat-attention">0</strong>
+<span class="projects-stat-note" id="home-stat-attention-note">Confirm attendance and approval</span>
+</article>
+</div>
+</section>
+<div class="project-home-board">
+<aside class="project-home-sidebar">
+<div class="project-home-sidebar-stack">
+<section class="project-directory-panel" id="project-directory-panel" style="display: none;">
+<div class="project-directory-head">
+<div class="project-directory-title-wrap">
+<div class="project-directory-title"><i class="fas fa-folder-tree"></i> Browse by department</div>
+</div>
+<div class="project-directory-actions">
+<span class="project-directory-selection" data-i18n="home.filters.department.all" id="project-tree-selection-label">All departments</span>
+<button class="btn btn-sm btn-outline-secondary" id="btn-reset-tree-filter">
+<i class="fas fa-rotate-left"></i> <span data-i18n="home.filters.department.all">All departments</span>
+                                    </button>
+</div>
+</div>
+<div class="project-department-tree" id="project-department-tree"></div>
+</section>
+<details class="home-fold-panel home-fold-panel-sidebar" id="project-filter-panel">
+<summary>
+<div>
+<span class="home-fold-kicker">Filter</span>
+<span class="home-fold-title" data-i18n="home.filters.title">Advanced filters</span>
+</div>
+<span class="home-fold-summary" data-i18n="home.filters.summary.all" id="filter-summary-text">Showing all manuals</span>
+</summary>
+<div class="home-fold-inner">
+<div class="home-fold-toolbar">
+<p class="home-fold-description" data-i18n="home.filters.description">Open this only when you need to narrow further by keywords or tags.</p>
+<button class="btn btn-sm btn-outline-secondary" data-i18n="common.clear" id="btn-clear-filters">Clear</button>
+</div>
+<div class="card home-filter-card">
+<div class="card-body">
+<div class="row g-3">
+<div class="col-12">
+<label class="form-label" data-i18n="common.department" for="filter-department">Department</label>
+<select class="form-select" id="filter-department">
+<option data-i18n="home.filters.department.all" value="">All departments</option>
+<!-- Department list is added dynamically -->
+</select>
+</div>
+<div class="col-12">
+<label class="form-label" for="filter-task">Work Content</label>
+<input class="form-control" data-i18n-placeholder="home.filters.task.placeholder" id="filter-task" placeholder="Search by task" type="text"/>
+</div>
+<div class="col-12">
+<label class="form-label" for="filter-title">manual name</label>
+<input class="form-control" data-i18n-placeholder="home.filters.title.placeholder" id="filter-title" placeholder="Search by manual title" type="text"/>
+</div>
+<div class="col-12">
+<label class="form-label" for="filter-keyword">Full text keyword</label>
+<input class="form-control" data-i18n-placeholder="home.filters.keyword.placeholder" id="filter-keyword" placeholder="Search descriptions, detailed descriptions, and step text" type="text"/>
+</div>
+<div class="col-12">
+<label class="form-label" for="filter-tags">tag</label>
+<input class="form-control" data-i18n-placeholder="home.filters.tags.placeholder" id="filter-tags" placeholder="Example: safety, inspection" type="text"/>
+</div>
+<div class="col-12">
+<label class="form-label" for="filter-template-only">template</label>
+<select class="form-select" id="filter-template-only">
+<option value="">all</option>
+<option value="1">template only</option>
+<option value="0">Normal manual only</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</div>
+</details>
+<details class="home-fold-panel home-fold-panel-sidebar" id="project-plan-panel">
+<summary>
+<div>
+<span class="home-fold-kicker">Planning</span>
+<span class="home-fold-title">Creation planning table</span>
+</div>
+<span class="home-fold-summary" id="plan-summary-text">Closed on first display</span>
+</summary>
+<div class="home-fold-inner">
+<div class="home-fold-toolbar">
+<p class="home-fold-description">Register your future maintenance schedule here and follow it later on GANTT Display.</p>
+<button class="btn btn-sm btn-outline-secondary" id="btn-open-plan-board">
+<i class="fas fa-chart-gantt"></i> gantt display
+                                    </button>
+</div>
+<div class="card plan-compact-card">
+<div class="card-body">
+<form class="row g-2 align-items-end mb-3" id="plan-form">
+<div class="col-12">
+<label class="form-label" for="plan-title">Title</label>
+<input class="form-control" id="plan-title" placeholder="Example: New employee OJT video maintenance" required="" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-department">organization</label>
+<select class="form-select" id="plan-department">
+<option value="">Not set</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-priority">priority</label>
+<select class="form-select" id="plan-priority">
+<option value="high">high</option>
+<option selected="" value="medium">Medium</option>
+<option value="low">low</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-status">Status</label>
+<select class="form-select" id="plan-status">
+<option value="planned">schedule</option>
+<option value="in_progress">in progress</option>
+<option value="blocked">on hold</option>
+<option value="done">completion</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-start-date">start</label>
+<input class="form-control" id="plan-start-date" type="date"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-due-date">deadline</label>
+<input class="form-control" id="plan-due-date" type="date"/>
+</div>
+<div class="col-md-6 d-grid">
+<button class="btn btn-outline-primary" type="submit">addition</button>
+</div>
+</form>
+<div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+<label class="form-label mb-0 small text-muted" data-i18n="common.department" for="plan-department-filter">Department</label>
+<select class="form-select form-select-sm" id="plan-department-filter" style="max-width: 220px;">
+<option data-i18n="home.filters.department.all" value="">All departments</option>
+</select>
+</div>
+<div class="list-group small" id="plan-list"></div>
+</div>
+</div>
+</div>
+</details>
+</div>
+</aside>
+<section class="project-home-main">
+<div class="projects-signal-grid">
+<div class="projects-signal-slot" id="learning-alerts-container" style="display: none;"></div>
+<div class="projects-signal-slot" id="approval-queue-container" style="display: none;"></div>
+</div>
+<div class="project-list-surface">
+<div class="project-list-toolbar mb-3">
+<div class="project-list-toolbar-main">
+<span class="badge rounded-pill bg-primary" id="projects-count-badge">0</span>
+<span class="project-list-toolbar-title">manual in display</span>
+</div>
+<span class="project-list-toolbar-note" id="projects-filter-summary">Showing all manuals</span>
+</div>
+<div class="row g-4" id="projects-list">
+<!-- Manual cards are added here dynamically -->
+</div>
+<!-- Message when manual is not found -->
+<div class="text-center py-5" id="no-projects-message" style="display: none;">
+<div class="alert alert-info">
+                                There is no corresponding manual. Please change the subject of the filter clause.
+                            </div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Creation plan Gantt screen -->
+<div class="workspace-screen workspace-screen-plan" id="plan-board-container" style="display: none;">
+<div class="workspace-header workspace-header-slate mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">Planning</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-chart-gantt"></i></span>
+<h1>Creation plan gantt</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<a aria-label="How to use this screen" class="btn btn-outline-info btn-sm workspace-action-btn" href="help.html#help-ops" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<button aria-label="Excel output" class="btn btn-success btn-sm workspace-action-btn" id="btn-plan-board-export-excel" title="Excel output">
+<i class="fas fa-file-excel"></i><span class="action-label">Excel output</span>
+</button>
+<button aria-label="Reload" class="btn btn-outline-secondary btn-sm workspace-action-btn" id="btn-plan-board-refresh" title="Reload">
+<i class="fas fa-rotate"></i><span class="action-label">Reload</span>
+</button>
+</div>
+</div>
+<div class="alert alert-danger" id="plan-board-error" style="display: none;"></div>
+<div class="plan-board-workspace">
+<aside class="plan-board-sidebar">
+<div class="plan-board-sidebar-stack">
+<div class="card mb-4">
+<div class="card-header">Create/edit plan</div>
+<div class="card-body">
+<form class="row g-3" id="plan-board-form">
+<input id="plan-board-editing-id" type="hidden"/>
+<div class="col-12">
+<label class="form-label" for="plan-board-title">Title</label>
+<input class="form-control" id="plan-board-title" placeholder="Example: Prepared a new line training video" required="" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-board-department">organization</label>
+<select class="form-select" id="plan-board-department">
+<option value="">Not set</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-board-priority">priority</label>
+<select class="form-select" id="plan-board-priority">
+<option value="high">high</option>
+<option selected="" value="medium">Medium</option>
+<option value="low">low</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-board-status">Status</label>
+<select class="form-select" id="plan-board-status">
+<option value="planned">schedule</option>
+<option value="in_progress">in progress</option>
+<option value="blocked">on hold</option>
+<option value="done">completion</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="plan-board-start-date">start date</label>
+<input class="form-control" id="plan-board-start-date" type="date"/>
+</div>
+<div class="col-12">
+<label class="form-label" for="plan-board-due-date">Due date</label>
+<input class="form-control" id="plan-board-due-date" type="date"/>
+</div>
+<div class="col-12">
+<label class="form-label" for="plan-board-note">memo</label>
+<input class="form-control" id="plan-board-note" placeholder="Example: Shoot in the 1st week, edit in the 2nd week" type="text"/>
+</div>
+<div class="col-12 d-grid">
+<button class="btn btn-primary" id="btn-plan-board-save" type="submit">Save</button>
+</div>
+<div class="col-12 d-grid">
+<button class="btn btn-outline-secondary" id="btn-plan-board-cancel" style="display: none;" type="button">edit cancel</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</aside>
+<section class="plan-board-main">
+<div class="card mb-4">
+<div class="card-header">gantt chart</div>
+<div class="card-body">
+<div class="text-muted" id="plan-gantt-empty">I don't have a plan. Please create one using the form above.</div>
+<div class="plan-gantt-scroll" id="plan-gantt-scroll" style="display: none;">
+<div id="plan-gantt-header"></div>
+<div id="plan-gantt-body"></div>
+</div>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header">Plan list (edit/change status)</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>Title</th>
+<th>organization</th>
+<th>priority</th>
+<th>Status</th>
+<th>start</th>
+<th>deadline</th>
+<th>operation</th>
+</tr>
+</thead>
+<tbody id="plan-board-table-body"></tbody>
+</table>
+</div>
+</div>
+</section></div>
+</div>
+</div>
+<!-- Notification list screen -->
+<div class="workspace-screen workspace-screen-notifications" id="notifications-container" style="display: none;">
+<div class="workspace-header workspace-header-amber mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">Notifications</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-bell"></i></span>
+<h1>Notification list</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<a aria-label="How to use this screen" class="btn btn-outline-info btn-sm workspace-action-btn" href="help.html#help-learning" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<label class="form-label mb-0 small text-muted" for="notification-page-filter">display</label>
+<select class="form-select form-select-sm" id="notification-page-filter" style="width: 140px;">
+<option value="all">all</option>
+<option value="unread">Unread only</option>
+</select>
+<button aria-label="Reload" class="btn btn-outline-secondary btn-sm workspace-action-btn" id="btn-notification-refresh" title="Reload">
+<i class="fas fa-rotate"></i><span class="action-label">Reload</span>
+</button>
+<button aria-label="All read" class="btn btn-outline-primary btn-sm workspace-action-btn" id="btn-notification-read-all-page" title="All read">
+<i class="fas fa-check-double"></i><span class="action-label">All read</span>
+</button>
+</div>
+</div>
+<div class="alert alert-danger" id="notifications-page-error" style="display: none;"></div>
+<div class="card">
+<div class="card-body p-0">
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+<thead class="table-light">
+<tr>
+<th style="width: 110px;">Status</th>
+<th style="width: 190px;">date and time</th>
+<th style="width: 150px;">Type</th>
+<th style="min-width: 180px;">Title</th>
+<th>Content</th>
+<th style="width: 210px;">operation</th>
+</tr>
+</thead>
+<tbody id="notifications-page-table-body"></tbody>
+</table>
+</div>
+<div class="small text-muted px-3 py-3" id="notifications-page-empty" style="display: none;">
+                        There are no notifications.
+                    </div>
+</div>
+</div>
+</div>
+<!-- Operation dashboard screen -->
+<div class="workspace-screen workspace-screen-dashboard" id="dashboard-container" style="display: none;">
+<div class="workspace-header workspace-header-indigo mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">Insight</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-chart-line"></i></span>
+<h1>Operations dashboard</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<a aria-label="How to use this screen" class="btn btn-outline-info btn-sm workspace-action-btn" href="help.html#help-report" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<label class="form-label mb-0 small text-muted" for="dashboard-days">Aggregation period</label>
+<select class="form-select form-select-sm" id="dashboard-days" style="width: 130px;">
+<option value="7">Last 7 days</option>
+<option selected="" value="30">Last 30 days</option>
+<option value="90">Last 90 days</option>
+</select>
+<button aria-label="update" class="btn btn-outline-primary btn-sm workspace-action-btn" id="btn-refresh-dashboard" title="update">
+<i class="fas fa-rotate"></i><span class="action-label">update</span>
+</button>
+</div>
+</div>
+<div class="alert alert-danger" id="dashboard-error" style="display: none;"></div>
+<div class="alert alert-light border" id="dashboard-loading" style="display: none;">
+                Aggregation is in progress. Please wait...
+            </div>
+<div id="dashboard-content" style="display: none;">
+<div class="row g-3 mb-3">
+<div class="col-6 col-md-4 col-xl-2">
+<div class="card dashboard-metric-card">
+<div class="card-body">
+<div class="dashboard-metric-label">All manual</div>
+<div class="dashboard-metric-value" id="ds-total-projects">0</div>
+</div>
+</div>
+</div>
+<div class="col-6 col-md-4 col-xl-2">
+<div class="card dashboard-metric-card">
+<div class="card-body">
+<div class="dashboard-metric-label">Public manual</div>
+<div class="dashboard-metric-value" id="ds-published-projects">0</div>
+</div>
+</div>
+</div>
+<div class="col-6 col-md-4 col-xl-2">
+<div class="card dashboard-metric-card">
+<div class="card-body">
+<div class="dashboard-metric-label">View rate</div>
+<div class="dashboard-metric-value" id="ds-view-coverage-rate">0%</div>
+</div>
+</div>
+</div>
+<div class="col-6 col-md-4 col-xl-2">
+<div class="card dashboard-metric-card">
+<div class="card-body">
+<div class="dashboard-metric-label">completion rate</div>
+<div class="dashboard-metric-value" id="ds-completion-rate">0%</div>
+</div>
+</div>
+</div>
+<div class="col-6 col-md-4 col-xl-2">
+<div class="card dashboard-metric-card">
+<div class="card-body">
+<div class="dashboard-metric-label">Average number of seconds viewed</div>
+<div class="dashboard-metric-value" id="ds-avg-watch-seconds">0s</div>
+</div>
+</div>
+</div>
+<div class="col-6 col-md-4 col-xl-2">
+<div class="card dashboard-metric-card">
+<div class="card-body">
+<div class="dashboard-metric-label">average quiz score</div>
+<div class="dashboard-metric-value" id="ds-avg-quiz-score">-</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-5">
+<div class="card h-100">
+<div class="card-header">Daily trends</div>
+<div class="card-body">
+<div class="small" id="dashboard-daily-list"></div>
+</div>
+</div>
+</div>
+<div class="col-lg-7">
+<div class="card h-100">
+<div class="card-header">By manual (View/Completion/Quiz)</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>manual</th>
+<th>organization</th>
+<th>View</th>
+<th>completion rate</th>
+<th>quiz average</th>
+</tr>
+</thead>
+<tbody id="dashboard-top-projects-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-lg-7">
+<div class="card h-100">
+<div class="card-header">By viewer (who saw what)</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>Viewer</th>
+<th>View</th>
+<th>completion rate</th>
+<th>quiz average</th>
+<th>Final View</th>
+</tr>
+</thead>
+<tbody id="dashboard-viewer-stats-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="col-lg-5">
+<div class="card h-100">
+<div class="card-header">Summary by organization</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>organization</th>
+<th>subject</th>
+<th>View</th>
+<th>completion rate</th>
+</tr>
+</thead>
+<tbody id="dashboard-department-stats-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header">Latest events</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>date and time</th>
+<th>Viewer</th>
+<th>event</th>
+<th>manual</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody id="dashboard-recent-events-body"></tbody>
+</table>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header">AI procedure analysis log (administrator)</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>date and time</th>
+<th>manual</th>
+<th>Video type</th>
+<th>mode</th>
+<th>route</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody id="dashboard-ai-logs-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Human resources development screen -->
+<div class="workspace-screen workspace-screen-skills" id="skills-container" style="display: none;">
+<div class="workspace-header workspace-header-teal mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">Growth</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-graduation-cap"></i></span>
+<h1>Training total management</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<a aria-label="How to use this screen" class="btn btn-outline-info workspace-action-btn" href="help.html#help-skill-map" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<button aria-label="Skill CSV template output" class="btn btn-outline-success workspace-action-btn" id="btn-export-skill-csv-template" style="display: none;" title="Skill CSV template output">
+<i class="fas fa-file-csv"></i><span class="action-label">CSV template</span>
+</button>
+<button aria-label="Skill CSV import" class="btn btn-outline-success workspace-action-btn" id="btn-import-skill-csv" style="display: none;" title="Skill CSV import">
+<i class="fas fa-file-arrow-up"></i><span class="action-label">CSV import</span>
+</button>
+<input accept=".csv,text/csv" hidden="" id="skill-csv-file" type="file"/>
+<button aria-label="Reload" class="btn btn-outline-secondary workspace-action-btn" id="btn-skill-refresh" title="Reload">
+<i class="fas fa-rotate"></i><span class="action-label">Reload</span>
+</button>
+<button aria-label="New skill map" class="btn btn-primary workspace-action-btn" id="btn-new-skill-map" title="New skill map">
+<i class="fas fa-plus"></i><span class="action-label">New skill map</span>
+</button>
+</div>
+</div>
+<div class="alert alert-light border mb-3" data-i18n-html="skills.quickWorkflow.html">
+<strong>Quick workflow:</strong> 1. Select a department 2. Enter the main and sub categories 3. Update proficiency and OJT. Review approval notices and training progress on one screen.
+            </div>
+<div class="skills-workspace">
+<aside class="skills-workspace-sidebar">
+<div class="card mb-3">
+<div class="card-header">Organization/Skill Map</div>
+<div class="card-body">
+<label class="form-label" for="skill-department-filter">subject organization</label>
+<select class="form-select mb-2" id="skill-department-filter"></select>
+<div class="list-group small" id="skill-map-list"></div>
+<div class="small text-muted mt-2" id="skill-map-empty">There is no skill map.</div>
+</div>
+</div>
+</aside>
+<section class="skills-workspace-main">
+<ul class="nav nav-tabs" id="skills-tabs" role="tablist">
+<li class="nav-item" role="presentation">
+<button class="nav-link active" data-bs-target="#skills-tab-map" data-bs-toggle="tab" role="tab" type="button">Skill mapEdit</button>
+</li>
+<li class="nav-item" role="presentation">
+<button class="nav-link" data-bs-target="#skills-tab-bulk" data-bs-toggle="tab" role="tab" type="button">Batch input</button>
+</li>
+<li class="nav-item" role="presentation">
+<button class="nav-link" data-bs-target="#skills-tab-analytics" data-bs-toggle="tab" role="tab" type="button">acquisition analysis</button>
+</li>
+<li class="nav-item" role="presentation">
+<button class="nav-link" data-bs-target="#skills-tab-ojt" data-bs-toggle="tab" role="tab" type="button">Educational plan (OJT Gantt)</button>
+</li>
+</ul>
+<div class="tab-content border border-top-0 rounded-bottom p-3 bg-white">
+<div class="tab-pane fade show active" id="skills-tab-map" role="tabpanel">
+<div class="row g-3 mb-3">
+<div class="col-md-4">
+<label class="form-label" for="skill-map-title">Title</label>
+<input class="form-control" id="skill-map-title" placeholder="Example: Help Organization Skills Map" type="text"/>
+</div>
+<div class="col-md-2">
+<label class="form-label" for="skill-map-version-month">year and month</label>
+<input class="form-control" id="skill-map-version-month" type="month"/>
+</div>
+<div class="col-md-2">
+<label class="form-label" for="skill-map-status">Status</label>
+<select class="form-select" id="skill-map-status">
+<option value="draft">draft</option>
+<option selected="" value="active">active</option>
+<option value="archived">archived</option>
+</select>
+</div>
+<div class="col-md-2 d-flex align-items-end">
+<div class="form-check">
+<input checked="" class="form-check-input" id="skill-map-current" type="checkbox"/>
+<label class="form-check-label" for="skill-map-current">Current version</label>
+</div>
+</div>
+<div class="col-md-2 d-grid gap-2">
+<button class="btn btn-primary" id="btn-save-skill-map">Basic informationSave</button>
+<button class="btn btn-outline-danger" id="btn-delete-skill-map">Delete</button>
+</div>
+<div class="col-12">
+<label class="form-label" for="skill-map-note">memo</label>
+<textarea class="form-control" id="skill-map-note" placeholder="Evaluation criteria and operational rules" rows="2"></textarea>
+</div>
+<div class="col-12">
+<div class="alert alert-warning mb-0 small" id="skill-map-guidance">
+                                        Create a new month by duplicating the previous month's version using `New Skill Map`. Please do not change the year and month of the past version and use it for the new moon.
+                                    </div>
+</div>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-2">
+<strong>Skill item (large item / small item)</strong>
+<div class="d-flex gap-2">
+<button class="btn btn-sm btn-outline-success" id="btn-export-skill-map" type="button">
+<i class="fas fa-file-excel"></i> Skill map printing
+                                    </button>
+<button class="btn btn-sm btn-outline-secondary" id="btn-create-skill-snapshot" type="button">
+<i class="fas fa-clock-rotate-left"></i> HistorySave
+                                    </button>
+<button class="btn btn-sm btn-outline-secondary" id="btn-sync-skill-task-types" type="button">
+<i class="fas fa-shuffle"></i> Transfer to Task type
+                                    </button>
+<button class="btn btn-sm btn-outline-primary" id="btn-add-skill-category" type="button">
+<i class="fas fa-plus"></i> Add large item
+                                    </button>
+</div>
+</div>
+<div id="skill-categories-editor"></div>
+<div class="text-end mb-3">
+<button class="btn btn-success" id="btn-save-skill-items">ItemSave</button>
+</div>
+<div class="card">
+<div class="card-header">History (year/month)</div>
+<div class="card-body">
+<div class="list-group list-group-flush small" id="skill-map-history-list"></div>
+</div>
+</div>
+</div>
+<div class="tab-pane fade" id="skills-tab-bulk" role="tabpanel">
+<div class="card mb-3">
+<div class="card-body">
+<div class="skill-bulk-toolbar">
+<div>
+<div class="small text-muted">Enter all related organizations</div>
+<div class="skill-bulk-summary" id="skill-bulk-summary">Loading target organization.</div>
+<div class="small text-muted mt-1" data-i18n-html="skills.bulk.helper">
+                                                You can update the skills and affiliated users of the current organization and parent/child organization at once in a similar order to the skill map.<br/>
+                                                Fine adjustments to achieved level and memo can be made from the individual input of "acquisition analysis".
+                                            </div>
+</div>
+<div class="skill-bulk-toolbar-actions">
+<label class="form-check">
+<input checked="" class="form-check-input" id="skill-bulk-include-parents" type="checkbox"/>
+<span class="form-check-label">Include parent organization</span>
+</label>
+<label class="form-check">
+<input checked="" class="form-check-input" id="skill-bulk-include-children" type="checkbox"/>
+<span class="form-check-label">Include child organizations</span>
+</label>
+<button class="btn btn-sm btn-outline-secondary" id="btn-skill-bulk-reload" type="button">
+<i class="fas fa-rotate"></i> Reload related organizations
+                                            </button>
+<button class="btn btn-sm btn-outline-secondary" disabled="" id="btn-skill-bulk-reset" type="button">
+<i class="fas fa-rotate-left"></i> revert changes
+                                            </button>
+<button class="btn btn-sm btn-primary" disabled="" id="btn-save-skill-bulk" type="button">
+<i class="fas fa-floppy-disk"></i> Batch save
+                                            </button>
+</div>
+</div>
+<div class="small text-muted mt-2">Unsaved changes: <span id="skill-bulk-unsaved-count">0</span> subject</div>
+</div>
+</div>
+<div class="skill-bulk-sections" id="skill-bulk-sections">
+<div class="text-muted small">Loading now.</div>
+</div>
+<div class="skill-bulk-dock">
+<div class="skill-bulk-dock-actions">
+<span class="skill-bulk-dock-count">Unsaved <span id="skill-bulk-unsaved-count-floating">0</span> subject</span>
+<button class="btn btn-sm btn-outline-secondary" disabled="" id="btn-skill-bulk-reset-floating" type="button">
+<i class="fas fa-rotate-left"></i> revert changes
+                                    </button>
+<button class="btn btn-sm btn-primary" disabled="" id="btn-save-skill-bulk-floating" type="button">
+<i class="fas fa-floppy-disk"></i> Batch save
+                                    </button>
+</div>
+</div>
+</div>
+<div class="tab-pane fade" id="skills-tab-analytics" role="tabpanel">
+<div class="card mb-3">
+<div class="card-body">
+<div class="row g-3 align-items-end">
+<div class="col-md-3">
+<label class="form-label" for="skill-analysis-month">Analysis date</label>
+<input class="form-control" id="skill-analysis-month" type="month"/>
+</div>
+<div class="col-md-9">
+<div class="small text-muted">Displayed time</div>
+<div class="fw-semibold" id="skill-analytics-context">When you select a target year and month, the skill map and learning status that are valid as of that month will be displayed.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row g-3 mb-3">
+<div class="col-md-4">
+<div class="card h-100">
+<div class="card-body">
+<div class="text-muted small">subject user</div>
+<div class="display-6" id="skill-summary-user-count">0</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card h-100">
+<div class="card-body">
+<div class="text-muted small">Skill item</div>
+<div class="display-6" id="skill-summary-item-count">0</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card h-100">
+<div class="card-body">
+<div class="text-muted small">Organizational learning rate</div>
+<div class="display-6" id="skill-summary-completion-rate">0%</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header d-flex justify-content-between align-items-center">
+<span>Analysis by user</span>
+<button class="btn btn-sm btn-outline-success" id="btn-export-skill-analytics" type="button">
+<i class="fas fa-file-excel"></i> AnalysisExcel
+                                    </button>
+</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>username</th>
+<th>full name</th>
+<th>authority</th>
+<th>acquisition</th>
+<th>Achievement rate</th>
+<th>update</th>
+</tr>
+</thead>
+<tbody id="skill-users-table-body"></tbody>
+</table>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">Personal skill analysis</div>
+<div class="card-body">
+<div class="text-muted" id="skill-user-profile-panel">When you select a user, the organization to which they belong and their skill map progress will be displayed.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">learning matrix</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle skill-matrix-table">
+<thead>
+<tr id="skill-matrix-table-head"></tr>
+</thead>
+<tbody id="skill-matrix-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="tab-pane fade" id="skills-tab-ojt" role="tabpanel">
+<div class="row g-3">
+<div class="col-xl-4">
+<div class="card mb-3">
+<div class="card-header">OJT plan creation</div>
+<div class="card-body">
+<form class="row g-2" id="ojt-plan-form">
+<div class="col-12">
+<label class="form-label" for="ojt-plan-title">plan name</label>
+<input class="form-control" id="ojt-plan-title" required="" type="text"/>
+</div>
+<div class="col-12">
+<label class="form-label" for="ojt-plan-owner">person in charge</label>
+<select class="form-select" id="ojt-plan-owner">
+<option value="">Not set</option>
+</select>
+</div>
+<div class="col-6">
+<label class="form-label" for="ojt-plan-start">start</label>
+<input class="form-control" id="ojt-plan-start" type="date"/>
+</div>
+<div class="col-6">
+<label class="form-label" for="ojt-plan-due">deadline</label>
+<input class="form-control" id="ojt-plan-due" type="date"/>
+</div>
+<div class="col-6">
+<label class="form-label" for="ojt-plan-priority">priority</label>
+<select class="form-select" id="ojt-plan-priority">
+<option value="high">high</option>
+<option selected="" value="medium">medium</option>
+<option value="low">low</option>
+</select>
+</div>
+<div class="col-6">
+<label class="form-label" for="ojt-plan-status">Status</label>
+<select class="form-select" id="ojt-plan-status">
+<option selected="" value="planned">planned</option>
+<option value="in_progress">in_progress</option>
+<option value="blocked">blocked</option>
+<option value="done">done</option>
+</select>
+</div>
+<div class="col-12">
+<label class="form-label" for="ojt-plan-note">memo</label>
+<input class="form-control" id="ojt-plan-note" type="text"/>
+</div>
+<div class="col-12 d-grid">
+<button class="btn btn-primary" type="submit">PlanSave</button>
+</div>
+</form>
+</div>
+</div>
+<div class="card">
+<div class="card-header">OJT plan list</div>
+<div class="card-body">
+<div class="list-group small" id="ojt-plans-list"></div>
+</div>
+</div>
+</div>
+<div class="col-xl-8">
+<div class="card mb-3">
+<div class="card-header d-flex justify-content-between align-items-center">
+<span>OJT task creation</span>
+<div class="d-flex gap-2">
+<button class="btn btn-sm btn-outline-success" id="btn-export-ojt-plan" type="button">
+<i class="fas fa-file-excel"></i> Excel output
+                                                </button>
+</div>
+</div>
+<div class="card-body">
+<div class="small text-muted mb-2" id="ojt-current-plan-label">Plan not selected</div>
+<form class="row g-2" id="ojt-task-form">
+<div class="col-md-6">
+<label class="form-label" for="ojt-task-title">task name</label>
+<input class="form-control" id="ojt-task-title" required="" type="text"/>
+</div>
+<div class="col-md-3">
+<label class="form-label" for="ojt-task-assigned-user">manager</label>
+<select class="form-select" id="ojt-task-assigned-user">
+<option value="">Not set</option>
+</select>
+</div>
+<div class="col-md-3">
+<label class="form-label" for="ojt-task-skill-item">stringing skills</label>
+<select class="form-select" id="ojt-task-skill-item">
+<option value="">please select</option>
+</select>
+</div>
+<div class="col-md-3">
+<label class="form-label" for="ojt-task-start">start</label>
+<input class="form-control" id="ojt-task-start" type="date"/>
+</div>
+<div class="col-md-3">
+<label class="form-label" for="ojt-task-due">deadline</label>
+<input class="form-control" id="ojt-task-due" type="date"/>
+</div>
+<div class="col-md-2">
+<label class="form-label" for="ojt-task-progress">progress%</label>
+<input class="form-control" id="ojt-task-progress" max="100" min="0" type="number" value="0"/>
+</div>
+<div class="col-md-2">
+<label class="form-label" for="ojt-task-status">Status</label>
+<select class="form-select" id="ojt-task-status">
+<option value="planned">planned</option>
+<option value="in_progress">in_progress</option>
+<option value="blocked">blocked</option>
+<option value="done">done</option>
+</select>
+</div>
+<div class="col-md-2 d-grid">
+<label class="form-label"> </label>
+<button class="btn btn-outline-primary" type="submit">Add task</button>
+</div>
+<div class="col-12">
+<label class="form-label" for="ojt-task-note">memo</label>
+<input class="form-control" id="ojt-task-note" type="text"/>
+</div>
+</form>
+</div>
+</div>
+<div class="card mb-3">
+<div class="card-header">OJT Gantt</div>
+<div class="card-body">
+<div class="text-muted" id="ojt-gantt-empty">There are no tasks.</div>
+<div class="plan-gantt-scroll" id="ojt-gantt-scroll" style="display: none;">
+<div id="ojt-gantt-header"></div>
+<div id="ojt-gantt-body"></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">OJT task list</div>
+<div class="card-body table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>task</th>
+<th>in charge</th>
+<th>skill</th>
+<th>start</th>
+<th>deadline</th>
+<th>progress</th>
+<th>Status</th>
+<th>operation</th>
+</tr>
+</thead>
+<tbody id="ojt-tasks-table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Organization management screen -->
+<div class="workspace-screen workspace-screen-departments" id="departments-container" style="display: none;">
+<div class="workspace-header workspace-header-rose mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">Organization</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-sitemap"></i></span>
+<h1>Departments</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<a aria-label="How to use this screen" class="btn btn-outline-info workspace-action-btn" href="help.html#help-departments" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<button aria-label="Organization CSV template output" class="btn btn-outline-success workspace-action-btn" id="btn-export-departments-csv-template" style="display: none;" title="Organization CSV template output">
+<i class="fas fa-file-csv"></i><span class="action-label">CSV template</span>
+</button>
+<button aria-label="Organization CSV import" class="btn btn-outline-success workspace-action-btn" id="btn-import-departments-csv" style="display: none;" title="Organization CSV import">
+<i class="fas fa-file-arrow-up"></i><span class="action-label">CSV import</span>
+</button>
+<input accept=".csv,text/csv" hidden="" id="departments-csv-file" type="file"/>
+<button aria-label="Add initial organization" class="btn btn-outline-secondary workspace-action-btn" id="btn-seed-hierarchy" title="Add initial organization">
+<i class="fas fa-sitemap"></i><span class="action-label">Add initial organization</span>
+</button>
+<button aria-label="new organization" class="btn btn-primary workspace-action-btn" id="btn-new-department" title="new organization">
+<i class="fas fa-plus"></i><span class="action-label">new organization</span>
+</button>
+</div>
+</div>
+<div class="alert alert-info mb-4" id="departments-readonly-note" style="display: none;">
+                This screen is for viewing only. Only administrators can add, edit, and delete organizations, work types, and approval routes.
+            </div>
+<div class="departments-workspace">
+<aside class="departments-sidebar">
+<div class="card mb-4">
+<div class="card-header">Organization list</div>
+<div class="card-body">
+<ul class="list-group" id="departments-list">
+<!-- Department list will be added here dynamically -->
+</ul>
+</div>
+</div>
+</aside>
+<section class="departments-main">
+<div class="card mb-4">
+<div class="card-header">Approval flow company settings</div>
+<div class="card-body">
+<div class="form-check mb-2">
+<input class="form-check-input" id="company-default-approval-required" type="checkbox"/>
+<label class="form-check-label" for="company-default-approval-required">
+                                    New manual enables Approval flow by default
+                                </label>
+</div>
+<div class="small text-muted mb-2" id="company-approval-setting-meta">Not set</div>
+<button class="btn btn-sm btn-outline-primary" id="btn-save-company-approval-setting">
+<i class="fas fa-save"></i> Save company settings
+                            </button>
+</div>
+</div>
+<div class="card mb-4" id="department-progress-card">
+<div class="card-header d-flex justify-content-between align-items-center">
+<span>Organization progress dashboard</span>
+<small class="text-muted" id="department-progress-scope">Not selected</small>
+</div>
+<div class="card-body">
+<div class="text-center py-3 text-muted" id="department-progress-empty">
+                                Please select your organization from the left
+                            </div>
+<div id="department-progress-content" style="display: none;">
+<div class="row g-2 mb-3">
+<div class="col-sm-6">
+<div class="dept-progress-kpi">
+<div class="dept-progress-kpi-label">education progress</div>
+<div class="dept-progress-kpi-value" id="dept-kpi-education-rate">0.0%</div>
+<div class="progress" style="height: 8px;">
+<div class="progress-bar bg-success" id="dept-kpi-education-bar" role="progressbar" style="width: 0%;"></div>
+</div>
+</div>
+</div>
+<div class="col-sm-6">
+<div class="dept-progress-kpi">
+<div class="dept-progress-kpi-label">manualprogress</div>
+<div class="dept-progress-kpi-value" id="dept-kpi-manual-rate">0.0%</div>
+<div class="progress" style="height: 8px;">
+<div class="progress-bar bg-primary" id="dept-kpi-manual-bar" role="progressbar" style="width: 0%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="small text-muted mb-1">Education breakdown</div>
+<div class="dept-progress-line"><span>Course completion rate</span><span id="dept-learning-rate">0.0%</span></div>
+<div class="progress mb-2" style="height: 6px;">
+<div class="progress-bar bg-info" id="dept-learning-bar" role="progressbar" style="width: 0%;"></div>
+</div>
+<div class="dept-progress-line"><span>OJT completion rate</span><span id="dept-ojt-rate">0.0%</span></div>
+<div class="progress mb-2" style="height: 6px;">
+<div class="progress-bar bg-warning" id="dept-ojt-bar" role="progressbar" style="width: 0%;"></div>
+</div>
+<div class="dept-progress-line"><span>Skill acquisition rate</span><span id="dept-skill-rate">0.0%</span></div>
+<div class="progress mb-3" style="height: 6px;">
+<div class="progress-bar bg-secondary" id="dept-skill-bar" role="progressbar" style="width: 0%;"></div>
+</div>
+<div class="small text-muted mb-1">manual breakdown</div>
+<div class="dept-progress-line"><span>Publication rate</span><span id="dept-manual-publish-rate">0.0%</span></div>
+<div class="progress mb-2" style="height: 6px;">
+<div class="progress-bar bg-primary" id="dept-manual-publish-bar" role="progressbar" style="width: 0%;"></div>
+</div>
+<div class="dept-progress-line"><span>Planned completion rate</span><span id="dept-manual-plan-rate">0.0%</span></div>
+<div class="progress mb-3" style="height: 6px;">
+<div class="progress-bar bg-dark" id="dept-manual-plan-bar" role="progressbar" style="width: 0%;"></div>
+</div>
+<div class="d-flex flex-wrap gap-2 dept-progress-badges">
+<span class="badge text-bg-light">Target users: <span id="dept-stat-users">0</span></span>
+<span class="badge text-bg-light">Course assignment: <span id="dept-stat-learning-total">0</span></span>
+<span class="badge text-bg-light">OJT tasks: <span id="dept-stat-ojt-total">0</span></span>
+<span class="badge text-bg-light">manual: <span id="dept-stat-project-total">0</span></span>
+</div>
+<div class="mt-3">
+<div class="small text-muted mb-1">Creation/Publishing in the last 6 months</div>
+<div class="table-responsive">
+<table class="table table-sm align-middle mb-0">
+<thead>
+<tr>
+<th>month</th>
+<th>create</th>
+<th>public</th>
+</tr>
+</thead>
+<tbody id="department-progress-monthly-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-4" id="department-skillmap-export-card">
+<div class="card-header d-flex justify-content-between align-items-center">
+<span>Skill map printing (selected organization)</span>
+<small class="text-muted" id="department-skillmap-target">Not selected</small>
+</div>
+<div class="card-body">
+<div class="row g-2 align-items-end">
+<div class="col-sm-6">
+<label class="form-label" for="department-skillmap-month">subjectYear/Month</label>
+<input class="form-control" id="department-skillmap-month" type="month"/>
+</div>
+<div class="col-sm-6 d-grid">
+<button class="btn btn-outline-success" disabled="" id="btn-department-skillmap-export" type="button">
+<i class="fas fa-file-excel"></i> Skill map printing
+                                    </button>
+</div>
+</div>
+<div class="small text-muted mt-2" id="department-skillmap-meta">
+                                Select an organization in the tree on the left.
+                            </div>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header">Task type</div>
+<div class="card-body">
+<div class="text-center py-3" id="no-department-selected">
+                                Please select your organization from the left
+                            </div>
+<div id="tasks-container" style="display: none;">
+<button class="btn btn-sm btn-primary mb-3" id="btn-new-task">
+<i class="fas fa-plus"></i> New Task type
+                                </button>
+<ul class="list-group" id="tasks-list">
+<!-- Work type list will be added here dynamically -->
+</ul>
+</div>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header d-flex justify-content-between align-items-center">
+<span>Approval route definition</span>
+<button aria-label="new route" class="btn btn-sm btn-primary workspace-action-btn" id="btn-new-approval-route" title="new route">
+<i class="fas fa-plus"></i><span class="action-label">new route</span>
+</button>
+</div>
+<div class="card-body">
+<div class="list-group small" id="approval-routes-list">
+<div class="text-muted">Loading route...</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Manual editing/creation screen -->
+<div class="workspace-screen workspace-screen-editor" id="project-editor-container" style="display: none;">
+<div class="workspace-header workspace-header-ink mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">Editing</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-pen-ruler"></i></span>
+<h1 id="project-editor-title">New manual</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<a aria-label="How to use this screen" class="btn btn-outline-info workspace-action-btn" href="help.html#help-project-edit" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<button aria-label="Separate window full screen editing" class="btn btn-outline-dark workspace-action-btn" id="btn-open-fullscreen-editor" title="Separate window full screen editing">
+<i class="fas fa-up-right-from-square"></i><span class="action-label">Separate window full screen editing</span>
+</button>
+<button aria-label="return" class="btn btn-secondary workspace-action-btn" id="btn-back-to-projects" title="return">
+<i class="fas fa-arrow-left"></i><span class="action-label">return</span>
+</button>
+</div>
+</div>
+<div class="editor-workbench-grid">
+<aside class="editor-side-column editor-side-column-left">
+<div class="editor-sticky-stack">
+<div class="card mb-4 editor-info-card">
+<div class="card-header d-flex justify-content-between align-items-center">
+<span>Manual information</span>
+<span class="badge text-bg-light" id="project-editor-mode-badge">design</span>
+</div>
+<div class="card-body">
+<form id="project-form">
+<div class="mb-3">
+<label class="form-label" for="project-title">Title</label>
+<input class="form-control" id="project-title" required="" type="text"/>
+</div>
+<div class="row g-2 mb-3">
+<div class="col-md-6">
+<label class="form-label" for="project-default-language">Default language</label>
+<select class="form-select" id="project-default-language"></select>
+<div class="form-text">This is the standard language when creating a new language. This cannot be changed in the existing manual.</div>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="project-current-language">Editing language</label>
+<select class="form-select" id="project-current-language"></select>
+<div class="form-text" id="project-current-language-help">For new content, the current display language is saved as the default language.</div>
+</div>
+</div>
+<div class="mb-3">
+<label class="form-label" for="project-department">Department</label>
+<select class="form-select" id="project-department">
+<option value="">please select</option>
+<!-- Department list will be added here dynamically -->
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="project-task">Task type</label>
+<select class="form-select" id="project-task">
+<option value="">please select</option>
+<!-- Work type list will be added here dynamically -->
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="project-description">explanation</label>
+<textarea class="form-control" id="project-description" placeholder="I will briefly write down what this manual will convey." rows="3"></textarea>
+</div>
+<div class="mb-3">
+<label class="form-label" for="project-detailed-description-editor">Detailed description</label>
+<div class="knowledge-editor-shell project-rich-editor-shell">
+<div aria-label="Detailed description editing tools" class="knowledge-editor-toolbar" id="project-detailed-description-toolbar" role="toolbar">
+<button class="btn btn-sm btn-outline-secondary" data-command="undo" title="Undo" type="button">
+<i class="fas fa-rotate-left"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-command="redo" title="Redo" type="button">
+<i class="fas fa-rotate-right"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-block="H2" title="largeHeading" type="button">
+<i class="fas fa-heading"></i> large
+                                                </button>
+<button class="btn btn-sm btn-outline-secondary" data-block="H3" title="Subheading" type="button">
+<i class="fas fa-heading"></i> small
+                                                </button>
+<button class="btn btn-sm btn-outline-secondary" data-block="P" title="Body" type="button">
+                                                    Body
+                                                </button>
+<button class="btn btn-sm btn-outline-secondary" data-command="bold" title="Bold" type="button">
+<i class="fas fa-bold"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-command="italic" title="Italic" type="button">
+<i class="fas fa-italic"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-command="underline" title="Underline" type="button">
+<i class="fas fa-underline"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-command="insertUnorderedList" title="Bulleted list" type="button">
+<i class="fas fa-list-ul"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-command="insertOrderedList" title="Numbered list" type="button">
+<i class="fas fa-list-ol"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-block="BLOCKQUOTE" title="Quote" type="button">
+<i class="fas fa-quote-right"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-action="link" title="Link" type="button">
+<i class="fas fa-link"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-command="unlink" title="Remove link" type="button">
+<i class="fas fa-link-slash"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-command="insertHorizontalRule" title="Divider" type="button">
+<i class="fas fa-minus"></i>
+</button>
+<button class="btn btn-sm btn-outline-secondary" data-action="clear-format" title="Clear formatting" type="button">
+<i class="fas fa-eraser"></i>
+</button>
+</div>
+<div aria-multiline="true" class="knowledge-rich-editor project-rich-editor" contenteditable="true" data-placeholder="You can enter pre-work cautions, required tools, step context, common mistakes, and pre-publish checks exactly as you want them shown." id="project-detailed-description-editor" role="textbox"></div>
+<textarea class="d-none" id="project-detailed-description"></textarea>
+</div>
+</div>
+<div class="editor-detail-preview mb-3">
+<div class="editor-detail-preview-header">Viewing screen image</div>
+<div class="markdown-content editor-detail-preview-body" id="project-detailed-description-preview">
+<p class="text-muted mb-0">As you type, the formatting results will appear here.</p>
+</div>
+</div>
+<div class="mb-3">
+<label class="form-label" for="project-tags">Tags (comma separated)</label>
+<input class="form-control" id="project-tags" placeholder="Examples: safety, newbies, daily inspections" type="text"/>
+</div>
+<div class="form-check mb-2">
+<input class="form-check-input" id="project-is-template" type="checkbox"/>
+<label class="form-check-label" for="project-is-template">Treat as a template</label>
+</div>
+<div class="mb-3">
+<label class="form-label" for="project-template-category">Template classification</label>
+<input class="form-control" id="project-template-category" placeholder="Examples: manufacturing standards, safety training" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="project-visibility">Visibility</label>
+<select class="form-select" id="project-visibility">
+<option value="private">Author only</option>
+<option value="department">Within Department</option>
+<option value="selected_users">specific user</option>
+<option value="selected_departments">specific organization</option>
+<option value="company">Company-wide</option>
+</select>
+<div class="form-text">Lists and counts are not displayed to unauthorized users.</div>
+</div>
+<div class="mb-3" id="project-access-users-group" style="display: none;">
+<label class="form-label" for="project-access-users">View authorized users</label>
+<select class="form-select" id="project-access-users" multiple="" size="8"></select>
+<div class="form-text">Set only if you select public access to specific users. You can select multiple items.</div>
+</div>
+<div class="mb-3" id="project-access-departments-group" style="display: none;">
+<label class="form-label" for="project-access-departments">View Permitted Organization</label>
+<select class="form-select" id="project-access-departments" multiple="" size="8"></select>
+<div class="form-text">Set only if you choose to publish to a specific organization. You can select multiple items.</div>
+</div>
+<div class="mb-3">
+<label class="form-label" for="project-status">Status</label>
+<select class="form-select" id="project-status">
+<option value="draft">draft</option>
+<option value="published">public</option>
+<option value="archived">archive</option>
+</select>
+</div>
+<div class="form-check mb-3">
+<input class="form-check-input" id="project-approval-required" type="checkbox"/>
+<label class="form-check-label" for="project-approval-required">Use approval flow (optional)</label>
+<div class="form-text">OFF: Immediately published as before / ON: Application → Publish after administrator approval</div>
+</div>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn btn-primary" id="btn-save-project" type="submit">Save</button>
+<button class="btn btn-danger" id="btn-delete-project" style="display: none;" type="button">Delete</button>
+</div>
+</form>
+</div>
+</div>
+<div class="card mb-4" id="approval-workflow-card" style="display: none;">
+<div class="card-header">Approval flow</div>
+<div class="card-body">
+<div class="mb-2">Current approval status: <span class="badge bg-secondary" id="approval-status-badge">Not set</span></div>
+<div class="small text-muted mb-3" id="approval-meta-text">Approval flows are disabled in this manual.</div>
+<div class="mb-3">
+<label class="form-label" for="approval-request-comment">Application comment (optional)</label>
+<textarea class="form-control" id="approval-request-comment" placeholder="Enter the review perspective and request details" rows="2"></textarea>
+</div>
+<div class="d-grid mb-3">
+<button class="btn btn-outline-primary" id="btn-submit-approval" type="button">
+<i class="fas fa-paper-plane"></i> Submit approval request
+                                    </button>
+</div>
+<div id="approval-admin-actions" style="display: none;">
+<label class="form-label" for="approval-review-comment">review comments</label>
+<textarea class="form-control mb-2" id="approval-review-comment" placeholder="Reasons for approval/rejection" rows="2"></textarea>
+<div class="d-flex gap-2">
+<button class="btn btn-success" id="btn-approve-project" type="button">
+<i class="fas fa-check"></i> Approve and publish
+                                        </button>
+<button class="btn btn-outline-danger" id="btn-reject-project" type="button">
+<i class="fas fa-rotate-left"></i> remand
+                                        </button>
+</div>
+</div>
+<hr/>
+<div class="small fw-bold mb-2">Approval history</div>
+<div class="small text-muted" id="approval-history-list">No history.</div>
+</div>
+</div>
+<div class="card mb-4" id="share-options-card" style="display: none;">
+<div class="card-header">sharing options</div>
+<div class="card-body">
+<div class="mb-3" id="share-link-container" style="display: none;">
+<label class="form-label">shared link</label>
+<div class="input-group">
+<input class="form-control" id="share-link" readonly="" type="text"/>
+<button class="btn btn-outline-secondary" id="btn-copy-link" type="button">
+<i class="fas fa-copy"></i> copy
+                                        </button>
+<button class="btn btn-outline-danger" id="btn-remove-share" type="button">
+<i class="fas fa-times"></i> Stop sharing
+                                        </button>
+</div>
+<div class="form-text" id="share-link-expiry"></div>
+</div>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn btn-success" id="btn-generate-share" type="button">
+<i class="fas fa-share-alt"></i> Share link generation
+                                    </button>
+<button class="btn btn-primary" hidden id="btn-download-html" type="button">
+<i class="fas fa-download"></i> Download as HTML
+                                    </button>
+<button class="btn btn-outline-primary" hidden id="btn-download-qr-label" type="button">
+<i class="fas fa-qrcode"></i> QR label PDF
+                                    </button>
+</div>
+</div>
+</div>
+<div class="card mb-4 admin-only" id="learning-assignment-card" style="display: none;">
+<div class="card-header">Learning management (course deadlines/reminders)</div>
+<div class="card-body">
+<div class="row g-2 align-items-end">
+<div class="col-md-12">
+<label class="form-label" for="learning-assign-department">Assigned organization</label>
+<select class="form-select" id="learning-assign-department">
+<option value="">Assign to manual organization</option>
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="learning-due-date">Course deadline</label>
+<input class="form-control" id="learning-due-date" type="date"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="learning-required-score">Passing standard score (optional)</label>
+<input class="form-control" id="learning-required-score" max="100" min="0" placeholder="Example: 80" step="1" type="number"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="learning-remind-every">Reminder interval (days)</label>
+<input class="form-control" id="learning-remind-every" max="30" min="1" type="number" value="3"/>
+</div>
+<div class="col-md-6 d-grid">
+<button class="btn btn-outline-primary" id="btn-assign-learning" type="button">
+<i class="fas fa-user-check"></i> Assign courses to organizations
+                                        </button>
+</div>
+</div>
+<div class="small text-muted mt-3" id="learning-project-summary"></div>
+</div>
+</div>
+<div class="card mb-4" id="media-upload-card" style="display: none;">
+<div class="card-header">Import material</div>
+<div class="card-body">
+<form id="media-upload-form">
+<div class="mb-3">
+<label class="form-label" for="media-file">Choose file</label>
+<input accept="video/*,image/*,.mp4,.webm,.ogg,.ogv,.mov,.m4v,.3gp,.3g2,.jpg,.jpeg,.png,.gif,.svg,.webp,.bmp,.heic,.heif" class="form-control" id="media-file" type="file"/>
+</div>
+<button class="btn btn-primary" type="submit">Upload</button>
+</form>
+<div class="form-text mt-2">You can also add videos transferred from your smartphone here. After saving, it will be immediately reflected in the central clip list.</div>
+<div class="progress mt-3" id="upload-progress" style="display: none;">
+<div class="progress-bar" role="progressbar" style="width: 0%"></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<main class="editor-main-column">
+<div class="card mb-4" id="editor-empty-state">
+<div class="card-header">Getting Started Guide</div>
+<div class="card-body editor-empty-state-body">
+<div class="editor-empty-icon"><i class="fas fa-clapperboard"></i></div>
+<h4>First, save the basic information on the left.</h4>
+<p class="text-muted mb-4">When you save, the preview and timeline will open in the center, and the editing tools and material list will open on the right. Editing can be done by ``viewing the material,'' ``determining the playback position,'' and ``placing subtitles and explanations.''</p>
+<div class="editor-empty-checklist">
+<div><span>1</span> Write title, department, work type, and short description</div>
+<div><span>2</span> Edit by inputting while looking at the detailed explanation</div>
+<div><span>3</span> Save and then upload videos and images</div>
+</div>
+</div>
+</div>
+<div id="editor-container" style="display: none;">
+<div class="card mb-4 editor-preview-card">
+<div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+<span>Preview/Transport</span>
+<div class="editor-header-metrics">
+<span class="editor-status-pill"><i class="fas fa-clock"></i><span id="editor-current-time">0:00 / 0:10</span></span>
+<span class="editor-status-pill"><i class="fas fa-photo-film"></i><span id="selected-media-type-label">Material not selected</span></span>
+</div>
+</div>
+<div class="card-body">
+<div class="editor-stage-toolbar">
+<div class="quick-editor-toolbar">
+<div class="btn-group btn-group-sm" role="group">
+<button class="btn btn-outline-primary" id="quick-add-text" title="Text" type="button"><i class="fas fa-font"></i></button>
+<button class="btn btn-outline-primary" id="quick-add-caption" title="Caption" type="button"><i class="fas fa-closed-captioning"></i></button>
+<button class="btn btn-outline-primary" id="quick-add-arrow" title="Arrow" type="button"><i class="fas fa-long-arrow-alt-right"></i></button>
+<button class="btn btn-outline-primary" id="quick-add-rectangle" title="Rectangle" type="button"><i class="fas fa-square"></i></button>
+<button class="btn btn-outline-primary" id="quick-add-circle" title="Circle" type="button"><i class="fas fa-circle"></i></button>
+<button class="btn btn-outline-primary" id="quick-add-image-overlay" title="Image overlay" type="button"><i class="fas fa-image"></i></button>
+</div>
+<div class="btn-group btn-group-sm" role="group">
+<button class="btn btn-outline-secondary" id="quick-duplicate" title="Duplicate" type="button"><i class="fas fa-copy"></i></button>
+<button class="btn btn-outline-secondary" id="quick-front" title="Bring forward" type="button"><i class="fas fa-layer-group"></i></button>
+<button class="btn btn-outline-secondary" id="quick-back" title="Send backward" type="button"><i class="fas fa-layer-group"></i></button>
+<button class="btn btn-outline-danger" id="quick-delete" title="Delete" type="button"><i class="fas fa-trash"></i></button>
+<button class="btn btn-outline-secondary" id="quick-undo" title="Undo" type="button"><i class="fas fa-rotate-left"></i></button>
+<button class="btn btn-outline-secondary" id="quick-redo" title="Redo" type="button"><i class="fas fa-rotate-right"></i></button>
+</div>
+</div>
+<div class="editor-transport-toolbar">
+<div class="btn-group btn-group-sm" role="group">
+<button class="btn btn-outline-secondary" id="btn-seek-back-large" type="button"><i class="fas fa-backward-step"></i> Go back 5 seconds</button>
+<button class="btn btn-outline-secondary" id="btn-seek-back-small" type="button"><i class="fas fa-backward"></i> Go back 1 second</button>
+<button class="btn btn-sm btn-outline-secondary" id="btn-play" type="button">
+<i class="fas fa-play"></i> reproduction
+                                            </button>
+<button class="btn btn-sm btn-outline-secondary" id="btn-pause" type="button">
+<i class="fas fa-pause"></i> pause
+                                            </button>
+<button class="btn btn-sm btn-outline-secondary" id="btn-stop" type="button">
+<i class="fas fa-stop"></i> Stop
+                                            </button>
+<button class="btn btn-outline-secondary" id="btn-seek-forward-small" type="button">advance 1 second <i class="fas fa-forward"></i></button>
+<button class="btn btn-outline-secondary" id="btn-seek-forward-large" type="button">Go forward 5 seconds <i class="fas fa-forward-step"></i></button>
+</div>
+</div>
+<div class="editor-cut-toolbar">
+<div class="btn-group btn-group-sm" role="group">
+<button class="btn btn-outline-dark" data-editor-action="mark-in" type="button"><i class="fas fa-i-cursor"></i> IN</button>
+<button class="btn btn-outline-dark" data-editor-action="mark-out" type="button"><i class="fas fa-outdent"></i> OUT</button>
+<button class="btn btn-outline-dark" data-editor-action="split" type="button"><i class="fas fa-scissors"></i> cut</button>
+<button class="btn btn-outline-danger" data-editor-action="delete-range" type="button"><i class="fas fa-trash-can"></i> Delete range</button>
+<button class="btn btn-outline-secondary" data-editor-action="trim-to-range" type="button"><i class="fas fa-crop-simple"></i> Leave IN-OUT</button>
+<button class="btn btn-outline-secondary" data-editor-action="slow-range" type="button"><i class="fas fa-gauge-low"></i> range throw</button>
+<button class="btn btn-outline-secondary" data-editor-action="freeze" type="button"><i class="fas fa-pause"></i> Add static</button>
+<button class="btn btn-outline-secondary" data-editor-action="reset-edits" type="button"><i class="fas fa-arrow-rotate-left"></i> edit reset</button>
+</div>
+</div>
+</div>
+<div class="editor-preview-stage">
+<div class="position-relative" id="preview-container">
+<div class="ratio ratio-16x9" id="video-container">
+<video controls="" id="preview-video" playsinline="" preload="none" webkit-playsinline=""></video>
+</div>
+<div class="text-center mb-3" id="image-container" style="display: none;">
+<img alt="Preview image" class="img-fluid" id="preview-image"/>
+</div>
+<div class="position-absolute top-0 start-0 w-100 h-100" id="elements-container">
+<!-- Elements (text, shapes, etc.) are added here dynamically -->
+</div>
+<div class="subtitle-overlay-layer" data-i18n-ignore="1" id="subtitle-overlay-layer">
+<div aria-label="Subtitle overlay editor" class="subtitle-overlay-display" data-i18n-aria-label="editor.subtitle.overlay.ariaLabel" data-i18n-title="editor.subtitle.overlay.title" id="subtitle-overlay-display" role="textbox" tabindex="0" title="Click to edit the current subtitle on preview. If no subtitle is shown, click to insert one."></div>
+</div>
+</div>
+</div>
+<div class="editor-selected-media-bar">
+<div class="editor-selected-media-primary">
+<div class="editor-meta-label">Selected clip</div>
+<div class="editor-selected-media-name" id="selected-media-name">No material yet</div>
+</div>
+<div class="editor-selected-media-summary text-muted small" id="selected-media-summary">Save the information on the left and upload the material, and the length and type of the video or image will be displayed here.</div>
+<div class="editor-edit-meta">
+<div class="editor-edit-chip">
+<span>IN</span>
+<strong id="edit-mark-in-label">Not set</strong>
+</div>
+<div class="editor-edit-chip">
+<span>OUT</span>
+<strong id="edit-mark-out-label">Not set</strong>
+</div>
+<div class="editor-edit-chip">
+<span>After editing</span>
+<strong id="selected-media-edited-duration">0:10</strong>
+</div>
+</div>
+</div>
+<div class="editor-seek-grid mt-3">
+<div>
+<label class="form-label mb-1" for="timeline-seek">seek</label>
+<input class="form-range" id="timeline-seek" max="10" min="0" step="0.1" type="range" value="0"/>
+</div>
+<div class="editor-inline-actions">
+<button class="btn btn-outline-secondary btn-sm" id="btn-step-time-current" type="button">
+<i class="fas fa-location-crosshairs"></i> Insert current position into step time
+                                        </button>
+<button class="btn btn-outline-secondary btn-sm" id="btn-subtitle-new-at-current" type="button">
+<i class="fas fa-plus"></i> Create subtitles from current location
+                                        </button>
+</div>
+</div>
+<div class="editor-bottom-toolbar mt-3">
+<div class="editor-transport-toolbar">
+<div class="btn-group btn-group-sm" role="group">
+<button class="btn btn-outline-secondary" data-editor-action="seek-back-large" type="button"><i class="fas fa-backward-step"></i> Go back 5 seconds</button>
+<button class="btn btn-outline-secondary" data-editor-action="seek-back-small" type="button"><i class="fas fa-backward"></i> Go back 1 second</button>
+<button class="btn btn-outline-secondary" data-editor-action="play" type="button"><i class="fas fa-play"></i> reproduction</button>
+<button class="btn btn-outline-secondary" data-editor-action="pause" type="button"><i class="fas fa-pause"></i> pause</button>
+<button class="btn btn-outline-secondary" data-editor-action="stop" type="button"><i class="fas fa-stop"></i> Stop</button>
+<button class="btn btn-outline-secondary" data-editor-action="seek-forward-small" type="button">advance 1 second <i class="fas fa-forward"></i></button>
+<button class="btn btn-outline-secondary" data-editor-action="seek-forward-large" type="button">Go forward 5 seconds <i class="fas fa-forward-step"></i></button>
+</div>
+</div>
+<div class="editor-cut-toolbar">
+<div class="btn-group btn-group-sm" role="group">
+<button class="btn btn-outline-dark" data-editor-action="mark-in" type="button"><i class="fas fa-i-cursor"></i> IN</button>
+<button class="btn btn-outline-dark" data-editor-action="mark-out" type="button"><i class="fas fa-outdent"></i> OUT</button>
+<button class="btn btn-outline-dark" data-editor-action="split" type="button"><i class="fas fa-scissors"></i> cut</button>
+<button class="btn btn-outline-danger" data-editor-action="delete-range" type="button"><i class="fas fa-trash-can"></i> Delete range</button>
+<button class="btn btn-outline-secondary" data-editor-action="trim-to-range" type="button"><i class="fas fa-crop-simple"></i> Leave IN-OUT</button>
+<button class="btn btn-outline-secondary" data-editor-action="slow-range" type="button"><i class="fas fa-gauge-low"></i> range throw</button>
+<button class="btn btn-outline-secondary" data-editor-action="freeze" type="button"><i class="fas fa-pause"></i> Add static</button>
+<button class="btn btn-outline-secondary" data-editor-action="reset-edits" type="button"><i class="fas fa-arrow-rotate-left"></i> edit reset</button>
+</div>
+</div>
+</div>
+<div class="small text-muted text-end" id="timeline-seek-label">0:00 / 0:10</div>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+<span>timeline</span>
+<div class="d-flex flex-wrap align-items-center gap-2">
+<label class="small text-muted mb-0" for="timeline-zoom">zoom</label>
+<input class="form-range editor-timeline-zoom" id="timeline-zoom" max="140" min="30" step="10" type="range" value="50"/>
+<span class="small fw-semibold" id="timeline-zoom-label">50px/sec</span>
+</div>
+</div>
+<div class="card-body">
+<div class="editor-inline-actions mb-3">
+<button class="btn btn-outline-secondary btn-sm" id="btn-subtitle-start-from-current" type="button">
+<i class="fas fa-left-long"></i> Subtitle start = current position
+                                    </button>
+<button class="btn btn-outline-secondary btn-sm" id="btn-subtitle-end-from-current" type="button">
+<i class="fas fa-right-long"></i> End of subtitles = current location
+                                    </button>
+<button class="btn btn-outline-secondary btn-sm" id="btn-fit-timeline" type="button">
+<i class="fas fa-arrows-left-right-to-line"></i> standard zoom
+                                    </button>
+</div>
+<div class="editor-timeline-hint small text-muted mb-2">
+                                    You can rearrange the selected video clips by dragging them. Right-click to open IN/OUT, cut, delete range, slow, and add static at that position. You can adjust the position of the element bar by dragging it, and the display time by resizing it left and right. Text can be edited on the fly by double-clicking on the video.
+                                </div>
+<div class="overflow-auto" id="timeline-container">
+<div class="d-flex border-bottom mb-2" id="timeline-ruler"></div>
+<div id="timeline-tracks">
+<!-- Timeline tracks are added here dynamically -->
+</div>
+</div>
+<div class="editor-context-menu" hidden="" id="timeline-context-menu">
+<div class="editor-context-menu-title" id="timeline-context-title">Edit timeline</div>
+<button class="editor-context-menu-item" data-timeline-action="mark-in-here" type="button"><i class="fas fa-i-cursor"></i> IN here</button>
+<button class="editor-context-menu-item" data-timeline-action="mark-out-here" type="button"><i class="fas fa-outdent"></i> OUT here</button>
+<button class="editor-context-menu-item" data-timeline-action="split-here" type="button"><i class="fas fa-scissors"></i> cut here</button>
+<button class="editor-context-menu-item" data-needs-range="1" data-timeline-action="delete-selection" type="button"><i class="fas fa-trash-can"></i> Delete IN-OUT</button>
+<button class="editor-context-menu-item" data-needs-range="1" data-timeline-action="trim-selection" type="button"><i class="fas fa-crop-simple"></i> Leave only IN-OUT</button>
+<button class="editor-context-menu-item" data-needs-range="1" data-timeline-action="slow-selection" type="button"><i class="fas fa-gauge-low"></i> Throw IN-OUT</button>
+<button class="editor-context-menu-item" data-timeline-action="freeze-here" type="button"><i class="fas fa-pause"></i> Add rest/stop here</button>
+</div>
+</div>
+</div>
+<div class="row g-4">
+<div class="col-xl-5">
+<div class="card mb-4 mb-xl-0">
+<div class="card-header">ステップ（説明）</div>
+<div class="card-body">
+<form class="row g-2 align-items-end mb-3" id="step-form">
+<div class="col-md-3">
+<label class="form-label" for="step-time">時間(秒)</label>
+<input class="form-control" id="step-time" min="0" step="0.1" type="number" value="0"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="step-text">説明</label>
+<input class="form-control" id="step-text" placeholder="例: バルブを時計回りに90度閉める" required="" type="text"/>
+</div>
+<div class="col-md-3 d-grid">
+<button class="btn btn-outline-primary" type="submit">
+<i class="fas fa-plus"></i> 追加
+                                                </button>
+</div>
+</form>
+<div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+<button class="btn btn-outline-secondary btn-sm" id="btn-ai-step-analysis" title="AIを使って動画から手順と字幕の下地を作成します" type="button">
+<i class="fas fa-robot"></i> AIで手順作成
+                                            </button>
+<select class="form-select form-select-sm" id="step-ai-apply-mode" style="width: 140px;">
+<option value="replace">既存手順を置換</option>
+<option value="append">既存手順へ追加</option>
+</select>
+<button class="btn btn-outline-primary btn-sm" disabled="" id="btn-ai-step-apply" type="button">
+<i class="fas fa-check"></i> 解析結果を反映
+                                            </button>
+<span class="small text-muted" id="step-ai-status">動画を選択して実行すると、手順と字幕の下地をまとめて作成します。</span>
+</div>
+<div class="small text-muted mb-2" id="step-ai-meta">動画タイプ: 未解析 / 解析モード: -</div>
+<details class="mb-2">
+<summary class="small text-muted">AI解析ログ</summary>
+<pre class="small bg-light border rounded p-2 mb-0" id="step-ai-log" style="max-height: 220px; overflow: auto;">まだ解析していません。</pre>
+</details>
+<div class="small text-muted mb-2" id="step-ai-preview-summary">まだプレビューは作成されていません。</div>
+<div class="small mb-2" id="step-ai-preview-diff"></div>
+<div class="list-group small mb-2" id="step-ai-preview-list"></div>
+<div class="small text-muted mb-3">再生位置を合わせてから `手順時刻に現在位置を入れる` を押すと、動画と説明のズレを減らせます。</div>
+<div class="list-group small" id="steps-list"></div>
+</div>
+</div>
+</div>
+<div class="col-xl-7">
+<div class="card mb-4 mb-xl-0">
+<div class="card-header">Practical management (tasks, subtitles, narration, history)</div>
+<div class="card-body">
+<div class="mb-3">
+<form class="row g-2 align-items-end" id="task-form">
+<div class="col-md-8">
+<label class="form-label" for="task-instruction">task instructions</label>
+<input class="form-control" id="task-instruction" placeholder="Example: Update the explanation after 5 seconds to the 2026 version of the safety standards" required="" type="text"/>
+</div>
+<div class="col-md-2">
+<label class="form-label" for="task-due-date">期限</label>
+<input class="form-control" id="task-due-date" type="date"/>
+</div>
+<div class="col-md-2 d-grid">
+<button class="btn btn-outline-primary" type="submit">追加</button>
+</div>
+</form>
+<div class="list-group mt-2 small" id="task-list"></div>
+</div>
+<hr/>
+<div class="d-flex flex-wrap gap-2 align-items-end mb-3">
+<div>
+<label class="form-label" for="subtitle-language">字幕言語</label>
+<input class="form-control" id="subtitle-language" style="width: 90px;" type="text" value="ja"/>
+</div>
+<div>
+<label class="form-label" for="subtitle-translate-target-language">翻訳先</label>
+<input class="form-control" id="subtitle-translate-target-language" style="width: 90px;" type="text" value="en"/>
+</div>
+<button class="btn btn-outline-secondary" id="btn-auto-subtitle" type="button">
+<i class="fas fa-closed-captioning"></i> 字幕下地を生成
+                                            </button>
+<button class="btn btn-outline-secondary" id="btn-run-stt" type="button">
+<i class="fas fa-microphone-lines"></i> 実音声STT実行
+                                            </button>
+<button class="btn btn-outline-secondary" id="btn-translate-subtitles" type="button">
+<i class="fas fa-language"></i> ローカル翻訳
+                                            </button>
+</div>
+<form class="row g-2 align-items-end mb-2" id="subtitle-form">
+<div class="col-md-2">
+<label class="form-label" for="subtitle-start">開始</label>
+<input class="form-control" id="subtitle-start" min="0" step="0.1" type="number" value="0"/>
+</div>
+<div class="col-md-2">
+<label class="form-label" for="subtitle-end">終了</label>
+<input class="form-control" id="subtitle-end" min="0" step="0.1" type="number" value="2"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="subtitle-text">字幕テキスト</label>
+<textarea class="form-control" id="subtitle-text" placeholder="字幕内容を入力" rows="2"></textarea>
+</div>
+<div class="col-md-2 d-grid gap-1">
+<button class="btn btn-outline-primary" id="btn-save-subtitle" type="submit">保存</button>
+<button class="btn btn-outline-danger" id="btn-delete-subtitle" type="button">消去</button>
+</div>
+</form>
+<div class="editor-inline-actions mb-2">
+<button class="btn btn-outline-secondary btn-sm" id="btn-subtitle-start-from-current-inline" type="button">
+<i class="fas fa-left-long"></i> 現在位置を開始へ
+                                            </button>
+<button class="btn btn-outline-secondary btn-sm" id="btn-subtitle-end-from-current-inline" type="button">
+<i class="fas fa-right-long"></i> 現在位置を終了へ
+                                            </button>
+</div>
+<div class="list-group small mb-3" id="subtitle-list"></div>
+<hr/>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+<h6 class="mb-0">Understanding level check (quiz)</h6>
+<div class="editor-inline-actions">
+<button class="btn btn-outline-secondary btn-sm" id="btn-new-quiz" type="button">
+<i class="fas fa-plus"></i> new quiz
+                                                </button>
+<button class="btn btn-outline-secondary btn-sm" id="btn-reset-quiz" type="button">
+<i class="fas fa-rotate-left"></i> input reset
+                                                </button>
+</div>
+</div>
+<form class="row g-2 align-items-end mb-2" id="quiz-form">
+<div class="col-md-12">
+<label class="form-label" for="quiz-question">problem statement</label>
+<input class="form-control" id="quiz-question" placeholder="Example: What should you look at first in a safety check?" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="quiz-choice-a">Option A</label>
+<input class="form-control" id="quiz-choice-a" placeholder="Option A" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="quiz-choice-b">Option B</label>
+<input class="form-control" id="quiz-choice-b" placeholder="Option B" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="quiz-choice-c">Option C</label>
+<input class="form-control" id="quiz-choice-c" placeholder="any" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="quiz-choice-d">Option D</label>
+<input class="form-control" id="quiz-choice-d" placeholder="any" type="text"/>
+</div>
+<div class="col-md-3">
+<label class="form-label" for="quiz-correct-choice">correct answer</label>
+<select class="form-select" id="quiz-correct-choice">
+<option value="A">A</option>
+<option value="B">B</option>
+<option value="C">C</option>
+<option value="D">D</option>
+</select>
+</div>
+<div class="col-md-7">
+<label class="form-label" for="quiz-explanation">Explanation</label>
+<input class="form-control" id="quiz-explanation" placeholder="Explanation to display after answer" type="text"/>
+</div>
+<div class="col-md-2 d-grid gap-1">
+<button class="btn btn-outline-primary" type="submit">Save</button>
+<button class="btn btn-outline-danger" id="btn-delete-quiz" type="button">Delete</button>
+</div>
+</form>
+<div class="small text-muted mb-3">By turning the points you want to check after completing a task into a quiz, viewers can check their understanding.</div>
+<div class="list-group small mb-3" id="quiz-list"></div>
+<form class="row g-2 align-items-end" id="narration-upload-form">
+<div class="col-md-8">
+<label class="form-label" for="narration-file">Audio overwrite (narration)</label>
+<input accept="audio/*" class="form-control" id="narration-file" type="file"/>
+</div>
+<div class="col-md-2">
+<label class="form-label" for="narration-language">language</label>
+<input class="form-control" id="narration-language" type="text" value="ja"/>
+</div>
+<div class="col-md-2 d-grid">
+<button class="btn btn-outline-secondary" type="submit">Upload</button>
+</div>
+</form>
+<div class="list-group mt-2 small" id="narration-list"></div>
+<div class="mt-3">
+<h6>Audio editing (waveform, volume, noise suppression)</h6>
+<canvas class="w-100 border rounded bg-dark" height="120" id="audio-waveform" width="900"></canvas>
+<div class="row g-2 mt-2 align-items-end">
+<div class="col-md-3">
+<label class="form-label" for="audio-master-gain">master volume</label>
+<input class="form-range" id="audio-master-gain" max="2" min="0" step="0.01" type="range" value="1"/>
+</div>
+<div class="col-md-3">
+<div class="form-check mt-4">
+<input class="form-check-input" id="audio-noise-reduction" type="checkbox"/>
+<label class="form-check-label" for="audio-noise-reduction">noise suppression monitor</label>
+</div>
+</div>
+<div class="col-md-6 d-flex flex-wrap gap-2">
+<button class="btn btn-outline-secondary" id="btn-add-envelope-point" type="button">Add volume point to current time</button>
+<button class="btn btn-outline-danger" id="btn-clear-envelope" type="button">Clear volume point</button>
+</div>
+</div>
+<div class="list-group small mt-2" id="audio-envelope-list"></div>
+</div>
+<hr/>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn btn-outline-info" id="btn-load-report" type="button">Viewing report updated</button>
+<button class="btn btn-outline-dark" id="btn-distribute-template" type="button">Bulk distribution to departments</button>
+</div>
+<div class="mt-3 small" id="report-container"></div>
+<div class="mt-3">
+<h6>Change history</h6>
+<div class="list-group small" id="version-list"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<aside class="editor-side-column editor-side-column-right">
+<div id="editor-inspector-container" style="display: none;">
+<div class="editor-sticky-stack">
+<div class="card mb-4">
+<div class="card-header">editing tools</div>
+<div class="card-body">
+<div class="btn-toolbar editor-tool-groups" role="toolbar">
+<div class="btn-group" role="group">
+<button class="btn btn-outline-primary" id="btn-add-text" type="button">
+<i class="fas fa-font"></i> Text
+                                            </button>
+<button class="btn btn-outline-primary" id="btn-add-rectangle" type="button">
+<i class="fas fa-square"></i> Rectangle
+                                            </button>
+<button class="btn btn-outline-primary" id="btn-add-circle" type="button">
+<i class="fas fa-circle"></i> Circle
+                                            </button>
+<button class="btn btn-outline-primary" id="btn-add-arrow" type="button">
+<i class="fas fa-long-arrow-alt-right"></i> Arrow
+                                            </button>
+<button class="btn btn-outline-primary" id="btn-add-caption" type="button">
+<i class="fas fa-closed-captioning"></i> Caption
+                                            </button>
+<button class="btn btn-outline-primary" id="btn-add-image-overlay" type="button">
+<i class="fas fa-image"></i> Image overlay
+                                            </button>
+</div>
+<div class="btn-group" role="group">
+<button class="btn btn-outline-secondary" id="btn-duplicate-element" type="button">
+<i class="fas fa-copy"></i> Duplicate
+                                            </button>
+<button class="btn btn-outline-secondary" id="btn-bring-front" type="button">
+<i class="fas fa-layer-group"></i> Bring forward
+                                            </button>
+<button class="btn btn-outline-secondary" id="btn-send-back" type="button">
+<i class="fas fa-layer-group"></i> Send backward
+                                            </button>
+<button class="btn btn-outline-secondary" id="btn-undo" type="button">
+<i class="fas fa-rotate-left"></i> Undo
+                                            </button>
+<button class="btn btn-outline-secondary" id="btn-redo" type="button">
+<i class="fas fa-rotate-right"></i> Redo
+                                            </button>
+<button class="btn btn-outline-danger" disabled="" id="btn-delete-element" type="button">
+<i class="fas fa-trash"></i> Delete
+                                            </button>
+</div>
+</div>
+<div class="mt-3" id="element-properties" style="display: none;">
+<h5>Element properties</h5>
+<div class="small text-muted mb-2">Drag on the video to position it, resize it on all sides, and double-click to edit text directly.</div>
+<form id="element-properties-form">
+<div class="row">
+<div class="col-md-6">
+<div class="mb-2">
+<label class="form-label" for="element-content">Text</label>
+<textarea class="form-control" id="element-content" placeholder="Enter the text to be displayed on the video" rows="3"></textarea>
+</div>
+<div class="mb-2">
+<label class="form-label" for="element-color">color</label>
+<input class="form-control" id="element-color" type="color"/>
+</div>
+<div class="mb-2">
+<label class="form-label" for="element-background">background color</label>
+<input class="form-control" id="element-background" type="color"/>
+<div class="form-check form-switch mt-2">
+<input class="form-check-input" id="element-background-transparent" type="checkbox"/>
+<label class="form-check-label" for="element-background-transparent">No fill/transparent background</label>
+</div>
+<div class="form-text">When set to ON, the background of both shapes and text will be transparent.</div>
+</div>
+<div class="mb-2">
+<label class="form-label" for="element-font-size">font size</label>
+<input class="form-control" id="element-font-size" max="72" min="8" type="number"/>
+</div>
+</div>
+<div class="col-md-6">
+<div class="mb-2">
+<label class="form-label" for="element-width">width</label>
+<input class="form-control" id="element-width" min="1" type="number"/>
+</div>
+<div class="mb-2">
+<label class="form-label" for="element-height">height</label>
+<input class="form-control" id="element-height" min="1" type="number"/>
+</div>
+<div class="mb-2">
+<label class="form-label" for="element-start-time">Start time (seconds)</label>
+<input class="form-control" id="element-start-time" min="0" step="0.1" type="number"/>
+</div>
+<div class="mb-2">
+<label class="form-label" for="element-end-time">End time (seconds)</label>
+<input class="form-control" id="element-end-time" min="0" step="0.1" type="number"/>
+</div>
+<div class="mb-2">
+<label class="form-label" for="element-opacity">Transparency (0-1)</label>
+<input class="form-control" id="element-opacity" max="1" min="0" step="0.05" type="number"/>
+</div>
+<div class="mb-2">
+<label class="form-label" for="element-z-index">front and back layers</label>
+<input class="form-control" id="element-z-index" max="999" min="0" type="number"/>
+</div>
+</div>
+</div>
+<button class="btn btn-primary" type="submit">Applicable</button>
+</form>
+</div>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header">Clip/Image Browser</div>
+<div class="card-body">
+<div class="small text-muted mb-3">When you select a material from the list on the right, the central preview and timeline will be synchronized. Videos are displayed in seconds, and images are displayed as still images.</div>
+<div class="editor-media-browser" id="media-list">
+<!-- Media thumbnails are added here dynamically -->
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Editing tips</div>
+<div class="card-body small text-muted editor-tip-list">
+<div><strong>1.</strong> First, adjust the playback position, then place subtitles and instructions.</div>
+<div><strong>2.</strong> Increasing the zoom on the timeline makes it easier to correct small deviations.</div>
+<div><strong>3.</strong> If you include things to prepare, precautions, and failure examples in the detailed explanation, you will be less likely to get lost on site.</div>
+<div><strong>4.</strong> You can play/stop with `Space`, adjust layers with `[` `]`, and duplicate with `Ctrl/Cmd + D`.</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<div class="editor-action-dock" id="project-editor-action-dock">
+<div class="editor-action-dock-buttons">
+<button class="btn btn-outline-secondary" id="btn-back-to-projects-dock" type="button">
+<i class="fas fa-list"></i> Back to list
+                    </button>
+<button class="btn btn-outline-secondary" id="btn-scroll-top-project-dock" type="button">
+<i class="fas fa-arrow-up"></i> Top
+                    </button>
+<button class="btn btn-outline-danger" id="btn-delete-project-dock" style="display: none;" type="button">
+<i class="fas fa-trash"></i> Delete
+                    </button>
+<button class="btn btn-primary" form="project-form" id="btn-save-project-dock" type="submit">
+<i class="fas fa-floppy-disk"></i> Save
+                    </button>
+</div>
+</div>
+</div>
+<div class="workspace-screen workspace-screen-skill-resources" id="skill-resources-container" style="display: none;">
+<div class="workspace-header workspace-header-teal mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">Linked Resources</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-book-bookmark"></i></span>
+<h1>Materials related to selection skills</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<button aria-label="Reload" class="btn btn-outline-secondary workspace-action-btn" id="btn-skill-resources-reload" title="Reload">
+<i class="fas fa-rotate"></i><span class="action-label">Reload</span>
+</button>
+<button aria-label="Return to human resources development" class="btn btn-primary workspace-action-btn" id="btn-skill-resources-back" title="Return to human resources development">
+<i class="fas fa-arrow-left"></i><span class="action-label">Return to human resources development</span>
+</button>
+</div>
+</div>
+<div class="alert alert-danger" id="skill-resources-error" style="display: none;"></div>
+<div class="alert alert-light border" id="skill-resources-loading" style="display: none;">
+            Loading related materials. Please wait...
+        </div>
+<div id="skill-resources-content" style="display: none;">
+<div class="card mb-4">
+<div class="card-body">
+<div class="skill-resources-hero">
+<div class="skill-resources-hero-copy">
+<div class="small text-muted">Selected skill item</div>
+<h2 class="h4 mb-2" id="skill-resources-category-title">-</h2>
+<div class="text-muted mb-2" id="skill-resources-map-meta">-</div>
+<div class="small text-muted" id="skill-resources-summary-note">
+                                The manuals and knowledge that can be viewed are summarized starting from the work type with the same name as the minor item name under the major item.
+                            </div>
+</div>
+<div class="skill-resources-stat-grid">
+<article class="skill-resources-stat-card">
+<span class="skill-resources-stat-label">Related materials</span>
+<strong class="skill-resources-stat-value" id="skill-resources-total-count">0</strong>
+</article>
+<article class="skill-resources-stat-card">
+<span class="skill-resources-stat-label">manual</span>
+<strong class="skill-resources-stat-value" id="skill-resources-project-count">0</strong>
+</article>
+<article class="skill-resources-stat-card">
+<span class="skill-resources-stat-label">knowledge</span>
+<strong class="skill-resources-stat-value" id="skill-resources-knowledge-count">0</strong>
+</article>
+<article class="skill-resources-stat-card">
+<span class="skill-resources-stat-label">Task type</span>
+<strong class="skill-resources-stat-value" id="skill-resources-task-count">0</strong>
+</article>
+</div>
+</div>
+</div>
+</div>
+<div class="card mb-4">
+<div class="card-header">Tying work type</div>
+<div class="card-body">
+<div class="d-flex flex-wrap gap-2" id="skill-resources-task-type-list"></div>
+</div>
+</div>
+<div class="row g-4">
+<div class="col-xl-6">
+<div class="card h-100">
+<div class="card-header d-flex justify-content-between align-items-center">
+<span>Related manuals</span>
+<span class="badge rounded-pill bg-primary" id="skill-resources-project-count-badge">0</span>
+</div>
+<div class="card-body">
+<div class="list-group" id="skill-resources-project-list"></div>
+</div>
+</div>
+</div>
+<div class="col-xl-6">
+<div class="card h-100">
+<div class="card-header d-flex justify-content-between align-items-center">
+<span>Related knowledge</span>
+<span class="badge rounded-pill bg-success" id="skill-resources-knowledge-count-badge">0</span>
+</div>
+<div class="card-body">
+<div class="list-group" id="skill-resources-knowledge-list"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- User management screen -->
+<div class="workspace-screen workspace-screen-users" id="users-container" style="display: none;">
+<div class="workspace-header workspace-header-cobalt mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">Accounts</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-users"></i></span>
+<h1>Users</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<a aria-label="How to use this screen" class="btn btn-outline-info workspace-action-btn" href="help.html#help-users" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<button aria-label="User CSV template output" class="btn btn-outline-success workspace-action-btn" id="btn-export-users-csv-template" style="display: none;" title="User CSV template output">
+<i class="fas fa-file-csv"></i><span class="action-label">CSV template</span>
+</button>
+<button aria-label="User CSV import" class="btn btn-outline-success workspace-action-btn" id="btn-import-users-csv" style="display: none;" title="User CSV import">
+<i class="fas fa-file-arrow-up"></i><span class="action-label">CSV import</span>
+</button>
+<input accept=".csv,text/csv" hidden="" id="users-csv-file" type="file"/>
+<button aria-label="new user" class="btn btn-primary workspace-action-btn" id="btn-new-user" title="new user">
+<i class="fas fa-user-plus"></i><span class="action-label">new user</span>
+</button>
+</div>
+</div>
+<div class="alert alert-info mb-4" id="users-readonly-note" style="display: none;">
+                This screen is for viewing only. Only administrators can add, edit, and delete users.
+            </div>
+<!-- filter -->
+<div class="card mb-4">
+<div class="card-header">
+<div class="d-flex justify-content-between align-items-center">
+<span>Search/Filter</span>
+<button class="btn btn-sm btn-outline-secondary" id="btn-clear-user-filters">Clear</button>
+</div>
+</div>
+<div class="card-body">
+<div class="row g-3">
+<div class="col-md-4">
+<label class="form-label" for="filter-username">username</label>
+<input class="form-control" id="filter-username" placeholder="Search by username" type="text"/>
+</div>
+<div class="col-md-4">
+<label class="form-label" for="filter-user-role">authority</label>
+<select class="form-select" id="filter-user-role">
+<option value="">all privileges</option>
+<option value="admin">administrator</option>
+<option value="editor">editor</option>
+<option value="viewer">Viewer</option>
+</select>
+</div>
+<div class="col-md-4">
+<label class="form-label" for="filter-user-department">Department</label>
+<select class="form-select" id="filter-user-department">
+<option value="">All departments</option>
+<!-- Department list is added dynamically -->
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- User list table -->
+<div class="card">
+<div class="card-header">User list</div>
+<div class="card-body">
+<div class="table-responsive">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>ID</th>
+<th>username</th>
+<th>email address</th>
+<th>full name</th>
+<th>Department</th>
+<th>authority</th>
+<th>Creation date</th>
+<th>operation</th>
+</tr>
+</thead>
+<tbody id="users-list">
+<!-- User list is added dynamically -->
+</tbody>
+</table>
+</div>
+<!-- Message if user not found -->
+<div class="alert alert-info text-center" id="no-users-message" style="display: none;">
+                    No matching users found.
+                </div>
+</div>
+</div>
+</div>
+<div class="workspace-screen workspace-screen-settings" id="system-settings-container" style="display: none;">
+<div class="workspace-header workspace-header-rose mb-4">
+<div class="workspace-header-copy">
+<span class="workspace-kicker">System Settings</span>
+<div class="workspace-heading">
+<span class="workspace-header-icon"><i class="fas fa-sliders"></i></span>
+<h1>Settings</h1>
+</div>
+</div>
+<div class="workspace-header-actions">
+<a aria-label="How to use this screen" class="btn btn-outline-info workspace-action-btn" href="help.html#help-sso-scim" rel="noopener noreferrer" target="_blank" title="How to use this screen">
+<i class="fas fa-circle-question"></i><span class="action-label">How to use this screen</span>
+</a>
+<button aria-label="Reload" class="btn btn-outline-light workspace-action-btn" id="btn-system-settings-refresh" title="Reload">
+<i class="fas fa-rotate"></i><span class="action-label">Reload</span>
+</button>
+</div>
+</div>
+<div class="system-settings-grid">
+<div class="system-settings-stack">
+<div class="card">
+<div class="card-header">App settings summary</div>
+<div class="card-body">
+<div class="system-settings-summary" id="system-settings-summary"></div>
+<div class="system-settings-note">The app URL and base path are displayed based on `config.local.php` generated by install.php.</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="system-settings-section-head">
+<span><i class="fas fa-wave-square me-2"></i>External API/STT settings</span>
+<button class="btn btn-sm btn-primary" id="btn-save-stt-settings">
+<i class="fas fa-save me-1"></i>Save
+                            </button>
+</div>
+</div>
+<div class="card-body">
+<div class="alert alert-success" id="system-stt-alert" style="display:none;"></div>
+<div class="alert alert-info">
+                            If you want to operate with zero charges, please set the `faster-whisper command` and `local translation command`. OpenAI items are compatible settings for existing environments.
+                        </div>
+<div class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="system-local-stt-model">Local STT model</label>
+<input class="form-control" id="system-local-stt-model" placeholder="small / medium" type="text" value="small"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="system-local-stt-compute-type">Local STT calculation method</label>
+<input class="form-control" id="system-local-stt-compute-type" placeholder="int8 / float16 / float32" type="text" value="int8"/>
+</div>
+</div>
+<div class="mt-3">
+<label class="form-label" for="system-faster-whisper-command">faster-whisper command</label>
+<input class="form-control" id="system-faster-whisper-command" placeholder="Example: python3 /srv/nexsuite/scripts/local_stt_faster_whisper.py" type="text"/>
+</div>
+<div class="mt-3">
+<label class="form-label" for="system-local-translation-command">Local translation command</label>
+<input class="form-control" id="system-local-translation-command" placeholder="Example: python3 /srv/nexsuite/scripts/local_translate_subtitles.py" type="text"/>
+</div>
+<hr/>
+<div class="mb-3">
+<label class="form-label" for="system-openai-api-key">OpenAI API Key (compatibility settings)</label>
+<input autocomplete="off" class="form-control" id="system-openai-api-key" type="password"/>
+</div>
+<div class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="system-openai-stt-model">OpenAI STT model</label>
+<input class="form-control" id="system-openai-stt-model" type="text" value="whisper-1"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="system-whisper-cli-command">Whisper CLI commands (compatible)</label>
+<input class="form-control" id="system-whisper-cli-command" placeholder="whisper" type="text"/>
+</div>
+</div>
+<div class="mt-3">
+<label class="form-label" for="system-openai-stt-endpoint">OpenAI STT Endpoint (compatible settings)</label>
+<input class="form-control" id="system-openai-stt-endpoint" type="url"/>
+</div>
+</div>
+</div>
+</div>
+<div class="system-settings-stack">
+<div class="card">
+<div class="card-header">
+<div class="system-settings-section-head">
+<span><i class="fas fa-shield-halved me-2"></i>SSO/SAML settings</span>
+<button class="btn btn-sm btn-primary" id="btn-save-sso-settings">
+<i class="fas fa-save me-1"></i>Save
+                            </button>
+</div>
+</div>
+<div class="card-body">
+<div class="alert alert-success" id="system-sso-alert" style="display:none;"></div>
+<div class="row g-3">
+<div class="col-md-6">
+<div class="form-check form-switch mt-2">
+<input class="form-check-input" id="system-sso-enabled" type="checkbox"/>
+<label class="form-check-label" for="system-sso-enabled">Enable SSO</label>
+</div>
+</div>
+<div class="col-md-6">
+<div class="form-check form-switch mt-2">
+<input class="form-check-input" id="system-sso-header-mode-enabled" type="checkbox"/>
+<label class="form-check-label" for="system-sso-header-mode-enabled">Allow header linkage</label>
+</div>
+</div>
+</div>
+<div class="row g-3 mt-1">
+<div class="col-md-6">
+<label class="form-label" for="system-sso-provider-name">provider name</label>
+<input class="form-control" id="system-sso-provider-name" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="system-sso-default-role">Initial privileges during automatic creation</label>
+<select class="form-select" id="system-sso-default-role">
+<option value="viewer">Viewer</option>
+<option value="editor">editor</option>
+<option value="admin">administrator</option>
+</select>
+</div>
+</div>
+<div class="row g-3 mt-1">
+<div class="col-md-6">
+<label class="form-label" for="system-sso-saml-issuer">SAML Issuer</label>
+<input class="form-control" id="system-sso-saml-issuer" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="system-sso-saml-entrypoint-url">SAML EntryPoint URL</label>
+<input class="form-control" id="system-sso-saml-entrypoint-url" type="url"/>
+</div>
+</div>
+<div class="mt-3">
+<label class="form-label" for="system-sso-saml-certificate">SAML certificate</label>
+<textarea class="form-control" id="system-sso-saml-certificate" rows="4"></textarea>
+</div>
+<div class="row g-3 mt-1">
+<div class="col-md-6">
+<label class="form-label" for="system-sso-trusted-header-email">email address header</label>
+<input class="form-control" id="system-sso-trusted-header-email" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="system-sso-trusted-header-name">name header</label>
+<input class="form-control" id="system-sso-trusted-header-name" type="text"/>
+</div>
+</div>
+<div class="row g-3 mt-1">
+<div class="col-md-6">
+<label class="form-label" for="system-sso-trusted-header-external-id">external ID header</label>
+<input class="form-control" id="system-sso-trusted-header-external-id" type="text"/>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="system-sso-trusted-header-issuer">Issuer header</label>
+<input class="form-control" id="system-sso-trusted-header-issuer" type="text"/>
+</div>
+</div>
+<div class="form-check form-switch mt-3">
+<input class="form-check-input" id="system-sso-auto-provision" type="checkbox"/>
+<label class="form-check-label" for="system-sso-auto-provision">Allow user automatic creation</label>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="system-settings-section-head">
+<span><i class="fas fa-key me-2"></i>SCIM token</span>
+<button class="btn btn-sm btn-primary" id="btn-create-scim-token">
+<i class="fas fa-plus me-1"></i>issue
+                            </button>
+</div>
+</div>
+<div class="card-body">
+<div class="alert alert-success" id="system-scim-alert" style="display:none;"></div>
+<div class="row g-3">
+<div class="col-md-7">
+<label class="form-label" for="system-scim-token-label">label</label>
+<input class="form-control" id="system-scim-token-label" type="text" value="SCIM Token"/>
+</div>
+<div class="col-md-5">
+<label class="form-label" for="system-scim-token-expiry">date of expiry</label>
+<input class="form-control" id="system-scim-token-expiry" type="datetime-local"/>
+</div>
+</div>
+<div class="table-responsive mt-3">
+<table class="table table-sm system-settings-token-table">
+<thead>
+<tr>
+<th>label</th>
+<th>date of expiry</th>
+<th>final use</th>
+<th>Status</th>
+<th>operation</th>
+</tr>
+</thead>
+<tbody id="system-scim-token-list"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- User creation/edit modal -->
+<div aria-hidden="true" class="modal fade" id="user-modal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="user-modal-title">new user</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="user-form">
+<div class="mb-3">
+<label class="form-label" for="user-username">username</label>
+<input class="form-control" id="user-username" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="user-email">email address</label>
+<input class="form-control" id="user-email" required="" type="email"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="user-fullname">full name</label>
+<input class="form-control" id="user-fullname" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="user-department">Department</label>
+<select class="form-select" id="user-department">
+<option value="">please select</option>
+<!-- Department list is added dynamically -->
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="user-transfer-effective-date">Change effective date</label>
+<input class="form-control" id="user-transfer-effective-date" type="date"/>
+<div class="form-text">If you change your department, your affiliation history will be recorded on this date.</div>
+</div>
+<div class="mb-3">
+<label class="form-label" for="user-role">authority</label>
+<select class="form-select" id="user-role" required="">
+<option value="viewer">Viewer</option>
+<option value="editor">editor</option>
+<option value="admin">administrator</option>
+</select>
+</div>
+<div class="mb-3" id="password-field">
+<label class="form-label" for="user-password">password</label>
+<div class="input-group">
+<input autocomplete="new-password" class="form-control" id="user-password" type="password"/>
+<button class="btn btn-outline-secondary" id="btn-generate-password" type="button">
+                                    automatic generation
+                                </button>
+<button class="btn btn-outline-secondary" id="btn-toggle-password" type="button">
+<i class="fas fa-eye"></i>
+</button>
+</div>
+<div class="form-text">For new users, leave it blank and it will be automatically generated.</div>
+</div>
+<div class="mb-2">
+<label class="form-label">Affiliation history</label>
+<div class="list-group small" id="user-department-history"></div>
+</div>
+</form>
+<!-- Automatically generated password display area -->
+<div class="alert alert-success mt-3" id="generated-password-area" style="display: none;">
+<h5>Auto-generated password:</h5>
+<p class="mb-0 user-select-all font-monospace" id="generated-password-text"></p>
+<small class="d-block mt-2">Please notify the user of this password.</small>
+</div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">cancel</button>
+<button class="btn btn-primary" id="btn-save-user" type="button">Save</button>
+</div>
+</div>
+</div>
+</div>
+<!-- modal -->
+<!-- Department creation/edit modal -->
+<div aria-hidden="true" class="modal fade" id="department-modal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="department-modal-title">new organization</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="department-form">
+<div class="mb-3">
+<label class="form-label" for="department-name">Organization name</label>
+<input class="form-control" id="department-name" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="department-parent">parent organization</label>
+<select class="form-select" id="department-parent">
+<option value="">None (top level)</option>
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label" for="department-description">explanation</label>
+<textarea class="form-control" id="department-description" rows="3"></textarea>
+</div>
+<div class="mb-3">
+<label class="form-label" for="department-approval-route">Approval route</label>
+<select class="form-select" id="department-approval-route">
+<option value="">Unspecified (default route for administrator approval)</option>
+</select>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">cancel</button>
+<button class="btn btn-primary" id="btn-save-department" type="button">Save</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Work type creation/edit modal -->
+<div aria-hidden="true" class="modal fade" id="task-modal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="task-modal-title">New Task type</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="task-form">
+<div class="mb-3">
+<label class="form-label" for="task-name">work type name</label>
+<input class="form-control" id="task-name" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="task-description">explanation</label>
+<textarea class="form-control" id="task-description" rows="3"></textarea>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">cancel</button>
+<button class="btn btn-primary" id="btn-save-task" type="button">Save</button>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal fade" id="template-panel-modal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">template management</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<div class="small text-muted mb-2">To create a template, turn on "Treat as template" on each manual editing screen and save.</div>
+<div class="list-group" id="template-panel-list"></div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">close</button>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal fade" id="approval-route-modal" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="approval-route-modal-title">New approval route</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<form id="approval-route-form">
+<input id="approval-route-id" type="hidden"/>
+<div class="mb-3">
+<label class="form-label" for="approval-route-name">route name</label>
+<input class="form-control" id="approval-route-name" placeholder="Example: Manufacturing department standard route" required="" type="text"/>
+</div>
+<div class="mb-3">
+<label class="form-label" for="approval-route-description">explanation</label>
+<textarea class="form-control" id="approval-route-description" placeholder="Policy for using this route" rows="2"></textarea>
+</div>
+<div class="form-check mb-3">
+<input checked="" class="form-check-input" id="approval-route-active" type="checkbox"/>
+<label class="form-check-label" for="approval-route-active">valid</label>
+</div>
+<hr/>
+<div class="d-flex justify-content-between align-items-center mb-2">
+<span class="fw-bold">Approval step</span>
+<button class="btn btn-sm btn-outline-secondary" id="btn-add-approval-route-step" type="button">
+<i class="fas fa-plus"></i> Add step
+                            </button>
+</div>
+<div class="d-flex flex-column gap-2" id="approval-route-steps"></div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">cancel</button>
+<button class="btn btn-primary" id="btn-save-approval-route" type="button">Save</button>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="modal fade" id="skill-progress-modal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Input of learning status</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<div class="small text-muted mb-2" id="skill-progress-user-label">-</div>
+<div class="mb-2">
+<label class="form-label" for="skill-progress-item-select">Skill item</label>
+<select class="form-select" id="skill-progress-item-select">
+<option value="">please select</option>
+</select>
+</div>
+<div class="row g-2">
+<div class="col-6">
+<label class="form-label" for="skill-progress-acquired">Acquisition count</label>
+<input class="form-control" id="skill-progress-acquired" max="999" min="0" type="number" value="0"/>
+</div>
+<div class="col-6">
+<label class="form-label" for="skill-progress-level">Achieved level</label>
+<select class="form-select" id="skill-progress-level">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+</div>
+</div>
+<div class="mt-2">
+<label class="form-label" for="skill-progress-note">memo</label>
+<textarea class="form-control" id="skill-progress-note" rows="2"></textarea>
+</div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">close</button>
+<button class="btn btn-primary" id="btn-save-skill-progress" type="button">Save</button>
+</div>
+</div>
+</div>
+</div>
+<!-- confirmation modal -->
+<div aria-hidden="true" class="modal fade" id="confirm-modal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="confirm-modal-title">confirmation</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body" id="confirm-modal-body">
+                    Are you sure you want to delete it?
+                </div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">cancel</button>
+<button class="btn btn-danger" id="btn-confirm" type="button">Delete</button>
+</div>
+</div>
+</div>
+</div>
+<footer class="app-footer">
+<div class="container app-footer-inner">
+<div class="app-footer-sign">
+<span class="app-footer-dot"></span>
+<span>NexSuite</span>
+</div>
+<div class="app-footer-copy">NexSuite Community</div>
+<div class="app-footer-meta">
+<span class="app-footer-version">Version 1.0.0</span>
+<span class="app-footer-links">
+<a class="app-footer-link" data-i18n="common.terms" href="terms.html" rel="noopener noreferrer" target="_blank">Terms of Service</a>
+</span>
+</div>
+</div>
+</footer>
+<!-- JavaScript libraries and application scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/tooltips.js?v=20260313b"></script>
+<script src="https://cdn.jsdelivr.net/npm/interactjs@1.10.17/dist/interact.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="js/auth.js?v=20260313b"></script>
+<script src="js/api.js?v=20260313b"></script>
+<script src="js/csv-tools.js?v=20260313b"></script>
+<script src="js/projects.js?v=20260313b"></script>
+<script src="js/departments.js?v=20260313b"></script>
+<script src="js/editor.js?v=20260313b"></script>
+<script src="js/subtitle-overlay-editor.js?v=20260406a"></script>
+<script src="js/users.js?v=20260313b"></script>
+<script src="js/plans.js?v=20260313b"></script>
+<script src="js/dashboard.js?v=20260313b"></script>
+<script src="js/notifications.js?v=20260313b"></script>
+<script src="js/skills.js?v=20260319g"></script>
+<script src="js/skill-resources.js?v=20260319c"></script>
+<script src="js/main.js?v=20260319c"></script>
+<script src="js/system-settings.js?v=20260313b"></script>
+</body>
+</html>

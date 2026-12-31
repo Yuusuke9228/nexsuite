@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="knowledge.pageTitle">Knowledge Management - NexSuite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260310">
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/install-guard.js?v=20260313b"></script>
+    <script src="js/i18n.js?v=20260409a"></script>
+</head>
+
+<body class="knowledge-page">
+    <nav class="navbar navbar-expand-lg navbar-light app-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="nexsuite-logo.svg" alt="NexSuite logo" class="app-logo">
+                <span>NexSuite</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html?screen=projects" id="nav-projects-link"><i class="fas fa-layer-group app-nav-icon"></i><span data-i18n="common.manuals">Manuals</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="knowledge.html" id="nav-knowledge-link"><i class="fas fa-book-open app-nav-icon"></i><span data-i18n="knowledge.browser.title">Knowledge</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html?screen=skills" id="nav-skills-link"><i class="fas fa-graduation-cap app-nav-icon"></i><span data-i18n="common.training">Training</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html?screen=departments" id="nav-departments-link"><i class="fas fa-sitemap app-nav-icon"></i><span data-i18n="common.departments">Departments</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html?screen=users" id="nav-users-link"><i class="fas fa-user-gear app-nav-icon"></i><span data-i18n="common.users">Users</span></a>
+                    </li>
+                    <li class="nav-item admin-only" style="display: none;">
+                        <a class="nav-link" href="index.html?screen=dashboard" id="nav-dashboard-link"><i class="fas fa-chart-line app-nav-icon"></i><span data-i18n="common.analytics">Analytics</span></a>
+                    </li>
+                    <li class="nav-item admin-only" style="display: none;">
+                        <a class="nav-link" href="index.html?screen=settings" id="nav-system-settings-link"><i class="fas fa-sliders app-nav-icon"></i><span data-i18n="common.settings">Settings</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-circle-question app-nav-icon"></i><span data-i18n="common.help">Help</span></a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown" id="knowledge-user-menu" style="display:none;">
+                        <a class="nav-link dropdown-toggle" href="#" id="knowledge-user-dropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user"></i> <span id="knowledge-username"></span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="knowledge-user-dropdown">
+                            <li><a class="dropdown-item" href="#" id="knowledge-btn-logout" data-i18n="common.logout">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid knowledge-shell mt-4" id="knowledge-app">
+        <section class="knowledge-screen" id="knowledge-browser-screen">
+            <div class="workspace-header workspace-header-emerald mb-4">
+                <div class="workspace-header-copy">
+                    <span class="workspace-kicker">Knowledge</span>
+                    <div class="workspace-heading">
+                        <span class="workspace-header-icon"><i class="fas fa-book-open"></i></span>
+                        <h1 class="mb-0" data-i18n="knowledge.browser.title">Knowledge</h1>
+                    </div>
+                </div>
+                <div class="workspace-header-actions">
+                    <a class="btn btn-outline-info workspace-action-btn" href="help.html#help-knowledge-search" target="_blank" rel="noopener noreferrer" aria-label="How to use this screen" title="How to use this screen" data-bs-toggle="tooltip" data-bs-placement="top" data-i18n-title="knowledge.browser.help" data-i18n-aria-label="knowledge.browser.help">
+                        <i class="fas fa-circle-question"></i><span class="action-label" data-i18n="knowledge.browser.help">How to use this screen</span>
+                    </a>
+                    <button class="btn btn-primary workspace-action-btn" id="knowledge-new-asset" aria-label="New" title="New" data-bs-toggle="tooltip" data-bs-placement="top" data-i18n-title="knowledge.browser.new" data-i18n-aria-label="knowledge.browser.new">
+                        <i class="fas fa-plus"></i><span class="action-label" data-i18n="knowledge.browser.new">New</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="knowledge-browser-layout">
+                <aside class="knowledge-browser-sidebar">
+                    <div class="knowledge-browser-sidebar-stack">
+                        <section class="project-directory-panel knowledge-directory-panel" id="knowledge-directory-panel">
+                            <div class="project-directory-head">
+                                <div class="project-directory-title">
+                                    <i class="fas fa-sitemap"></i>
+                                    <span data-i18n="knowledge.browser.tree.title">Browse by department</span>
+                                </div>
+                                <div class="project-directory-actions">
+                                    <span class="project-directory-selection" id="knowledge-tree-selection-label" data-i18n="home.filters.department.all">All departments</span>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="knowledge-reset-tree" data-i18n="knowledge.browser.tree.reset">All departments</button>
+                                </div>
+                            </div>
+                            <div class="project-department-tree" id="knowledge-department-tree"></div>
+                        </section>
+
+                        <div class="card knowledge-filter-card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-sliders me-2"></i><span data-i18n="knowledge.browser.filter.title">Search filters</span></span>
+                                <button class="btn btn-sm btn-outline-secondary" id="knowledge-clear-filters" data-i18n="common.clear">Clear</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="knowledge-filter-q" class="form-label" data-i18n="common.keyword">Keyword</label>
+                                    <input id="knowledge-filter-q" class="form-control" placeholder="Title / summary / body / tags" data-i18n-placeholder="knowledge.browser.filter.placeholder">
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-sm-6">
+                                        <label for="knowledge-filter-type" class="form-label" data-i18n="common.type">Type</label>
+                                        <select id="knowledge-filter-type" class="form-select">
+                                            <option value="">All</option>
+                                            <option value="document">Document</option>
+                                            <option value="procedure">Procedure</option>
+                                            <option value="policy">Policy</option>
+                                            <option value="training">Training material</option>
+                                            <option value="checklist">Checklist</option>
+                                            <option value="qa">FAQ</option>
+                                            <option value="note">Knowledge note</option>
+                                            <option value="video_manual">Linked video manual</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="knowledge-filter-status" class="form-label" data-i18n="common.status">Status</label>
+                                        <select id="knowledge-filter-status" class="form-select">
+                                            <option value="">All</option>
+                                            <option value="draft">Draft</option>
+                                            <option value="published">Published</option>
+                                            <option value="archived">Archived</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="knowledge-filter-summary" id="knowledge-filter-summary" data-i18n="knowledge.browser.filter.summary">Showing knowledge items that match the current filters.</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <section class="knowledge-browser-main">
+                    <div class="knowledge-browser-surface">
+                        <div class="knowledge-browser-surface-head">
+                            <div>
+                                <span class="knowledge-surface-kicker">Browse</span>
+                                <h2 data-i18n="knowledge.browser.list.title">Knowledge list</h2>
+                                <p class="knowledge-surface-copy" data-i18n="knowledge.browser.list.copy">Open an item from the list to move to the reading screen. Use the separate editing workbench only when creating or updating content.</p>
+                            </div>
+                            <div class="knowledge-browser-status">
+                                <span class="knowledge-count-pill" id="knowledge-list-count">0subject</span>
+                            </div>
+                        </div>
+                        <div class="knowledge-card-grid" id="knowledge-asset-list"></div>
+                    </div>
+                </section>
+            </div>
+
+        </section>
+
+        <section class="knowledge-screen" id="knowledge-view-screen" hidden>
+            <div class="workspace-header workspace-header-emerald mb-4">
+                <div class="workspace-header-copy">
+                    <span class="workspace-kicker">Knowledge View</span>
+                    <div class="workspace-heading">
+                        <span class="workspace-header-icon"><i class="fas fa-eye"></i></span>
+                        <h1 class="mb-0" id="knowledge-view-screen-title" data-i18n="knowledge.view.title">Knowledge view</h1>
+                    </div>
+                </div>
+                <div class="workspace-header-actions">
+                    <button type="button" class="btn btn-outline-secondary workspace-action-btn" id="knowledge-back-to-browser" aria-label="Back to list" title="Back to list" data-bs-toggle="tooltip" data-bs-placement="top" data-i18n-title="common.backToList" data-i18n-aria-label="common.backToList">
+                        <i class="fas fa-arrow-left"></i><span class="action-label" data-i18n="common.backToList">Back to list</span>
+                    </button>
+                    <button type="button" class="btn btn-primary workspace-action-btn" id="knowledge-view-edit" aria-label="Edit" title="Edit" data-bs-toggle="tooltip" data-bs-placement="top" data-i18n-title="common.edit" data-i18n-aria-label="common.edit">
+                        <i class="fas fa-pen"></i><span class="action-label" data-i18n="common.edit">Edit</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="knowledge-reading-layout">
+                <article class="knowledge-reading-main">
+                    <div class="knowledge-reading-surface">
+                        <div class="knowledge-empty-state" id="knowledge-view-empty">
+                            <div class="knowledge-empty-icon"><i class="fas fa-book-bookmark"></i></div>
+                            <h2 data-i18n="knowledge.view.empty.title">No knowledge item is selected</h2>
+                            <p data-i18n="knowledge.view.empty.body">Select an item from the list to show its content and related information across this screen.</p>
+                        </div>
+
+                        <div id="knowledge-view-card" hidden>
+                            <div class="knowledge-view-hero">
+                                <div class="knowledge-view-copy">
+                                    <div class="knowledge-view-kicker" id="knowledge-view-kicker">Document / Published</div>
+                                    <h2 id="knowledge-view-title">Title</h2>
+                                    <p id="knowledge-view-summary" class="knowledge-view-summary"></p>
+                                </div>
+                                <div class="knowledge-view-chips" id="knowledge-view-chips"></div>
+                            </div>
+
+                            <section class="knowledge-reading-section">
+                                <div class="knowledge-section-title">
+                                    <i class="fas fa-align-left"></i>
+                                    <span data-i18n="knowledge.view.bodySection">Body</span>
+                                </div>
+                                <div id="knowledge-view-body" class="markdown-content"></div>
+                            </section>
+
+                            <section class="knowledge-reading-section" id="knowledge-view-attachments-section" hidden>
+                                <div class="knowledge-section-title">
+                                    <i class="fas fa-paperclip"></i>
+                                    <span data-i18n="knowledge.view.attachments">Attachments</span>
+                                </div>
+                                <div class="list-group" id="knowledge-view-attachments"></div>
+                                <div class="knowledge-attachment-preview-panel" id="knowledge-attachment-preview-panel" hidden>
+                                    <div class="knowledge-attachment-preview-head">
+                                        <div>
+                                            <div class="knowledge-attachment-preview-name" id="knowledge-attachment-preview-name">Attachment preview</div>
+                                            <div class="knowledge-attachment-preview-meta" id="knowledge-attachment-preview-meta">You can review the attachment contents here.</div>
+                                        </div>
+                                        <div class="knowledge-attachment-preview-head-actions">
+                                            <a class="btn btn-sm btn-outline-secondary" id="knowledge-attachment-open-new" href="#" target="_blank" rel="noopener noreferrer">Open in new window</a>
+                                            <button type="button" class="btn btn-sm btn-primary" id="knowledge-attachment-download-btn">Download</button>
+                                        </div>
+                                    </div>
+                                    <div class="knowledge-attachment-preview-content" id="knowledge-attachment-preview-content">
+                                        <div class="knowledge-attachment-preview-empty">Select an attachment from the list to preview it here.</div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="knowledge-reading-section" id="knowledge-related-project-section" hidden>
+                                <div class="knowledge-section-title">
+                                    <i class="fas fa-link"></i>
+                                    <span>Related manuals</span>
+                                </div>
+                                <div class="knowledge-link-card" id="knowledge-related-project-card"></div>
+                            </section>
+
+                            <section class="knowledge-reading-section" id="knowledge-recommendations-section" hidden>
+                                <div class="knowledge-section-title">
+                                    <i class="fas fa-sparkles"></i>
+                                    <span>You may also like</span>
+                                </div>
+                                <div class="knowledge-recommend-grid" id="knowledge-recommendation-list"></div>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="knowledge-reading-sidebar">
+                    <div class="knowledge-reading-sidebar-stack">
+                        <div class="card">
+                            <div class="card-header">
+                                <span><i class="fas fa-circle-info me-2"></i>Overview</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="knowledge-view-meta-grid knowledge-view-meta-grid-compact" id="knowledge-view-meta"></div>
+                                <div class="knowledge-view-tags" id="knowledge-view-tags"></div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="editor-action-dock editor-action-dock-knowledge-view" id="knowledge-view-action-dock">
+                <div class="editor-action-dock-buttons">
+                    <button type="button" class="btn btn-outline-secondary" id="knowledge-view-back-browser-dock">
+                        <i class="fas fa-list"></i> <span data-i18n="common.backToList">Back to list</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" id="knowledge-view-scroll-top-dock">
+                        <i class="fas fa-arrow-up"></i> <span data-i18n="common.backToTop">Top</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" id="knowledge-view-edit-dock">
+                        <i class="fas fa-pen"></i> <span data-i18n="common.edit">Edit</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="knowledge-screen" id="knowledge-editor-screen" hidden>
+            <div class="workspace-header workspace-header-emerald mb-4">
+                <div class="workspace-header-copy">
+                    <span class="workspace-kicker">Knowledge Edit</span>
+                    <div class="workspace-heading">
+                        <span class="workspace-header-icon"><i class="fas fa-pen-ruler"></i></span>
+                        <h1 class="mb-0" id="knowledge-editor-screen-title" data-i18n="knowledge.editor.title">Knowledge Editor</h1>
+                    </div>
+                </div>
+                <div class="workspace-header-actions">
+                    <button type="button" class="btn btn-outline-secondary workspace-action-btn" id="knowledge-editor-back-browser" aria-label="Back to list" title="Back to list" data-bs-toggle="tooltip" data-bs-placement="top" data-i18n-title="common.backToList" data-i18n-aria-label="common.backToList">
+                        <i class="fas fa-list"></i><span class="action-label" data-i18n="common.backToList">Back to list</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary workspace-action-btn" id="knowledge-editor-back-view" aria-label="Back to view" title="Back to view" data-bs-toggle="tooltip" data-bs-placement="top" data-i18n-title="common.backToView" data-i18n-aria-label="common.backToView">
+                        <i class="fas fa-eye"></i><span class="action-label" data-i18n="common.backToView">Back to view</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-danger workspace-action-btn" id="knowledge-delete-asset" aria-label="Delete" title="Delete" data-bs-toggle="tooltip" data-bs-placement="top" disabled data-i18n-title="common.delete" data-i18n-aria-label="common.delete">
+                        <i class="fas fa-trash"></i><span class="action-label" data-i18n="common.delete">Delete</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary workspace-action-btn" id="knowledge-save-btn" form="knowledge-asset-form" aria-label="Save" title="Save" data-bs-toggle="tooltip" data-bs-placement="top" data-i18n-title="common.save" data-i18n-aria-label="common.save">
+                        <i class="fas fa-floppy-disk"></i><span class="action-label" data-i18n="common.save">Save</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="knowledge-editor-layout">
+                <section class="knowledge-editor-form-surface">
+                    <form id="knowledge-asset-form">
+                        <div class="knowledge-editor-form-grid">
+                            <section class="knowledge-editor-block">
+                                <div class="knowledge-section-title">
+                                    <i class="fas fa-heading"></i>
+                                    <span data-i18n="common.basicInformation">Basic information</span>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="knowledge-title" class="form-label" data-i18n="common.title">Title</label>
+                                    <input id="knowledge-title" class="form-control" required>
+                                </div>
+
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label for="knowledge-default-language" class="form-label" data-i18n="common.defaultLanguage">Default language</label>
+                                        <select id="knowledge-default-language" class="form-select"></select>
+                                        <div class="form-text" data-i18n="knowledge.editor.defaultLanguageHelp">This is the base language for new content. It cannot be changed for existing knowledge.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="knowledge-current-language-label" class="form-label" data-i18n="common.currentEditingLanguage">Editing language</label>
+                                        <div id="knowledge-current-language-label" class="form-control bg-light" data-i18n="knowledge.editor.currentLanguage">English</div>
+                                        <div class="form-text" id="knowledge-current-language-help" data-i18n="knowledge.editor.currentLanguageHelp">For new content, the current display language is saved as the default language.</div>
+                                    </div>
+                                </div>
+
+                                <div class="row g-2">
+                                    <div class="col-md-4">
+                                        <label for="knowledge-type" class="form-label" data-i18n="common.type">Type</label>
+                                        <select id="knowledge-type" class="form-select">
+                                            <option value="document">Document</option>
+                                            <option value="procedure">Procedure</option>
+                                            <option value="policy">Policy</option>
+                                            <option value="training">Training material</option>
+                                            <option value="checklist">Checklist</option>
+                                            <option value="qa">FAQ</option>
+                                            <option value="note">Knowledge note</option>
+                                            <option value="video_manual">Linked video manual</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="knowledge-status" class="form-label" data-i18n="common.status">Status</label>
+                                        <select id="knowledge-status" class="form-select">
+                                            <option value="draft">Draft</option>
+                                            <option value="published">Published</option>
+                                            <option value="archived">Archived</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="knowledge-visibility" class="form-label" data-i18n="common.visibility">Visibility</label>
+                                        <select id="knowledge-visibility" class="form-select">
+                                            <option value="private">Author only</option>
+                                            <option value="department">Department only</option>
+                                            <option value="selected_users">Specific users</option>
+                                            <option value="selected_departments">Specific departments</option>
+                                            <option value="company">Company-wide</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row g-2 mt-1">
+                                    <div class="col-md-4">
+                                        <label for="knowledge-department" class="form-label" data-i18n="common.department">Department</label>
+                                        <select id="knowledge-department" class="form-select">
+                                            <option value="">Not set</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="knowledge-task-type" class="form-label" data-i18n="common.taskType">Task type</label>
+                                        <select id="knowledge-task-type" class="form-select">
+                                            <option value="">Not set</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="knowledge-linked-project" class="form-label">Related manualsID</label>
+                                        <input id="knowledge-linked-project" type="number" min="1" class="form-control" placeholder="any" data-i18n-placeholder="common.optional">
+                                        <div class="form-text" data-i18n="knowledge.editor.linkedManualHelp">Create knowledge-check quizzes on the manual side. Setting the related manual here keeps operations clear.</div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3" id="knowledge-access-users-group" hidden>
+                                    <label for="knowledge-access-users" class="form-label">Allowed users</label>
+                                    <select id="knowledge-access-users" class="form-select" multiple size="8"></select>
+                                    <div class="form-text" data-i18n="knowledge.editor.allowedUsersHelp">Enabled only when specific-user visibility is selected. Multiple selections are allowed.</div>
+                                </div>
+
+                                <div class="mt-3" id="knowledge-access-departments-group" hidden>
+                                    <label for="knowledge-access-departments" class="form-label">Allowed departments</label>
+                                    <select id="knowledge-access-departments" class="form-select" multiple size="8"></select>
+                                    <div class="form-text" data-i18n="knowledge.editor.allowedDepartmentsHelp">Enabled only when specific-department visibility is selected. Multiple selections are allowed.</div>
+                                </div>
+
+                                <div class="mt-3">
+                                    <label for="knowledge-tags" class="form-label">Tags (comma separated)</label>
+                                    <input id="knowledge-tags" class="form-control" placeholder="Example: safety, inspection, training" data-i18n-placeholder="knowledge.editor.tags.placeholder">
+                                </div>
+
+                                <div class="mt-3">
+                                    <label for="knowledge-summary" class="form-label">Summary</label>
+                                    <textarea id="knowledge-summary" class="form-control" rows="4"></textarea>
+                                </div>
+                            </section>
+
+                            <section class="knowledge-editor-block knowledge-editor-block-body">
+                                <div class="knowledge-section-title">
+                                    <i class="fas fa-pen-nib"></i>
+                                    <span data-i18n="knowledge.editor.body">Body editor</span>
+                                </div>
+                                <div class="knowledge-editor-shell">
+                                    <div class="knowledge-editor-toolbar" id="knowledge-editor-toolbar" role="toolbar" aria-label="Body editing tools" data-i18n-aria-label="knowledge.editor.bodyTools">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="undo" title="Undo">
+                                            <i class="fas fa-rotate-left"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="redo" title="Redo">
+                                            <i class="fas fa-rotate-right"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-block="H2" title="Heading">
+                                            <i class="fas fa-heading"></i> large
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-block="H3" title="Subheading">
+                                            <i class="fas fa-heading"></i> small
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-block="P" title="Body">
+                                            Body
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="bold" title="Bold">
+                                            <i class="fas fa-bold"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="italic" title="Italic">
+                                            <i class="fas fa-italic"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="underline" title="Underline">
+                                            <i class="fas fa-underline"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="insertUnorderedList" title="Bulleted list">
+                                            <i class="fas fa-list-ul"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="insertOrderedList" title="Numbered list">
+                                            <i class="fas fa-list-ol"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-block="BLOCKQUOTE" title="Quote">
+                                            <i class="fas fa-quote-right"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="link" title="Link">
+                                            <i class="fas fa-link"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="unlink" title="Remove link">
+                                            <i class="fas fa-link-slash"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-command="insertHorizontalRule" title="Divider">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="clear-format" title="Clear formatting">
+                                            <i class="fas fa-eraser"></i>
+                                        </button>
+                                    </div>
+                                    <div id="knowledge-body-editor" class="knowledge-rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Enter the body here. Select text and use the buttons above to apply bold text or bullet lists." data-i18n-placeholder="knowledge.editor.body.placeholder"></div>
+                                    <textarea id="knowledge-body" class="d-none"></textarea>
+                                </div>
+                            </section>
+
+                            <section class="knowledge-editor-block">
+                                <div class="knowledge-section-title">
+                                    <i class="fas fa-paperclip"></i>
+                                    <span data-i18n="common.attachments">Attachments</span>
+                                </div>
+                                <p class="knowledge-attachment-note" id="knowledge-attachment-note" data-i18n="knowledge.editor.attachment.note">You can register the description and file together. When you choose a file, it uploads together on save.</p>
+                                <div id="knowledge-attachment-form" class="row g-2 align-items-end">
+                                    <div class="col-lg-8">
+                                        <label for="knowledge-attachment-file" class="form-label" data-i18n="common.fileSelect">Choose file</label>
+                                        <input id="knowledge-attachment-file" type="file" class="form-control">
+                                    </div>
+                                    <div class="col-lg-4 d-grid">
+                                        <button type="button" class="btn btn-outline-primary" id="knowledge-attachment-upload" disabled data-i18n="common.upload">Upload</button>
+                                    </div>
+                                </div>
+                                <div class="list-group mt-3" id="knowledge-attachment-list"></div>
+                            </section>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="knowledge-editor-preview-rail">
+                    <div class="knowledge-editor-preview-card">
+                        <div class="knowledge-section-title">
+                            <i class="fas fa-display"></i>
+                            <span data-i18n="common.previewSideBySide">Side-by-side preview</span>
+                        </div>
+                        <div class="markdown-content" id="knowledge-markdown-preview" data-i18n-ignore="1">
+                            <p class="text-muted" data-i18n="knowledge.editor.preview.empty">A live preview of the body being edited appears here.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="editor-action-dock editor-action-dock-knowledge" id="knowledge-editor-action-dock">
+                <div class="editor-action-dock-buttons">
+                    <button type="button" class="btn btn-outline-secondary" id="knowledge-editor-back-browser-dock">
+                        <i class="fas fa-list"></i> <span data-i18n="common.backToList">Back to list</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" id="knowledge-editor-back-view-dock">
+                        <i class="fas fa-eye"></i> <span data-i18n="common.backToView">Back to view</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" id="knowledge-editor-scroll-top-dock">
+                        <i class="fas fa-arrow-up"></i> <span data-i18n="common.backToTop">Top</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-danger" id="knowledge-delete-asset-dock" disabled>
+                        <i class="fas fa-trash"></i> <span data-i18n="common.delete">Delete</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="knowledge-save-btn-dock" form="knowledge-asset-form">
+                        <i class="fas fa-floppy-disk"></i> <span data-i18n="common.save">Save</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="app-footer">
+        <div class="container app-footer-inner">
+            <div class="app-footer-sign">
+                <span class="app-footer-dot"></span>
+                <span>NexSuite</span>
+            </div>
+            <div class="app-footer-copy">NexSuite Community</div>
+            <div class="app-footer-meta">
+                <span class="app-footer-version">Version 1.0.0</span>
+                <span class="app-footer-links">
+                    <a class="app-footer-link" href="terms.html" target="_blank" rel="noopener noreferrer" data-i18n="common.terms">Terms of Service</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/tooltips.js?v=20260313b"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+    <script src="js/api.js?v=20260313b"></script>
+    <script src="js/multi-picker.js?v=20260316a"></script>
+    <script src="js/knowledge.js?v=20260318a"></script>
+</body>
+
+</html>

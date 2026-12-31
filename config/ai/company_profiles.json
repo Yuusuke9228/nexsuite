@@ -1,0 +1,31 @@
+{
+  "profiles": {
+    "quality_demo": {
+      "label": "DemoQuality",
+      "keywords": [
+        "DemoQuality",
+        "検品工程"
+      ],
+      "lexicon_terms": [
+        "検品"
+      ]
+    },
+    "factory_demo": {
+      "keywords": [
+        "DemoFactory"
+      ]
+    },
+    "shipping_demo": {
+      "keywords": [
+        "荷受"
+      ],
+      "lexicon_terms": [
+        "荷受",
+        "伝票"
+      ],
+      "screen_terms": [
+        "伝票"
+      ]
+    }
+  }
+}

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="share.pageTitle">Share manual - NexSuite</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="favicon.svg?v=20260310" rel="icon" type="image/svg+xml"/>
+<script src="js/i18n.js?v=20260409a"></script>
+<style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .shared-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        .shared-title {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .video-container {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .elements-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .element {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .element.text {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 5px;
+            border-radius: 3px;
+        }
+
+        .element.rectangle {
+            background-color: rgba(0, 123, 255, 0.3);
+            border: 2px solid rgba(0, 123, 255, 0.5);
+        }
+
+        .element.circle {
+            background-color: rgba(220, 53, 69, 0.3);
+            border: 2px solid rgba(220, 53, 69, 0.5);
+            border-radius: 50%;
+        }
+
+        .element.arrow {
+            height: 2px;
+            background-color: #dc3545;
+        }
+
+        .element.arrow:after {
+            content: "";
+            position: absolute;
+            right: -10px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 10px solid #dc3545;
+        }
+
+        .controls {
+            margin: 15px 0;
+        }
+
+        .meta-info {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .download-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding: 20px 0;
+            border-top: 1px solid #dee2e6;
+            text-align: center;
+            color: #6c757d;
+        }
+
+        .footer-meta {
+            margin-top: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .footer-link {
+            color: #0d6efd;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(13, 110, 253, 0.45);
+        }
+
+        .footer-link:hover {
+            color: #0a58ca;
+            border-bottom-color: #0a58ca;
+        }
+    </style>
+</head>
+<body>
+<div class="shared-header">
+<div class="container">
+<div class="d-flex justify-content-between align-items-center">
+<div class="shared-title">NexSuite</div>
+<a class="btn btn-outline-light btn-sm" data-i18n="share.action.backHome" href="index.html">Return to home</a>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="mb-3" id="share-page-copy-root"></div>
+<div class="text-center py-5" id="loading">
+<div class="spinner-border text-primary" role="status">
+<span class="visually-hidden" data-i18n="share.loading.screenReader">Loading...</span>
+</div>
+<p class="mt-3" data-i18n="share.loading.text">Loading manual...</p>
+</div>
+<div id="content" style="display: none;">
+<h1 class="mb-4" id="project-title"></h1>
+<div class="meta-info">
+<div class="row">
+<div class="col-md-4">
+<strong data-i18n="share.meta.department">Department:</strong> <span id="project-department"></span>
+</div>
+<div class="col-md-4">
+<strong data-i18n="share.meta.task">Task type:</strong> <span id="project-task"></span>
+</div>
+<div class="col-md-4">
+<strong data-i18n="share.meta.creator">Author:</strong> <span id="project-creator"></span>
+</div>
+</div>
+</div>
+<div class="mb-4" id="project-description"></div>
+<div id="media-container"></div>
+
+<div class="download-section">
+<h5 data-i18n="share.download.title">Download this manual</h5>
+<p data-i18n="share.download.description">To view this manual offline, download it as an HTML file using the button below.</p>
+<button class="btn btn-primary" id="btn-download">
+<i class="fas fa-download"></i> <span data-i18n="share.download.action">Download as HTML</span>
+</button>
+</div>
+        
+</div>
+<div class="alert alert-danger text-center" id="error-container" style="display: none;">
+<i class="fas fa-exclamation-triangle"></i>
+<p data-i18n="share.error.load" id="error-message">Failed to load the manual.</p>
+</div>
+</div>
+<footer class="footer">
+<div class="container">
+<p>NexSuite Community</p>
+<div class="footer-meta">
+<span>Version 1.0.0</span>
+<a class="footer-link" data-i18n="share.footer.terms" href="terms.html" rel="noopener noreferrer" target="_blank">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+        // Extract the share key from the URL.
+        const urlParams = new URLSearchParams(window.location.search);
+        const shareKey = urlParams.get('key');
+
+        // API base URL.
+        const API_BASE_URL = 'api/api.php';
+
+        function getCurrentContentLanguage() {
+            return window.AppI18n?.getContentLanguage?.() || 'ja';
+        }
+
+        function normalizeLanguage(language) {
+            const value = String(language || 'ja').trim().replace(/_/g, '-');
+            if (!value) return 'ja';
+            const lower = value.toLowerCase();
+            if (lower.startsWith('en')) return 'en';
+            if (lower.startsWith('vi')) return 'vi';
+            if (lower.startsWith('th')) return 'th';
+            if (lower.startsWith('id')) return 'id';
+            if (lower === 'zh' || lower.startsWith('zh-')) return 'zh-CN';
+            if (lower.startsWith('es')) return 'es';
+            return 'ja';
+        }
+
+        function t(key, params = {}, fallback = '') {
+            return window.AppI18n?.t?.(key, params, fallback || key) || fallback || key;
+        }
+
+        async function loadShareFragment(language) {
+            const target = normalizeLanguage(language);
+            const response = await fetch(`locales/pages/share/${encodeURIComponent(target)}.html`, {
+                cache: 'no-store',
+                headers: { Accept: 'text/html' }
+            });
+            if (!response.ok) {
+                if (target !== 'ja') {
+                    return loadShareFragment('ja');
+                }
+                return '';
+            }
+            return response.text();
+        }
+
+        async function renderSharePageCopy() {
+            const root = document.getElementById('share-page-copy-root');
+            if (!root) {
+                return;
+            }
+            const language = normalizeLanguage(window.AppI18n?.getLanguage?.() || 'ja');
+            let fragment = '';
+            try {
+                await window.AppI18n?.preloadLanguage?.(language);
+                fragment = await loadShareFragment(language);
+            } catch (error) {
+                console.warn('share page copy render failed, fallback to ja', error);
+                await window.AppI18n?.preloadLanguage?.('ja');
+                fragment = await loadShareFragment('ja');
+            }
+            root.innerHTML = fragment;
+            window.AppI18n?.translateTree?.(root);
+        }
+
+        // Page bootstrap.
+        document.addEventListener('DOMContentLoaded', async function () {
+            await renderSharePageCopy();
+
+            if (!shareKey) {
+                showError(t('share.error.missingKey', {}, 'No share key was provided.'));
+                return;
+            }
+
+            try {
+                // Fetch the shared manual.
+                const response = await fetch(`${API_BASE_URL}?type=share&id=${shareKey}&language_code=${encodeURIComponent(getCurrentContentLanguage())}`);
+                if (!response.ok) {
+                    throw new Error(t('share.error.fetchFailed', {}, 'Failed to fetch the shared manual.'));
+                }
+
+                const project = await response.json();
+                displayProject(project);
+
+                // Bind the download button.
+                const downloadButton = document.getElementById('btn-download');
+                if (downloadButton) {
+                    downloadButton.addEventListener('click', function () {
+                        window.location.href = `${API_BASE_URL}?type=download&id=${project.id}&shared_key=${shareKey}&language_code=${encodeURIComponent(getCurrentContentLanguage())}`;
+                    });
+                }
+
+                // Mark the page as ready.
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+            } catch (error) {
+                console.error('Manual load error:', error);
+                showError(t('share.error.invalidLink', {}, 'Failed to load the manual. The link may be invalid or expired.'));
+            }
+
+            window.addEventListener('app-language-changed', () => {
+                void renderSharePageCopy();
+            });
+        });
+
+        // Render the shared manual.
+        function displayProject(project) {
+            // Render the manual metadata.
+            document.title = `${project.title} - ${t('share.pageTitleShort', {}, 'Shared Manual')}`;
+            document.getElementById('project-title').textContent = project.title;
+            document.getElementById('project-department').textContent = project.department_name || t('share.status.unset', {}, 'Not set');
+            document.getElementById('project-task').textContent = project.task_name || t('share.status.unset', {}, 'Not set');
+            document.getElementById('project-creator').textContent = project.creator_name || t('share.status.unknown', {}, 'Unknown');
+            document.getElementById('project-description').innerHTML = formatDescription(project.description || '');
+
+            // Render media items.
+            const mediaContainer = document.getElementById('media-container');
+
+            if (project.media && project.media.length > 0) {
+                project.media.forEach(media => {
+                    const mediaElement = document.createElement('div');
+                    mediaElement.className = 'video-container mb-4';
+
+                    if (media.file_type === 'video') {
+                        mediaElement.innerHTML = `
+                            <div class="ratio ratio-16x9">
+                                <video id="video-${media.id}" controls>
+                                    <source src="${media.file_path}">
+                                    ${t('share.video.unsupported', {}, 'Your browser does not support the video tag.')}
+                                </video>
+                            </div>
+                            <div class="controls">
+                                <button class="btn btn-primary btn-sm" onclick="document.getElementById('video-${media.id}').play()">
+                                    <i class="fas fa-play"></i> ${t('share.video.play', {}, 'Play')}
+                                </button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('video-${media.id}').pause()">
+                                    <i class="fas fa-pause"></i> ${t('share.video.pause', {}, 'Pause')}
+                                </button>
+                                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('video-${media.id}').currentTime = 0; document.getElementById('video-${media.id}').pause()">
+                                    <i class="fas fa-stop"></i> ${t('share.video.stop', {}, 'Stop')}
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        mediaElement.innerHTML = `
+                            <img src="${media.file_path}" class="img-fluid" alt="${media.file_name}">
+                        `;
+                    }
+
+                    // Render overlays such as text and shapes.
+                    const elementsContainer = document.createElement('div');
+                    elementsContainer.className = 'elements-container';
+
+                    if (project.elements && project.elements.length > 0) {
+                        project.elements.forEach(element => {
+                            // Align overlay rendering with the live app behavior.
+                            const elementDiv = document.createElement('div');
+                            elementDiv.className = `element ${element.element_type}`;
+                            elementDiv.style.left = `${element.position_x}%`;
+                            elementDiv.style.top = `${element.position_y}%`;
+                            elementDiv.style.width = `${element.width}px`;
+                            elementDiv.style.height = `${element.height}px`;
+
+                            if (element.rotation) {
+                                elementDiv.style.transform = `rotate(${element.rotation}deg)`;
+                            }
+
+                            switch (element.element_type) {
+                                case 'text':
+                                    elementDiv.textContent = element.content || t('share.element.defaultText', {}, 'Text');
+                                    elementDiv.style.color = element.color || '#000000';
+                                    elementDiv.style.backgroundColor = element.background || 'rgba(255,255,255,0.7)';
+                                    elementDiv.style.fontSize = `${element.font_size || 16}px`;
+                                    break;
+
+                                case 'rectangle':
+                                    elementDiv.style.backgroundColor = element.background || 'rgba(0,123,255,0.3)';
+                                    if (element.border_width) {
+                                        elementDiv.style.borderWidth = `${element.border_width}px`;
+                                        elementDiv.style.borderColor = element.border_color || '#0d6efd';
+                                    }
+                                    break;
+
+                                case 'circle':
+                                    elementDiv.style.backgroundColor = element.background || 'rgba(220,53,69,0.3)';
+                                    if (element.border_width) {
+                                        elementDiv.style.borderWidth = `${element.border_width}px`;
+                                        elementDiv.style.borderColor = element.border_color || '#dc3545';
+                                    }
+                                    break;
+
+                                case 'arrow':
+                                    elementDiv.style.backgroundColor = element.color || '#dc3545';
+                                    break;
+                            }
+
+                            // Toggle overlay visibility based on the playback position.
+                            if (media.file_type === 'video') {
+                                const videoElement = document.getElementById(`video-${media.id}`);
+                                if (videoElement) {
+                                    videoElement.addEventListener('timeupdate', function () {
+                                        const currentTime = this.currentTime;
+                                        if (currentTime >= (element.start_time || 0) && currentTime <= (element.end_time || 10)) {
+                                            elementDiv.style.display = 'block';
+                                        } else {
+                                            elementDiv.style.display = 'none';
+                                        }
+                                    });
+                                }
+                            }
+
+                            elementsContainer.appendChild(elementDiv);
+                        });
+                    }
+
+                    mediaElement.appendChild(elementsContainer);
+                    mediaContainer.appendChild(mediaElement);
+                });
+            } else {
+                mediaContainer.innerHTML = `<div class="alert alert-info">${t('share.empty.media', {}, 'This manual does not contain media.')}</div>`;
+            }
+        }
+
+        // Format the description body.
+        function formatDescription(description) {
+            if (!description) return '';
+            return description.replace(/\n/g, '<br>');
+        }
+
+        // Show the error state.
+        function showError(message) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error-container').style.display = 'block';
+            document.getElementById('error-message').textContent = message;
+        }
+    </script>
+</body>
+</html>

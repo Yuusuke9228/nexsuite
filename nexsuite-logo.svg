@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="40" viewBox="0 0 64 40" role="img" aria-label="NexSuite logo">
+  <defs>
+    <linearGradient id="nsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C3B66"/>
+      <stop offset="100%" stop-color="#1E7FB9"/>
+    </linearGradient>
+    <linearGradient id="nsAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="100%" stop-color="#FF9F1C"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="38" rx="10" fill="url(#nsBg)"/>
+  <path d="M15 28V12L33 28V12" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 12H51C54 12 56 14 56 17C56 20 54 22 51 22H43C40 22 38 24 38 27C38 30 40 32 43 32H55" fill="none" stroke="url(#nsAccent)" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

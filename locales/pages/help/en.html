@@ -1,0 +1,985 @@
+<div class="container-fluid mt-3 mb-5">
+<div class="row g-3">
+<aside class="col-lg-3">
+<div class="card help-sidebar-card">
+<div class="card-header">Help search</div>
+<div class="card-body">
+<input class="form-control mb-3" id="help-search" placeholder="Search by function name/operation"/>
+<div class="small text-muted mb-2">menu</div>
+<nav class="help-tree" id="help-tree">
+<details class="help-group" open="">
+<summary>Introduction</summary>
+<ul>
+<li><a data-search="最短スタート 導入 初期設定 ロードマップ" href="#help-start">Shortest start</a></li>
+<li><a data-search="ログイン 新規登録 権限 管理者 編集者 閲覧者" href="#help-login">Login and permissions</a></li>
+<li><a data-search="権限一覧 ユーザー 組織 作業タイプ 管理者 編集者 閲覧者 システム設定" href="#help-role-matrix">Permission list</a></li>
+<li><a data-search="画面構成 メニュー ナビゲーション" href="#help-screen">Screen configuration</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>manual management</summary>
+<ul>
+<li><a data-search="マニュアル一覧 フィルター 検索 タグ 計画表" href="#help-project-list">List and search</a></li>
+<li><a data-search="新規マニュアル 作成 保存 下書き" href="#help-project-create">Create new</a></li>
+<li><a data-search="編集 更新 詳細説明 ステータス 承認 共有" href="#help-project-edit">edit</a></li>
+<li><a data-search="削除 管理者 直接削除 一覧カード" href="#help-project-delete">Delete (Administrator only)</a></li>
+<li><a data-search="テンプレート サンプル 複製 配信 一括配信" href="#help-template">template/sample</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>video editing</summary>
+<ul>
+<li><a data-search="スマホ 動画 PC 取り込み 転送 iPhone Android USB" href="#help-phone-transfer">Transfer smartphone videos to PC</a></li>
+<li><a data-search="メディア アップロード 動画 画像 サムネイル" href="#help-media">media</a></li>
+<li><a data-search="要素 テキスト 図形 矢印 画像オーバーレイ" href="#help-elements">element editing</a></li>
+<li><a data-search="タイムライン 表示時間 ドラッグ リサイズ シーク" href="#help-timeline">timeline</a></li>
+<li><a data-search="字幕 STT 音声 文字起こし ナレーション" href="#help-subtitle">Subtitles/STT</a></li>
+<li><a data-search="クイズ 理解度 確認テスト 合格基準" href="#help-quiz">quiz</a></li>
+<li><a data-search="バージョン履歴 変更履歴 差分" href="#help-version">Change history</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>Share/View</summary>
+<ul>
+<li><a data-search="共有リンク 有効期限 共有停止 コピー" href="#help-share">shared link</a></li>
+<li><a data-search="html ダウンロード エクスポート" href="#help-download">download</a></li>
+<li><a data-search="閲覧画面 スマホ レスポンシブ 字幕 オーバーレイ ナレーション" href="#help-view">Viewing screen</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>knowledge management</summary>
+<ul>
+<li><a data-search="ナレッジ 検索 組織ツリー フィルター 本文 タグ" href="#help-knowledge-search">Search and filter</a></li>
+<li><a data-search="リッチテキスト 本文 作成 更新 閲覧 編集" href="#help-knowledge-edit">Create/Update</a></li>
+<li><a data-search="添付 ファイル OCR pdf 画像 Office" href="#help-knowledge-attachment">Attachments and OCR</a></li>
+<li><a data-search="公開範囲 部署 全社 権限" href="#help-knowledge-permission">authority rules</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>Human resource development</summary>
+<ul>
+<li><a data-search="スキルマップ 大項目 小項目 難易度 習得計数" href="#help-skill-map">Skill map creation</a></li>
+<li><a data-search="習得分析 ユーザー別 進捗 マトリクス" href="#help-skill-analytics">acquisition analysis</a></li>
+<li><a data-search="ojt 教育計画 ガント タスク" href="#help-ojt">Educational plan (OJT Gantt)</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>Operation management</summary>
+<ul>
+<li><a data-search="作成計画 タスク ブックマーク ガント" href="#help-ops">Plans/Tasks/Bookmarks</a></li>
+<li><a data-search="組織 作業タイプ 承認ルート" href="#help-departments">Organization/work type</a></li>
+<li><a data-search="ユーザー 管理者 編集者 閲覧者 異動" href="#help-users">User management</a></li>
+<li><a data-search="通知 ベル 一覧 既読 承認 受講アラート" href="#help-notification">notification center</a></li>
+<li><a data-search="閲覧ログ レポート ダッシュボード" href="#help-report">Viewing report</a></li>
+<li><a data-search="受講期限 リマインド 未受講 アラート" href="#help-learning">learning management</a></li>
+<li><a data-search="承認フロー 任意 承認待ち 差戻し 申請" href="#help-approval">Approval flow</a></li>
+<li><a data-search="sso saml scim idp" href="#help-sso-scim">SSO/SAML/SCIM</a></li>
+<li><a data-search="監査ログ 改ざん ハッシュチェーン" href="#help-audit">Audit log/tamper detection</a></li>
+<li><a data-search="管理者 スタート マニュアル 導入 初期設定" href="#help-admin-manual">Administrator start manual</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>supplement</summary>
+<ul>
+<li><a data-search="ヘルプの使い方 検索 ツリー スクリーンショット 拡大" href="#help-help-page">How to use this help</a></li>
+<li><a data-search="ショートカット キーボード" href="#help-shortcut">shortcut</a></li>
+<li><a data-search="トラブルシューティング エラー 解決" href="#help-trouble">troubleshooting</a></li>
+<li><a data-search="利用規約 共有 ポリシー" href="#help-terms">terms of service</a></li>
+<li><a data-search="api エンドポイント 連携" href="#help-api">API overview</a></li>
+</ul>
+</details>
+</nav>
+<div class="small text-muted mt-2" id="help-empty" style="display:none;">No matching items found.</div>
+</div>
+</div>
+</aside>
+<main class="col-lg-9" id="help-content">
+<section class="card help-cover mb-3">
+<div class="card-body">
+<div class="help-cover-kicker">Complete operating manual</div>
+<h1 class="help-cover-title">Help that you can use while looking at the screen.</h1>
+<div class="help-anchor-grid">
+<a class="help-anchor-card" href="#help-start">
+<div class="help-anchor-title">first thing to do</div>
+<div class="help-anchor-text">Check the order in which you will touch them on the first day of implementation.</div>
+</a>
+<a class="help-anchor-card" href="#help-phone-transfer">
+<div class="help-anchor-title">Import video</div>
+<div class="help-anchor-text">I will explain the steps to import videos taken with a smartphone to a PC.</div>
+</a>
+<a class="help-anchor-card" href="#help-project-create">
+<div class="help-anchor-title">Manual creation</div>
+<div class="help-anchor-text">See everything from creating a new page to editing and sharing.</div>
+</a>
+<a class="help-anchor-card" href="#help-view">
+<div class="help-anchor-title">Viewer's perspective</div>
+<div class="help-anchor-text">Compare and check how it looks on PC and smartphone.</div>
+</a>
+</div>
+</div>
+</section>
+<section class="card help-section" data-search="最短スタート 導入 初期設定 ロードマップ" id="help-start">
+<div class="card-header">Shortest start</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>This is the first entrance. First, enter as administrator and check which menus you can see.</figcaption>
+</figure>
+<figure class="help-shot">
+<img alt="Manual management top screen" src="docs/manuals.png"/>
+<figcaption>This is the starting point after logging in. On a PC, there is a sidebar for exploration on the left, and a main area with a list of items requiring action on the right.</figcaption>
+</figure>
+</div>
+<p class="help-lead">There is no need to memorize all functions immediately after installation. You can begin operation by completing the following three points: ``Create one,'' ``View once,'' and ``Assign to one organization.''</p>
+<ol class="help-step-list mb-0">
+<li>Log in with an administrator account and confirm that you can see `Manual Management`, `Knowledge Management`, `Human Resource Development`, and management menus in the top menu.</li>
+<li>In `Manual Management`, check the division of roles between the exploration sidebar on the left and the list main area on the right.</li>
+<li>Click ``Add Manual'' to create a draft, enter the title, department, work type, and description, and then save it.</li>
+<li>If you only have videos taken with your smartphone, first read the chapter ``Getting smartphone videos to your PC'' and bring the files to your PC.</li>
+<li>After saving, touch `Media Upload`, `Sharing Options`, `Learning Management`, and `Approval Flow` in order.</li>
+<li>Check the appearance of PCs and smartphones from ``Browse'', and finally prepare the operational foundation with ``Organization Management'' and ``User Management''.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="ログイン 新規登録 権限 管理者 編集者 閲覧者" id="help-login">
+<div class="card-header">Login and permissions</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>There is a login/new registration tab below the logo. The visible menu changes depending on your role.</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>Enter your username and password on the `Login` tab and press `Login`.</li>
+<li>Only if there are no users at the time of initial installation, register from the `New Registration` tab.</li>
+<li>After logging in, confirm that the username menu is displayed in the top right corner.</li>
+<li>If you cannot see `Organization Management` or `User Management`, it is most likely due to a role difference rather than a malfunction.</li>
+</ol>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">administrator</div>
+<p class="mb-0">Full functionality available. Responsible for user management, organization itself, approval settings, system settings, and course assignments.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">editor</div>
+<p class="mb-0">You can create manuals, update knowledge, update work types, and update human resources development. You cannot manage users or change the organization itself.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">viewer</div>
+<p class="mb-0">The focus is on browsing and learning. You can view the manuals and knowledge you need, and also check the user list and organization information.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="card help-section" data-search="権限一覧 ユーザー 組織 作業タイプ 管理者 編集者 閲覧者 システム設定" id="help-role-matrix">
+<div class="card-header">Permission list</div>
+<div class="card-body">
+<div class="help-note mb-3">
+<strong>Operation policy</strong><br/>Only administrators can manage users and change the organization itself. Editors and viewers can also view the user list and organization information. Work types can be updated by administrators and editors. System settings are for administrators only.</div>
+<div class="table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>function</th>
+<th>viewer</th>
+<th>editor</th>
+<th>administrator</th>
+<th>supplement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User list/details</td>
+<td>Can be viewed</td>
+<td>Can be viewed</td>
+<td>Can be viewed</td>
+<td>Only administrators can add, edit, and delete</td>
+</tr>
+<tr>
+<td>Organization list/Organization details</td>
+<td>Can be viewed</td>
+<td>Can be viewed</td>
+<td>Can be viewed</td>
+<td>Only administrators can add, edit, and delete organization bodies.</td>
+</tr>
+<tr>
+<td>work type</td>
+<td>View only</td>
+<td>Add/edit/delete possible</td>
+<td>Add/edit/delete possible</td>
+<td>Select an organization and set it up</td>
+</tr>
+<tr>
+<td>manual</td>
+<td>Browse within the public range</td>
+<td>New creation possible</td>
+<td>All items can be managed</td>
+<td>Publication range is only for the creator / within the department / specific users / specific organizations / entire company. Only the creator or administrator can update the main unit, and only the administrator can delete it.</td>
+</tr>
+<tr>
+<td>knowledge</td>
+<td>Browse within the public range</td>
+<td>Create/update/delete own department section</td>
+<td>All items can be managed</td>
+<td>The list and number of items are controlled by the disclosure range. You can select multiple specific organizations.</td>
+</tr>
+<tr>
+<td>Human resource development (skills/OJT)</td>
+<td>Browse your department</td>
+<td>Update own department</td>
+<td>Update all organizations</td>
+<td>Only administrators can delete skill maps</td>
+</tr>
+<tr>
+<td>Learning management (course assignment/remind)</td>
+<td>Check your enrollment status</td>
+<td>Browsing-centered</td>
+<td>Can be assigned, updated, deleted, and reminded</td>
+<td>The course summary is also for administrators.</td>
+</tr>
+<tr>
+<td>System settings</td>
+<td>Not possible</td>
+<td>Not possible</td>
+<td>Can be viewed/updated</td>
+<td>Contains SSO/STT/API settings</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="help-note mb-0">
+<strong>supplement</strong><br/>With the current requirements, you can operate with three levels: `Viewer = Read-only`, `Editor = Business data update`, and `Administrator = General settings and management` without adding new roles.</div>
+</div>
+</section>
+<section class="card help-section" data-search="画面構成 メニュー ナビゲーション" id="help-screen">
+<div class="card-header">Screen configuration</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="Overall screenshot of manual management screen" src="docs/manuals.png"/>
+<figcaption>You can switch screens using the top menu, and in ``Manual Management'', you can search on the left and check and operate on the right.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>`Manual Management` is the entry point for creating and searching manuals. On a PC, use the following order: ``Turn left to narrow → Right to view → Operate as is''.</li>
+<li>`Knowledge Management` is a place to organize documents and procedures. On a PC, use the following flow: ``Search on the list screen → Read on the viewing screen → Create on the editing screen.''</li>
+<li>`Human resource development` deals with skill maps, learning analysis, and OJT planning.</li>
+<li>Administrators will also see `Organization Management`, `User Management`, and `Operations Visualization`.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="マニュアル一覧 フィルター 検索 タグ 計画表 組織ツリー ディレクトリ" id="help-project-list">
+<div class="card-header"><i class="fas fa-folder-tree me-2"></i>Manual list and search</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="Manual list, organization tree, planning sheet screen" src="docs/manuals.png"/>
+<figcaption>On the PC, the ``Organization Tree'', ``Detailed Refinement'', and ``Creation Planning Table'' are organized on the left, and the ``Required Action'' and ``List Cards'' are arranged on the right. The operations at the bottom of the list card are centered around icons, and the meaning can be understood by hovering over them.</figcaption>
+</figure>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-chart-column me-2"></i>summary card</div>
+<p class="mb-0">I'll look at ``Full Manual'', ``Published'', ``Draft'', ``Template'', ``Plan'', and ``Requires Action'' first, and decide what I'll touch on today.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-folder-tree me-2"></i>organization tree</div>
+<p class="mb-0">``Search by organization'' on the left side is used like a directory. If you select a department while looking at the number badge, you can narrow down all the items under that department.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-filter me-2"></i>Detailed filter</div>
+<p class="mb-0">The `Advanced filters` on the left side usually remain closed. Open only when the tree alone is not enough.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-calendar-check me-2"></i>Creation planning table</div>
+<p class="mb-0">The ``Creation Planning Table'' is also on the left side and is closed by default. It opens only when you need to confirm your schedule or register.</p>
+</div>
+</div>
+<h3 class="h5 mt-3">How to use this screen</h3>
+<ol class="help-step-list mb-0">
+<li>First, check the summary card at the top to see if there are many ``requires action'' or ``drafts.''</li>
+<li>Next, select the target department using ``Search by organization'' on the left side. The number badge indicates the number of manuals under that department.</li>
+<li>Only when there are still a large number of items, open the ``detailed filter'' on the left side and enter ``work details'', ``manual name'', ``full text keywords'', and ``tags''.</li>
+<li>Look at the number of `displayed manuals' on the right to make sure you are not narrowing down your search too much.</li>
+<li>At the bottom of the list card on the right side, there are operation icons for `Eye = View`, `Plus = Add manual`, `Pencil = Edit`, and `Trash box = Delete`. On a PC, an explanation will appear when you hover your mouse over it.</li>
+<li>If you want to create a new one, use ``Add manual'' in the upper right corner, or if you want to start from a template, use ``Create from template''.</li>
+<li>Only when you want to record what you plan to create in the future, open the ``Creation Plan'' on the left side. Check the long-term outlook using the ``Gantt display''.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="新規マニュアル 作成 保存 下書き" id="help-project-create">
+<div class="card-header">Create new manual</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>A wide editing screen with basic information on the left, preview and timeline in the center, and editing tools and material list on the right. The functions available before and after saving will change.</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>Press `Add manual` on the list screen.</li>
+<li>Enter the `Title` on the left side. You cannot save if this is empty.</li>
+<li>Select `Department`. If there are no candidates, please ask your administrator to register your organization.</li>
+<li>Select `Work Type`. If you cannot find it, the work type may not be registered.</li>
+<li>Write a short summary in `Description`, and write a long explanation or notes in `Detailed explanation`. `Detailed explanation` is edited as you see it, not Markdown.</li>
+<li>Enter `tags` separated by commas. Example: `Safety, for newcomers, daily inspection`.</li>
+<li>If you turn on `Treat as template`, you can reuse it as a template.</li>
+<li>`Status` usually starts with `Draft` and switches to `Publish` when you are ready to publish.</li>
+<li>Once you press `Save`, you will be able to use media upload, sharing, learning management, etc.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="編集 更新 詳細説明 ステータス 承認 共有" id="help-project-edit">
+<div class="card-header">manual editing</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>This screen handles everything from explanations, approvals, sharing, course assignments, and video editing all at once.</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>Once you have the basic information on the left, press `Save` and check that the editing functions on the right work as expected.</li>
+<li>`Description` is a short introduction to the viewing screen, so it will be easier to read if it is not too long.</li>
+<li>`Detailed explanation` can be edited as is, with headings, bullet points, bold, and links. Please input in the same way as on the knowledge screen.</li>
+<li>Adjust the playback position using `Preview/Transport` in the center, and select a video or image from the material list on the right.</li>
+<li>You can reduce time input by using `Insert current position in step time` and `Create subtitles from current position`.</li>
+<li>Before changing the `Status` to `Publish`, check everything from preview, subtitles, sharing, and smartphone display.</li>
+<li>Press `Back` to return to the list, but changes made before saving will not be reflected. If in doubt, please save first.</li>
+</ol>
+<div class="help-note mb-0">
+<strong>When using approval flow</strong><br/>Manuals with `Use approval flow (optional)` turned on are assumed to be operated by applying for approval after saving. If you want to make it public, please submit your application first.</div>
+</div>
+</section>
+<section class="card help-section" data-search="削除 管理者 直接削除 一覧カード" id="help-project-delete">
+<div class="card-header">Manual deletion (administrator only)</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="Screen operated from list card" src="docs/manuals.png"/>
+<figcaption>Deletion can be performed directly from the list card. It is safe to execute after narrowing down the target using the organization tree or filters.</figcaption>
+</figure>
+<div class="help-note help-warning">
+<strong>Note</strong><br/>Once deleted, it cannot be undone, including associated media, elements, subtitles, shares, and history.</div>
+</div>
+</section>
+<section class="card help-section" data-search="テンプレート サンプル 複製 配信 一括配信" id="help-template">
+<div class="card-header">Template/Sample</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="List screen to proceed to template management" src="docs/manuals.png"/>
+<figcaption>`Template management` and `Create with templates` at the top right of the list are the entrances to template operation. It will be easier to get lost if you first check the target department in the organization tree before creating it.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Open the existing manual, turn on `Treat as template` and save it.</li>
+<li>If necessary, add `template classification` to make it easier to search by purpose.</li>
+<li>Return to the list and press `Create from template` to create a new manual by duplicating the template.</li>
+<li>If you use ``Batch distribution to departments'' with the template main body open, you can deploy the same standard to multiple departments.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="スマホ 動画 PC 取り込み 転送 iPhone Android USB" id="help-phone-transfer">
+<div class="card-header">Transfer videos taken with your smartphone to your PC</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Videos transferred from your smartphone to your PC can be used in this ``media upload''. The first step is to place the video file on your PC.</figcaption>
+</figure>
+<p class="help-lead">This chapter is the first step to operating the app. If you can ``place the video shot with your smartphone on your PC's desktop or download folder,'' you can proceed to upload the app.</p>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">What to prepare first</div>
+<ul class="mb-0">
+<li>Smartphone body</li>
+<li>PC</li>
+<li>USB cable</li>
+<li>Video taken</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">common mistakes</div>
+<ul class="mb-0">
+<li>Using a dedicated charging cable</li>
+<li>smartphone remains locked</li>
+<li>You haven't pressed ``Trust this computer'' on your iPhone.</li>
+<li>Android USB setting remains ``Charging only''</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Estimated completion</div>
+<p class="mb-0">The video file is visible in the folder on your PC and can be played by double-clicking it. Once you get to this point, you can upload it.</p>
+</div>
+</div>
+<h3 class="h5 mt-3">The most reliable method: transfer with a USB cable</h3>
+<ol class="help-step-list mb-3">
+<li>Make sure the video you took with your smartphone is in `Photos` or `Gallery`.</li>
+<li>With the screen of your smartphone unlocked, connect it to your PC using the USB cable.</li>
+<li>When a confirmation screen appears on your smartphone, select ``Trust'' for iPhone, or ``File Transfer'' or ``MTP'' for Android.</li>
+<li>Open the folder on your PC. Use Finder or Photos on Mac, Explorer on Windows.</li>
+<li>Open the folders such as `DCIM`, `Camera`, `Movies`, `Videos`, etc. and find the video you shot.</li>
+<li>Copy the video you found by dragging it to your PC's ``Desktop'' or ``Downloads''.</li>
+<li>After copying, double-click the video on your PC to play it and confirm that it was transferred correctly.</li>
+</ol>
+<h3 class="h5">For iPhone</h3>
+<ol class="help-step-list mb-3">
+<li>`Do you trust this computer? When you see `, press `Trust` and enter your device passcode.</li>
+<li>If you're using a Mac, you can also use AirDrop. Select Mac from the share button.</li>
+<li>On Windows, open your iPhone in Explorer and look for the video in `Internal Storage`.</li>
+</ol>
+<h3 class="h5">For Android</h3>
+<ol class="help-step-list mb-3">
+<li>When the USB appears in the notification field, open it and select `File Transfer`.</li>
+<li>If you leave it in ``Charge Only'' mode, you will not be able to view videos on your PC. If you cannot see it, please check this setting first.</li>
+<li>Look for folders such as `Internal Shared Storage`, `DCIM`, `Camera`, `Movies`, etc.</li>
+</ol>
+<h3 class="h5">Check if not found</h3>
+<ul class="mb-0">
+<li>re-plug the cable</li>
+<li>Change to another USB port</li>
+<li>change to another cable</li>
+<li>Keep your smartphone screen unlocked</li>
+<li>Press the confirmation dialog on the smartphone again</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="メディア アップロード 動画 画像 サムネイル" id="help-media">
+<div class="card-header">media management</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Register videos and images from ``Media Upload'' on the bottom left, and edit them by switching from the preview/thumbnail list on the right.</figcaption>
+</figure>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">What to do before uploading</div>
+<ul class="mb-0">
+<li>Enter a title and save</li>
+<li>Put the video file on your PC</li>
+<li>Keep file names short and easy to understand</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Main compatible formats</div>
+<p class="mb-0">Videos are assumed to be MP4 / WebM / Ogg, images are assumed to be JPEG / PNG / GIF / SVG.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">When it is not displayed</div>
+<p class="mb-0">There is a possibility that the file has not been saved, the upload has not been completed, the file has been deleted, or the path has expired.</p>
+</div>
+</div>
+<h3 class="h5 mt-3">Detailed upload instructions</h3>
+<ol class="help-step-list mb-0">
+<li>Enter at least a `Title` in the `Manual Information` on the left and press `Save`.</li>
+<li>After saving, confirm that the `Media Upload` card is displayed at the bottom left.</li>
+<li>Press `Select File` to open the file selection screen on your PC.</li>
+<li>Open the folder you copied from `Desktop`, `Downloads` or your smartphone and select one video or image you want to include.</li>
+<li>When the file name appears, press `Upload`.</li>
+<li>After completion, check that the number of thumbnails has increased in the media list at the bottom of the screen.</li>
+<li>Click on the thumbnail and check if the correct video/image appears in the preview on the right.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="要素 テキスト 図形 矢印 画像オーバーレイ" id="help-elements">
+<div class="card-header">element editing</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Overlay the explanatory elements on top of the preview. The quick buttons at the top and the editing tools at the bottom are the same element addition functions.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>You can add `text`, `caption`, `arrowhead`, `square`, `circle`, and `still image overlay`.</li>
+<li>After adding, click the element to select it and adjust its position and size.</li>
+<li>Use `Duplicate`, `Front`, and `Back` to arrange the stacking order.</li>
+<li>``Arrow + short sentences'' is easier to convey in the field than long sentences.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="タイムライン 表示時間 ドラッグ リサイズ シーク" id="help-timeline">
+<div class="card-header">timeline</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Manage display timing with three tracks: media, elements, and subtitles.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Adjust the current position using the `seek` slider below the preview, `1 second back/forward`, and `5 second back/forward`.</li>
+<li>Click on the `Timeline` bar to select the target.</li>
+<li>You can adjust the start position of the subtitle bar by dragging it, and its length by resizing it left and right.</li>
+<li>Increasing the `zoom` makes it easier to make fine timing adjustments. It will be easier to work if you spread it out before making detailed adjustments.</li>
+<li>Check that the display timing is natural while playing, and readjust if there is a discrepancy.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="字幕 STT 音声 文字起こし ナレーション" id="help-subtitle">
+<div class="card-header">Subtitles / STT / Narration</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Subtitle language, transcription, subtitle list, narration overwriting, and waveform editing are combined into one block.</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>Select the video you want to subtitle and check the `subtitle language`.</li>
+<li>Press `Generate subtitle transcription base` or `Run actual audio STT` to create the first subtitle candidate.</li>
+<li>If you want to operate with zero charges, register the `faster-whisper command` in the system settings and then use `actual voice STT execution`.</li>
+<li>You can copy the generated subtitles to another language by entering `translation destination` and pressing `local translation`.</li>
+<li>Select one line from the subtitle list, modify `start`, `end`, `subtitle text` and `save`.</li>
+<li>Adjust the timing by moving the subtitle bar on the timeline.</li>
+<li>If you want to use a different voice, put the file in `Audio Overwrite (Narration)` and upload it.</li>
+</ol>
+<div class="help-note mb-0">
+<strong>Confirmation before publication</strong><br/>It is safer not to omit subtitles, as they are often played silently on set.</div>
+</div>
+</section>
+<section class="card help-section" data-search="クイズ 理解度 確認テスト 合格基準" id="help-quiz">
+<div class="card-header">Quiz function</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Manuals that have quizzes registered will be displayed as ``Understanding Check'' in the latter half of the viewing screen, and you will select the options and ``Grade'' them.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>The answer results are sent to the viewing log and are used to determine the average score on the dashboard and learning management.</li>
+<li>If a ``passing standard'' is set in the course assignment, the quiz results will also affect the course status.</li>
+<li>In this build, the dedicated editing panel for directly entering questions is not in the foreground.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="バージョン履歴 変更履歴 差分" id="help-version">
+<div class="card-header">Change history</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>The `change history` at the bottom of the editing screen shows records of saves and updates.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>When you update and save a manual, a history is accumulated.</li>
+<li>You can check the date and time, who made the update, and the details of the update.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="共有リンク 有効期限 共有停止 コピー" id="help-share">
+<div class="card-header">shared link</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Saved manuals will have a `Share option`.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>When you press `Generate Shared Link`, the shared URL and expiration date will be displayed.</li>
+<li>Distribute the URL with `copy` and open it to see if you can see the contents.</li>
+<li>The print layout of ``Download as HTML'' also includes a shared QR code, so if you put it on a paper document, it will be easier to open on a smartphone.</li>
+<li>To stop, press `Stop Sharing`.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="html ダウンロード エクスポート" id="help-download">
+<div class="card-header">Download/Export</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>`Download as HTML` is a function that opens an HTML viewer for distribution.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Press `Download as HTML`.</li>
+<li>Review the opened content and check that the description, media, and elements are visible correctly.</li>
+<li>You can print or convert to PDF directly from `Print/Save PDF` at the top.</li>
+<li>If a shared link has been generated, a shared QR code will also be displayed on the print layout.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="閲覧画面 スマホ レスポンシブ 字幕 オーバーレイ ナレーション" id="help-view">
+<div class="card-header">Viewing screen (smartphone compatible)</div>
+<div class="card-body">
+<div class="help-view-compare">
+<figure class="help-shot help-shot-desktop">
+<div class="help-shot-media help-shot-media-desktop">
+
+</div>
+<figcaption>Subtitles will naturally overlay the video on your PC. The normal display is overlay subtitles, and when the video is full screen, you can read native subtitles.</figcaption>
+</figure>
+<figure class="help-shot help-shot-mobile">
+<div class="help-shot-media help-shot-media-mobile">
+
+</div>
+<figcaption>On smartphones, we basically use ``inline playback'' and make sure that the subtitles do not disappear even when the screen is set to full screen. Even on small screens, you can read with less eye movement.</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-3">
+<li>Open the viewing screen from the ``eye icon'' on the list card or from the shared link.</li>
+<li>Verify that the title, department, work type, and author are correct at the top of the screen.</li>
+<li>Check your video playback, media switching, subtitle language, and audio override selections.</li>
+<li>When using subtitles, make sure that the text naturally overlaps the bottom of the video in normal view, and that the subtitles continue to be visible even in full screen.</li>
+<li>Read the `detailed explanation` and check out the `related manuals/at the bottom of the screen. ` Check the material you want to show next.</li>
+<li>Please check once on both your PC and smartphone before publishing.</li>
+</ol>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">Points to see when checking the PC</div>
+<p class="mb-0">Look at the amount of text, whether the subtitles are too distracting on the video, the length of the explanation, the ease of switching between multiple media, and the quiz display position.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Points to see when checking your smartphone</div>
+<p class="mb-0">Check that important information is visible on the first screen, that it is easy to tap, that the text is not too small, and that the subtitles are large enough to be read both in normal view and full screen.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Recommended operation</div>
+<p class="mb-0">Explanations are short, precautions are provided at the beginning, subtitles are required, and operations that can be opened directly from the QR are compatible with the site.</p>
+</div>
+</div>
+<div class="help-note mb-0">
+<strong>Viewing check order</strong><br/>1. The video can be played. 2. Subtitles can be read on the video. 3. It can be supplemented with sound or detailed explanations. 4. There are no hard to press places even on a smartphone. Checking in this order will reduce omissions.</div>
+</div>
+</section>
+<section class="card help-section" data-search="ナレッジ 検索 組織ツリー フィルター 本文 タグ" id="help-knowledge-search">
+<div class="card-header">Knowledge search and filtering</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>On the list screen, the organization tree and search are on the left, and the knowledge card list is on the right. Both the top operation and the card operation are icon-centered, so you can concentrate on what you are looking for.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>First, select the department in the ``Search by organization'' tree in the upper left. If you press the parent organization, the child organizations will also be narrowed down.</li>
+<li>Add `keywords`, `type`, and `state` to narrow down your search only when necessary.</li>
+<li>Press the `eye icon` on the list card to move to the viewing screen, and press the `pencil icon` to move to the editing screen.</li>
+<li>You can make it easier to find the word you are looking for by including it not only in the title, but also in the text, summary, and tags.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="リッチテキスト 本文 作成 更新 閲覧 編集" id="help-knowledge-edit">
+<div class="card-header">Knowledge creation/update</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>New creation and editing are done on separate editing screens. This is a workbench configuration where an input field is displayed on the left and a horizontal preview is always displayed on the right.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>To create a new one, press ``Create New'' on the list screen, and to modify an existing one, press ``Edit'' on the viewing screen.</li>
+<li>Set the title, type, status, disclosure range, department, and work type on the left side of the editing screen.</li>
+<li>Write a 2-3 line summary in the `Summary`, and organize the `Body` using headings, bolding, and bullet points in a rich text editor.</li>
+<li>Adjust while looking at the side-by-side preview on the right, and confirm by clicking ``Save'' at the top.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="添付 ファイル OCR pdf 画像 Office" id="help-knowledge-attachment">
+<div class="card-header">Attachments and OCR</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Attachments are managed from the bottom block of the editing screen. Only saved knowledge can be uploaded.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Open the target knowledge on the editing screen and `save` it first.</li>
+<li>Press `Select file` under `Attachments` at the bottom and select the document.</li>
+<li>Press `Upload` and check that the file name, size, date and time are displayed in the attachment list.</li>
+<li>OCR search enhancements depend on server-side settings.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="公開範囲 部署 組織 特定ユーザー 特定組織 全社 権限" id="help-knowledge-permission">
+<div class="card-header">Knowledge permission rules</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Set the disclosure range and status on the editing screen. After saving, check the appearance and the recommendations at the bottom on a separate viewing screen.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>`Author Only` is for personal drafts.</li>
+<li>``In Department'' refers to the department's procedures and educational materials.</li>
+<li>`Specific user` is used when you want to share individually.</li>
+<li>``Specific organization'' is used when you want to share with multiple organizations including other organizations.</li>
+<li>``Companywide'' is for common regulations and safety standards.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="スキルマップ 大項目 小項目 難易度 習得計数 CSV インポート" id="help-skill-map">
+<div class="card-header">Skill map creation (by organization)</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>There is a skill map list on the left, item editing in the center, and an analysis/OJT tab on the right.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Open `Human Resource Development` and select the target department.</li>
+<li>To create a new month, select the previous month's version and press `New Skill Map`. You can create next month's edition based on the currently selected edition.</li>
+<li>Enter the `target year and month (YYYY-MM)` in the creation dialog. Judgments will be made based on the target year and month, not the current date.</li>
+<li>Check the title, current version, and notes. When creating a new month, you usually turn on `Current Version`.</li>
+<li>Enter the `major item` and `minor item`, difficulty level, acquisition count, and explanation.</li>
+<li>Confirm with `Save Item` and leave a snapshot with `Save History` if necessary.</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>Please do not rewrite the `Year/Month` in the past version and use it for another month. The correct operation is to keep the past version and add a new month.</li>
+<li>Example: If you select the March version and specify `New Skill Map` → `2026-04`, you can create the April version based on the March version.</li>
+<li>Even after you create the April version, the March version remains in the list, so you can use it for past comparisons and audits.</li>
+<li>Administrators can output a template for bulk registration from `CSV template`.</li>
+<li>Enter `department_name` as the organization name and `version_month` as `YYYY-MM`. No ID required.</li>
+<li>The `#` line at the beginning of the template is an explanatory line. You can leave it as is and import it.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="習得分析 ユーザー別 進捗 マトリクス" id="help-skill-analytics">
+<div class="card-header">Learning analysis (by user)</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>On the `Learning Analysis` tab, you can check the number of people targeted, number of items, achievement rate, and matrix.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Switch to the `Learning Analysis` tab and select the `Analysis Year and Month` at the top.</li>
+<li>If there is no version for that month, the most recent past version will be automatically taken over and displayed.</li>
+<li>By pressing ``Enter'' for each user, you can register the mastery count, level, and memo.</li>
+<li>By pressing `Analyze` for each user, you can check the organization they belong to at that time and their achievement status by skill map.</li>
+<li>Use the ``Acquisition Matrix'' to see who has fulfilled which skills to what extent.</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>Example: If you create a February edition and add an April edition, the February edition will be inherited and displayed in the March view.</li>
+<li>The learning status is also maintained on a monthly basis, and when you open the past month, the last updated content for that month will be displayed.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="ojt 教育計画 ガント タスク" id="help-ojt">
+<div class="card-header">Educational plan (OJT Gantt)</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Follow OJT plans and tasks in Gantt view.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Create a new plan on the `Educational Plan (OJT Gantt)` tab.</li>
+<li>Select the plan you created and add your OJT tasks under it.</li>
+<li>Check the Gantt on the right for overlaps and lags, and update progress and status.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="作成計画 タスク ブックマーク ガント" id="help-ops">
+<div class="card-header">Plans/Tasks/Bookmarks</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>The creation schedule and Gantt screen at the top are used to manage the progress of procedures to be maintained.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>`Creation planning table (by organization)` is a schedule management of the manual that will be prepared from now on.</li>
+<li>The ``Task Instructions'' on the editing screen is a field for leaving individual correction requests and homework.</li>
+<li>Bookmarks on the viewing screen are used to keep frequently used manuals for personal use.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="組織 作業タイプ 承認ルート CSV インポート" id="help-departments">
+<div class="card-header">Organization/work type management</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Manage organization trees with parent-child relationships, approval flow company settings, work types, and approval route definitions all at once.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Select the target organization in `Organization Management`.</li>
+<li>When creating a new organization, set the name, parent organization, description, and approval route.</li>
+<li>In `Work Type`, add the work classification handled by the organization.</li>
+<li>In `Approval route definition`, create a step for administrator approval or specific user approval.</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>Administrators can output a template for batch registration of organizations from `CSV template` and update it all at once using `CSV import`.</li>
+<li>`parent_name` is the parent organization name, and `approval_route_name` is the approval route name. No parent ID or root ID is required.</li>
+<li>Even if you write the row for the child organization before the parent organization, if the organization names in the template match, they will be resolved and imported in order.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="ユーザー 管理者 編集者 閲覧者 異動 CSV インポート" id="help-users">
+<div class="card-header">User management</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Manage user registration, affiliation, authority, transfer date, and history.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Register as a `new user`.</li>
+<li>Set your username, email, name, department, role, and initial password if necessary.</li>
+<li>If the educational progress numbers are incorrect, first check to see if your department and role are correct.</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>The administrator can output a template for bulk registration from `CSV template` and register/update all at once using `CSV import`.</li>
+<li>For `department_name`, enter the name of your organization. If you leave `password` blank, only new users will be automatically generated and the result CSV will be output separately.</li>
+<li>`transfer_effective_date` is in `YYYY-MM-DD` format. The `#` line at the beginning of the template is for explanatory purposes, so you can leave it as is.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="通知 ベル 一覧 既読 承認 受講アラート" id="help-notification">
+<div class="card-header">notification center</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>Press the notification bell on the top right to open the unread count and latest notifications.</figcaption>
+</figure>
+<figure class="help-shot">
+
+<figcaption>Press `List` to move to the notification center.</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-0">
+<li>Click the notification bell in the upper right corner when a red number appears.</li>
+<li>If necessary, open the Notification Center in `List`.</li>
+<li>Click ``All Read'' to delete unread items all at once.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="閲覧ログ レポート ダッシュボード" id="help-report">
+<div class="card-header">Viewing log/report</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Check the viewing rate, completion rate, average quiz score, total by manual, and total by viewer.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Open `Operations Visualization` and check the overall trend with the metric cards at the top.</li>
+<li>By ``manual'', identify steps that are not seen or have a low completion rate.</li>
+<li>``By Viewer'' to see who has viewed and how much.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="受講期限 リマインド 未受講 アラート" id="help-learning">
+<div class="card-header">Learning management (course deadlines, automatic reminders, non-attendance alerts)</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Saved manuals will have a `Learning Management` card displayed.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Set the `assignment target organization`, `course deadline`, `passing standard score` and `reminder interval` if necessary.</li>
+<li>Press `Assign course to organization` to assign it to the target person.</li>
+<li>Track missed courses and past due dates with ``attendance alerts'' and notifications on the list screen.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="承認フロー 任意 承認待ち 差戻し 申請" id="help-approval">
+<div class="card-header">Approval flow (optional)</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>The foundation of the approval route is created in `Organization Management`.</figcaption>
+</figure>
+<figure class="help-shot">
+
+<figcaption>Applications and remands will also be sent to the notification bell.</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-0">
+<li>An administrator creates an approval route.</li>
+<li>The editor turns on `Use approval flow (optional)` and saves.</li>
+<li>Submit a review request using `Submit Approval Request`.</li>
+<li>The approver can `Approve and Publish` or `Return`.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="sso saml scim idp" id="help-sso-scim">
+<div class="card-header">SSO/SAML/SCIM</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>SSO settings are handled by the administrator API.</li>
+<li>SAML metadata can be obtained with `type=sso&amp;action=metadata`.</li>
+<li>After issuing a SCIM token, users can be created, updated, and deactivated using the `type=scim` API.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="監査ログ 改ざん ハッシュチェーン" id="help-audit">
+<div class="card-header">Audit log/tamper detection</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>Update APIs are automatically recorded in the audit log.</li>
+<li>Tampering can be detected using hash chains.</li>
+<li>Administrators use `type=audit&amp;action=logs` and `verify` to verify.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="管理者 スタート マニュアル 導入 初期設定" id="help-admin-manual">
+<div class="card-header">Administrator start manual</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>This is an introduction/establishment page exclusively for administrators.</figcaption>
+</figure>
+<a class="btn btn-outline-primary btn-sm" href="admin-manual.html" rel="noopener noreferrer" target="_blank">
+<i class="fas fa-user-shield"></i>Open administrator start manual</a>
+</div>
+</section>
+<section class="card help-section" data-search="ヘルプの使い方 検索 ツリー スクリーンショット 拡大" id="help-help-page">
+<div class="card-header">How to use this help</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>The search and tree are on the left, and the text is on the right.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>If you enter ``subtitles'', ``share'', ``approval'', etc. in the search field on the top left, only related chapters will remain.</li>
+<li>You can use the tree on the left to navigate through chapters by feature group.</li>
+<li>Each screenshot can be enlarged by clicking.</li>
+<li>This help consists only of still images and text.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="ショートカット キーボード" id="help-shortcut">
+<div class="card-header">shortcut</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>`Space`: Play / Pause</li>
+<li>`Ctrl/Cmd + Z`: Undo</li>
+<li>`Ctrl/Cmd + Y`: Redo</li>
+<li>`Ctrl/Cmd + D`: Duplicate element</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="トラブルシューティング エラー 解決" id="help-trouble">
+<div class="card-header">troubleshooting</div>
+<div class="card-body">
+<div class="help-note">
+<strong>3 items to see first</strong><br/>Please first check if you are logged in, if you have saved the target data, and if you have sufficient privileges.</div>
+<ul class="mb-0">
+<li>Login failure: Check username, password, and whether it is disabled.</li>
+<li>Media is missing: It may be unsaved, deleted, or the path may be expired.</li>
+<li>Upload failure: Check file size limits and write permissions for `uploads`.</li>
+<li>Subtitle generation failed: Check if the video is selected and the STT settings are enabled.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="利用規約 共有 ポリシー" id="help-terms">
+<div class="card-header">terms of service</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>The Terms of Use page can be opened from the footer.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>Before sharing externally, please check that the information can be shared and that there are no problems with the scope of authority.</li>
+<li>Media that contains copyrights or personal information will be released after determining operational rules.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="api エンドポイント 連携" id="help-api">
+<div class="card-header">Main API overview</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>Authentication: `login`, `register`</li>
+<li>Video manual: `projects`, `media`, `elements`, `steps`, `subtitles`, `narrations`, `quizzes`, `versions`, `logs`</li>
+<li>Knowledge: `knowledge`, `knowledge-files`, `knowledge-search`</li>
+<li>Operations: `plans`, `worktasks`, `bookmarks`, `templates`, `users`, `notifications`, `approval`, `learning`</li>
+<li>Human resource development: `skill-maps`, `skill-progress`, `ojt-plans`, `ojt-tasks`</li>
+</ul>
+</div>
+</section>
+</main>
+</div>
+</div><div aria-hidden="true" class="help-image-modal" id="help-image-modal">
+<button aria-label="close" class="help-image-close" id="help-image-close" type="button">
+<i class="fas fa-times"></i>
+</button>
+<div class="help-image-stage">
+<img alt="" id="help-image-preview"/>
+<div class="help-image-caption" id="help-image-caption"></div>
+</div>
+</div><footer class="app-footer">
+<div class="container app-footer-inner">
+<div class="app-footer-sign">
+<span class="app-footer-dot"></span>
+<span>NexSuite</span>
+</div>
+<div class="app-footer-copy">NexSuite Community</div>
+<div class="app-footer-meta">
+<span class="app-footer-version">Version 1.0.0</span>
+<span class="app-footer-links">
+<a class="app-footer-link" href="terms.html" rel="noopener noreferrer" target="_blank">terms of service</a>
+</span>
+</div>
+</div>
+</footer>

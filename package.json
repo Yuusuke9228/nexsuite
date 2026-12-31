@@ -1,0 +1,29 @@
+{
+  "name": "nexsuite",
+  "version": "0.1.0-alpha.1",
+  "description": "Self-hosted video manuals, knowledge sharing and training records",
+  "scripts": {
+    "test": "node scripts/check-locales.js && php tests/php_unit.php && node --test tests/frontend.test.js",
+    "check:i18n": "node scripts/check-locales.js",
+    "extract:i18n": "node scripts/extract-hardcoded-strings.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yuusuke9228/nexsuite.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Yuusuke9228/nexsuite/issues"
+  },
+  "homepage": "https://github.com/Yuusuke9228/nexsuite#readme",
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.3"
+  },
+  "private": true
+}

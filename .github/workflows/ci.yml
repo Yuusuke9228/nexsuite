@@ -1,0 +1,37 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
+          MARIADB_DATABASE: nexsuite
+          MARIADB_USER: nexsuite
+          MARIADB_PASSWORD: ci-disposable
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: git ls-files -z '*.php' | xargs -0 -n1 php -l
+      - run: npm test
+      - name: Install and seed an empty database
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USER: nexsuite
+          DB_PASS: ci-disposable
+          APP_URL: http://127.0.0.1:18761
+        run: |
+          ADMIN_PASSWORD="$(openssl rand -hex 24)" php scripts/manage.php install
+          php scripts/manage.php migrate
+          php scripts/manage.php demo

@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS system_settings (
+    setting_key VARCHAR(120) PRIMARY KEY,
+    setting_value LONGTEXT NULL,
+    updated_by INT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+);

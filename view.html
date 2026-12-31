@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="view.pageTitle">Manual Viewer - NexSuite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260310">
+    <!-- Use custom markdown styles instead of marked default CSS -->
+    <link href="css/style.css" rel="stylesheet">
+    <script src="js/install-guard.js?v=20260313b"></script>
+    <script src="js/i18n.js?v=20260409a"></script>
+    <style>
+        /* Markdown styles */
+        .markdown-content h1 {
+            font-size: 2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .markdown-content h2 {
+            font-size: 1.75rem;
+            margin-top: 1.4rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .markdown-content h3 {
+            font-size: 1.5rem;
+            margin-top: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .markdown-content h4 {
+            font-size: 1.25rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .markdown-content h5 {
+            font-size: 1.1rem;
+            margin-top: 1.1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .markdown-content h6 {
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .markdown-content p {
+            margin-bottom: 1rem;
+        }
+
+        .markdown-content ul,
+        .markdown-content ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+
+        .markdown-content blockquote {
+            padding: 0.5rem 1rem;
+            margin-left: 0;
+            margin-right: 0;
+            background-color: #f8f9fa;
+            border-left: 4px solid #dee2e6;
+        }
+
+        .markdown-content pre {
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+            overflow-x: auto;
+        }
+
+        .markdown-content code {
+            padding: 0.2rem 0.4rem;
+            background-color: #f8f9fa;
+            border-radius: 0.25rem;
+            font-family: monospace;
+        }
+
+        .markdown-content table {
+            width: 100%;
+            margin-bottom: 1rem;
+            border-collapse: collapse;
+        }
+
+        .markdown-content table th,
+        .markdown-content table td {
+            border: 1px solid #dee2e6;
+            padding: 0.5rem;
+        }
+
+        .markdown-content table th {
+            background-color: #e9ecef;
+        }
+
+        .markdown-content img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-content hr {
+            margin: 1.5rem 0;
+            border: 0;
+            border-top: 1px solid #dee2e6;
+        }
+
+        /* View page custom styles */
+        .arrow-head {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 5px 0 5px 10px;
+        }
+
+        .media-selector-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        #media-container {
+            border-radius: 28px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at top left, rgba(28, 68, 112, 0.18), transparent 26%),
+                linear-gradient(180deg, #0f2032 0%, #12263b 100%);
+            box-shadow: 0 24px 40px rgba(12, 26, 42, 0.18);
+        }
+
+        #video-container,
+        #image-container {
+            margin-bottom: 0 !important;
+            background: #09111b;
+        }
+
+        #preview-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #09111b;
+        }
+
+        #preview-image {
+            width: 100%;
+            height: auto;
+            max-height: min(78vh, 820px);
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            background: #09111b;
+        }
+
+        #elements-container {
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #subtitle-overlay {
+            position: absolute;
+            left: 50%;
+            bottom: clamp(12px, 3vw, 28px);
+            transform: translateX(-50%);
+            width: min(calc(100% - 32px), 920px);
+            padding: 0.7rem 1rem;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(10, 16, 24, 0.18) 0%, rgba(10, 16, 24, 0.78) 100%);
+            color: #ffffff;
+            font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+            line-height: 1.65;
+            font-weight: 600;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.18s ease, visibility 0.18s ease;
+            white-space: pre-wrap;
+            z-index: 3;
+        }
+
+        #subtitle-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #subtitle-overlay.is-suppressed {
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+
+        #media-container:fullscreen #subtitle-overlay,
+        #media-container:-webkit-full-screen #subtitle-overlay {
+            width: min(calc(100% - 48px), 1080px);
+            bottom: max(18px, env(safe-area-inset-bottom));
+            font-size: clamp(1rem, 1.7vw, 1.35rem);
+        }
+
+        .media-options-card {
+            border: 1px solid #d9e4ee;
+            background: linear-gradient(180deg, #ffffff 0%, #f5f8fc 100%);
+            box-shadow: 0 12px 30px rgba(18, 39, 60, 0.08);
+        }
+
+        .viewer-recommend-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.85rem;
+            color: #17324a;
+            font-weight: 800;
+        }
+
+        .viewer-recommend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .viewer-recommend-card {
+            display: grid;
+            gap: 0.55rem;
+            padding: 1rem;
+            border-radius: 22px;
+            border: 1px solid #dce6ee;
+            background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+            color: #17324a;
+            text-decoration: none;
+            box-shadow: 0 14px 24px rgba(18, 39, 60, 0.05);
+        }
+
+        .viewer-recommend-card strong {
+            color: #17324a;
+        }
+
+        .viewer-recommend-card p {
+            margin: 0;
+            color: #5b7080;
+            line-height: 1.6;
+        }
+
+        #viewer-container {
+            padding-bottom: 104px;
+        }
+
+        .viewer-action-dock {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            z-index: 1300;
+            width: min(calc(100vw - 24px), 920px);
+            padding: 0.8rem 0.95rem;
+            border-radius: 22px;
+            border: 1px solid rgba(212, 222, 230, 0.9);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+            backdrop-filter: blur(12px);
+        }
+
+        .viewer-action-dock-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .viewer-action-dock .btn {
+            min-width: 148px;
+        }
+
+        @media (max-width: 768px) {
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            #media-container {
+                border-radius: 22px;
+            }
+
+            #subtitle-overlay {
+                width: calc(100% - 18px);
+                bottom: max(8px, env(safe-area-inset-bottom));
+                padding: 0.55rem 0.78rem;
+                border-radius: 14px;
+                font-size: 0.88rem;
+                line-height: 1.55;
+            }
+
+            .viewer-recommend-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #viewer-container {
+                padding-bottom: 132px;
+            }
+
+            .viewer-action-dock {
+                bottom: 10px;
+                width: min(calc(100vw - 16px), 920px);
+                padding: 0.7rem;
+                border-radius: 18px;
+            }
+
+            .viewer-action-dock .btn {
+                min-width: 0;
+                flex: 1 1 calc(50% - 0.5rem);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-light app-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="nexsuite-logo.svg" alt="NexSuite logo" class="app-logo">
+                <span>NexSuite</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html?screen=projects"><i class="fas fa-layer-group app-nav-icon"></i><span data-i18n="common.manuals">Manuals</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="knowledge.html"><i class="fas fa-book-open app-nav-icon"></i><span data-i18n="knowledge.browser.title">Knowledge</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-circle-question app-nav-icon"></i><span data-i18n="common.help">Help</span></a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item me-2" id="bookmark-container" style="display: none;">
+                        <button class="btn btn-light" id="btn-bookmark">
+                            <i class="fas fa-bookmark"></i> <span data-i18n="common.bookmark">Bookmark</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" id="edit-button-container" style="display: none;">
+                        <button class="btn btn-light" id="btn-edit-project">
+                            <i class="fas fa-edit"></i> <span data-i18n="common.edit">Edit</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container mt-4">
+        <div id="loading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden" data-i18n="view.loadingTitle">Loading...</span>
+            </div>
+            <p class="mt-3" data-i18n="view.loadingBody">Loading manual...</p>
+        </div>
+
+        <div id="viewer-container" style="display: none;">
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="d-flex justify-content-between align-items-center project-header">
+                        <h1 id="project-title" data-i18n="view.manualTitle">Manual title</h1>
+                        <span class="badge bg-primary" id="project-department"></span>
+                    </div>
+                    <div class="project-meta">
+                        <div class="project-meta-item">
+                            <i class="fas fa-tasks text-secondary"></i> <span id="project-task" data-i18n="view.taskName">Task name</span>
+                        </div>
+                        <div class="project-meta-item">
+                            <i class="fas fa-user text-secondary"></i> <span data-i18n="view.creatorLabel">Author</span>: <span id="project-creator" data-i18n="view.creatorName">Author name</span>
+                        </div>
+                    </div>
+                    <div id="project-description" class="mb-4 lead"></div>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <a href="help.html#help-view" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-info">
+                            <i class="fas fa-circle-question"></i> <span data-i18n="view.help">How to use this screen</span>
+                        </a>
+                        <a href="index.html?screen=projects" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> <span data-i18n="view.backHome">Back to home</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Media preview -->
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div id="media-container" class="position-relative">
+                        <div id="video-container" class="ratio ratio-16x9">
+                            <video id="preview-video" controls playsinline webkit-playsinline preload="none"></video>
+                        </div>
+                        <div id="image-container" class="text-center mb-3" style="display: none;">
+                            <img id="preview-image" class="img-fluid" alt="Preview image" data-i18n-alt="view.imageAlt">
+                        </div>
+                        <div id="elements-container" class="position-absolute top-0 start-0 w-100 h-100">
+                            <!-- Elements (text, shapes, etc.) are added here dynamically -->
+                        </div>
+                        <div id="subtitle-overlay" aria-live="polite"></div>
+                    </div>
+                    <div id="media-warning" class="alert alert-warning mt-3" style="display: none;"></div>
+
+                    <div class="bg-light p-3 mt-3 rounded" id="media-selector-container" style="display: none;">
+                        <p class="mb-2" data-i18n="view.otherMedia">Show other media:</p>
+                        <div id="media-selector" class="d-flex flex-wrap gap-2">
+                            <!-- Media selection buttons are injected here -->
+                        </div>
+                    </div>
+                    <div class="bg-light p-3 mt-3 rounded media-options-card">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <label class="form-label mb-0" for="subtitle-language-select" data-i18n="common.subtitle">Subtitles</label>
+                            <select class="form-select form-select-sm" id="subtitle-language-select" style="width: 120px;"></select>
+                            <label class="form-label mb-0" for="narration-select" data-i18n="common.narrationOverride">Narration override</label>
+                            <select class="form-select form-select-sm" id="narration-select" style="width: 200px;"></select>
+                        </div>
+                        <audio id="narration-audio" controls class="w-100 mt-2" style="display:none;"></audio>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed description -->
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-i18n="view.details">Detailed description</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="detailed-description" class="markdown-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4" id="project-steps-section" style="display: none;">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-i18n="view.steps">Steps</h5>
+                        </div>
+                        <div class="card-body">
+                            <ol id="project-steps-list" class="mb-0 ps-3"></ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4" id="viewer-recommend-container" style="display: none;">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0" data-i18n="view.relatedContent">Related manuals / You may also like</h5>
+                        </div>
+                        <div class="card-body">
+                            <section id="viewer-related-manuals-block" style="display:none;">
+                                <div class="viewer-recommend-title"><i class="fas fa-clapperboard"></i> <span data-i18n="common.relatedManuals">Related manuals</span></div>
+                                <div class="viewer-recommend-grid mb-4" id="viewer-related-manuals"></div>
+                            </section>
+                            <section id="viewer-related-knowledge-block" style="display:none;">
+                                <div class="viewer-recommend-title"><i class="fas fa-book-open"></i> <span data-i18n="common.relatedKnowledge">Related knowledge</span></div>
+                                <div class="viewer-recommend-grid" id="viewer-related-knowledge"></div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="viewer-action-dock" id="viewer-action-dock">
+                <div class="viewer-action-dock-buttons">
+                    <button type="button" class="btn btn-outline-secondary" id="viewer-back-to-projects-dock">
+                        <i class="fas fa-arrow-left"></i> <span data-i18n="common.backToList">Back to list</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" id="viewer-scroll-top-dock">
+                        <i class="fas fa-arrow-up"></i> <span data-i18n="common.backToTop">Top</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="error-container" class="alert alert-danger mt-4" style="display: none;">
+            <h4><i class="fas fa-exclamation-triangle"></i> <span data-i18n="common.error">Error</span></h4>
+            <p id="error-message" data-i18n="view.errorBody">Failed to load the manual.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/tooltips.js?v=20260313b"></script>
+    <script src="js/vendor/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/api.js?v=20260313b"></script>
+    <script src="js/auth-view.js?v=20260313b"></script>
+    <script>
+        // Read manual ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('id');
+        const shareKey = urlParams.get('key');
+
+        // Auth state
+        let isAuthenticated = false;
+        let currentUser = null;
+        let currentProject = null;
+        let currentSubtitles = [];
+        let subtitleLanguage = 'ja';
+        let subtitleTrackObjectUrls = [];
+        let isNativeVideoFullscreen = false;
+        let activeViewerMedia = null;
+        let viewerEditedTime = 0;
+        let viewerPlaybackTimer = null;
+        let viewerSuppressPlayEvent = false;
+        let viewerSuppressPauseEvent = false;
+        let viewerCompletionFired = false;
+        let viewerProxyLoadToken = 0;
+
+        function getViewSafePositive(value, fallback = 0.1, minimum = 0.1) {
+            const parsed = parseFloat(value);
+            if (!Number.isFinite(parsed)) {
+                return fallback;
+            }
+            return Math.max(minimum, parsed);
+        }
+
+        function getViewerSourceDuration(media) {
+            return Math.max(0.1, parseFloat(media?.source_duration ?? media?.duration ?? 10) || 10);
+        }
+
+        function getViewerPlaybackPath(media) {
+            if (!media) {
+                return '';
+            }
+            return String(media.editor_file_path || media.file_path || '').trim();
+        }
+
+        function shouldDeferViewerVideoLoad(media) {
+            return !!(media
+                && media.file_type === 'video'
+                && media.editor_proxy_ready !== true
+                && media.editor_defer_load === true);
+        }
+
+        function clearViewerDeferredLoad(invalidateRequest = true) {
+            if (invalidateRequest) {
+                viewerProxyLoadToken += 1;
+            }
+        }
+
+        function buildViewerDefaultEditPlan(duration) {
+            const safeDuration = getViewSafePositive(duration, 10);
+            return {
+                version: 1,
+                segments: [
+                    {
+                        kind: 'source',
+                        source_start: 0,
+                        source_end: safeDuration,
+                        playback_rate: 1
+                    }
+                ]
+            };
+        }
+
+        function normalizeViewerEditPlan(media) {
+            if (!media || media.file_type !== 'video') {
+                return buildViewerDefaultEditPlan(10);
+            }
+            let plan = media.__editPlan;
+            if (!plan) {
+                if (typeof media.edit_plan_json === 'string' && media.edit_plan_json.trim()) {
+                    try {
+                        plan = JSON.parse(media.edit_plan_json);
+                    } catch (_) {
+                        plan = null;
+                    }
+                } else if (media.edit_plan_json && typeof media.edit_plan_json === 'object') {
+                    plan = media.edit_plan_json;
+                }
+            }
+            const sourceDuration = getViewerSourceDuration(media);
+            const segments = [];
+            (Array.isArray(plan?.segments) ? plan.segments : []).forEach((segment) => {
+                if (!segment || typeof segment !== 'object') {
+                    return;
+                }
+                if (segment.kind === 'freeze') {
+                    segments.push({
+                        kind: 'freeze',
+                        source_time: Math.min(sourceDuration, Math.max(0, parseFloat(segment.source_time ?? 0) || 0)),
+                        duration: getViewSafePositive(segment.duration, 1, 0.05)
+                    });
+                    return;
+                }
+                const sourceStart = Math.min(sourceDuration, Math.max(0, parseFloat(segment.source_start ?? 0) || 0));
+                const sourceEnd = Math.min(sourceDuration, Math.max(sourceStart + 0.01, parseFloat(segment.source_end ?? sourceDuration) || sourceDuration));
+                if (sourceEnd <= sourceStart) {
+                    return;
+                }
+                segments.push({
+                    kind: 'source',
+                    source_start: sourceStart,
+                    source_end: sourceEnd,
+                    playback_rate: getViewSafePositive(segment.playback_rate, 1, 0.1)
+                });
+            });
+            media.__editPlan = {
+                version: 1,
+                segments: segments.length ? segments : buildViewerDefaultEditPlan(sourceDuration).segments
+            };
+            return media.__editPlan;
+        }
+
+        function getViewerTimelineSegments(media) {
+            const plan = normalizeViewerEditPlan(media);
+            let cursor = 0;
+            return plan.segments.map((segment, index) => {
+                if (segment.kind === 'freeze') {
+                    const duration = getViewSafePositive(segment.duration, 1, 0.05);
+                    const row = {
+                        index,
+                        kind: 'freeze',
+                        source_time: segment.source_time,
+                        timeline_start: cursor,
+                        timeline_end: cursor + duration
+                    };
+                    cursor += duration;
+                    return row;
+                }
+                const rate = getViewSafePositive(segment.playback_rate, 1, 0.1);
+                const row = {
+                    index,
+                    kind: 'source',
+                    source_start: segment.source_start,
+                    source_end: segment.source_end,
+                    playback_rate: rate,
+                    timeline_start: cursor,
+                    timeline_end: cursor + ((segment.source_end - segment.source_start) / rate)
+                };
+                cursor += (segment.source_end - segment.source_start) / rate;
+                return row;
+            });
+        }
+
+        function getViewerEditedDuration(media) {
+            return getViewerTimelineSegments(media).reduce((last, segment) => Math.max(last, segment.timeline_end), 0) || 0.1;
+        }
+
+        function getViewerPlaybackMappingAtEditedTime(media, editedTime) {
+            const segments = getViewerTimelineSegments(media);
+            if (!segments.length) {
+                return null;
+            }
+            const safeTime = Math.max(0, Math.min(Number.isFinite(editedTime) ? editedTime : 0, getViewerEditedDuration(media)));
+            let active = segments[segments.length - 1];
+            for (const segment of segments) {
+                if (safeTime < segment.timeline_end || Math.abs(safeTime - segment.timeline_end) < 0.0001) {
+                    active = segment;
+                    break;
+                }
+            }
+            if (active.kind === 'freeze') {
+                return {
+                    segment: active,
+                    sourceTime: active.source_time,
+                    playbackRate: 0,
+                    freeze: true
+                };
+            }
+            return {
+                segment: active,
+                sourceTime: active.source_start + ((safeTime - active.timeline_start) * active.playback_rate),
+                playbackRate: active.playback_rate,
+                freeze: false
+            };
+        }
+
+        function mapViewerSourceTimeToEditedTime(media, sourceTime) {
+            const segments = getViewerTimelineSegments(media);
+            if (!segments.length) {
+                return 0;
+            }
+            for (const segment of segments) {
+                if (segment.kind !== 'source') {
+                    continue;
+                }
+                if (sourceTime >= segment.source_start && sourceTime <= segment.source_end) {
+                    return segment.timeline_start + ((sourceTime - segment.source_start) / segment.playback_rate);
+                }
+            }
+            if (sourceTime <= segments[0].source_start) {
+                return 0;
+            }
+            return getViewerEditedDuration(media);
+        }
+
+        function clearViewerPlaybackTimer() {
+            if (viewerPlaybackTimer) {
+                clearInterval(viewerPlaybackTimer);
+                viewerPlaybackTimer = null;
+            }
+        }
+
+        function getViewerDisplayTime() {
+            if (activeViewerMedia?.file_type === 'video') {
+                return viewerEditedTime;
+            }
+            return 0;
+        }
+
+        function getCurrentContentLanguage() {
+            return window.AppI18n?.getContentLanguage?.() || 'ja';
+        }
+
+        function getViewerLanguageQuery() {
+            return { language_code: getCurrentContentLanguage() };
+        }
+
+        async function fetchViewerProject() {
+            if (shareKey) {
+                return API.call(`share/${shareKey}`, 'GET', getViewerLanguageQuery());
+            }
+            if (projectId) {
+                return API.call(`projects/${projectId}`, 'GET', getViewerLanguageQuery());
+            }
+            throw new Error('Manual ID or share key is not specified.');
+        }
+
+        function returnToProjectsFromViewer() {
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+            window.location.href = 'index.html?screen=projects';
+        }
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            try {
+                setupVideoFullscreenEvents();
+                document.getElementById('viewer-back-to-projects-dock')?.addEventListener('click', () => {
+                    returnToProjectsFromViewer();
+                });
+                document.getElementById('viewer-scroll-top-dock')?.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                // Resolve auth state
+                isAuthenticated = Auth.init();
+                if (isAuthenticated) {
+                    currentUser = Auth.getCurrentUser();
+                    document.getElementById('bookmark-container').style.display = 'block';
+
+                    // Show edit button for editor/admin users
+                    if (currentUser && (currentUser.role === 'admin' || currentUser.role === 'editor')) {
+                        document.getElementById('edit-button-container').style.display = 'block';
+                    }
+                }
+
+                if (!projectId && !shareKey) {
+                    showError('Manual ID or share key is not specified.');
+                    return;
+                }
+
+                // Fetch manual data
+                let project;
+                try {
+                    project = await fetchViewerProject();
+                } catch (error) {
+                    console.error('Manual load error:', error);
+                    showError('Failed to load the manual. You may not have access permission, or the manual does not exist.');
+                    return;
+                }
+
+                // Render manual
+                currentProject = project;
+                displayProject(project);
+                setupViewerExtensions(project);
+                window.addEventListener('app-language-changed', () => {
+                    window.location.reload();
+                });
+
+            } catch (error) {
+                console.error('Initialization error:', error);
+                showError('Failed to initialize the application: ' + error.message);
+            }
+        });
+
+        // Render manual view
+        function displayProject(project) {
+            // Set manual metadata
+            document.getElementById('project-title').textContent = project.title;
+            document.getElementById('project-department').textContent = project.department_name || 'DepartmentNot set';
+            document.getElementById('project-task').textContent = project.task_name || 'Task typeNot set';
+            document.getElementById('project-creator').textContent = project.creator_name || 'Unknown';
+            document.getElementById('project-description').textContent = project.description || '';
+
+            // Render detailed description (HTML or markdown)
+            const detailedDesc = document.getElementById('detailed-description');
+            if (project.detailed_description) {
+                detailedDesc.innerHTML = renderDetailedDescription(project.detailed_description);
+            } else {
+                detailedDesc.innerHTML = '<p class="text-muted">No detailed description.</p>';
+            }
+            renderProjectSteps(project.steps || []);
+
+            // Render media
+            updateMediaWarning(project);
+            displayMedia(project.media, project);
+
+            // Render overlay elements
+            displayElements(project.elements);
+
+            // Mark loaded
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('viewer-container').style.display = 'block';
+
+            // Edit button action
+            const editButton = document.getElementById('btn-edit-project');
+            if (editButton) {
+                editButton.onclick = () => {
+                    window.location.href = `index.html?edit=${project.id}`;
+                };
+            }
+
+            // Update title
+            document.title = `${project.title} - manualView`;
+        }
+
+        function updateMediaWarning(project, runtimeMessage = '') {
+            const warning = document.getElementById('media-warning');
+            if (!warning) return;
+
+            const missingFiles = Array.isArray(project?.missing_media_files) ? project.missing_media_files : [];
+            const missingNames = missingFiles
+                .map((file) => String(file?.file_name || '').trim())
+                .filter(Boolean);
+            const messages = [];
+
+            if (Number(project?.missing_media_count || 0) > 0) {
+                const label = missingNames.length
+                    ? `Missing files: ${missingNames.join(' / ')}`
+                    : 'Some video files are missing.';
+                messages.push(`This manual includes media that cannot be played. ${label} Re-upload from the edit screen.`);
+            }
+
+            if (runtimeMessage) {
+                messages.push(runtimeMessage);
+            }
+
+            if (!messages.length) {
+                warning.style.display = 'none';
+                warning.textContent = '';
+                return;
+            }
+
+            warning.textContent = messages.join(' ');
+            warning.style.display = 'block';
+        }
+
+        function showMediaLoadError(project, fileName = '') {
+            const label = String(fileName || '').trim() || 'Video file';
+            updateMediaWarning(project, `Failed to load ${label}. The file may have been moved or deleted.`);
+        }
+
+        function renderDetailedDescription(content) {
+            const raw = String(content || '').trim();
+            if (!raw) {
+                return '<p class="text-muted">No detailed description.</p>';
+            }
+            if (/<\s*[a-zA-Z][^>]*>/.test(raw)) {
+                return DOMPurify.sanitize(raw, {USE_PROFILES: {html: true}});
+            }
+            return DOMPurify.sanitize(marked.parse(raw), {USE_PROFILES: {html: true}});
+        }
+
+        function renderProjectSteps(steps) {
+            const section = document.getElementById('project-steps-section');
+            const list = document.getElementById('project-steps-list');
+            if (!section || !list) {
+                return;
+            }
+
+            const normalized = Array.isArray(steps)
+                ? [...steps].sort((a, b) => {
+                    const orderDiff = Number(a?.sort_order || 0) - Number(b?.sort_order || 0);
+                    if (orderDiff !== 0) {
+                        return orderDiff;
+                    }
+                    return Number(a?.id || 0) - Number(b?.id || 0);
+                })
+                : [];
+
+            if (!normalized.length) {
+                section.style.display = 'none';
+                list.innerHTML = '';
+                return;
+            }
+
+            list.innerHTML = normalized.map((step) => {
+                const timeLabel = formatStepTime(step?.step_time);
+                const stepText = escapeHtml(String(step?.step_text || '').trim() || 'No step text');
+                return `
+                    <li class="mb-2">
+                        <span class="badge bg-light text-dark border me-2">${escapeHtml(timeLabel)}</span>
+                        <span>${stepText}</span>
+                    </li>
+                `;
+            }).join('');
+            section.style.display = 'block';
+        }
+
+        function formatStepTime(seconds) {
+            const total = Math.max(0, Math.round(parseFloat(seconds || 0)));
+            const mins = Math.floor(total / 60);
+            const secs = total % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        async function setupViewerExtensions(project) {
+            try {
+                await API.call(`logs`, 'POST', {
+                    project_id: project.id,
+                    viewer_user_id: currentUser?.id || null,
+                    viewer_name: currentUser?.username || null,
+                    shared_key: shareKey || null,
+                    event_type: 'open'
+                });
+            } catch (e) {
+                console.warn('Failed to record open log', e);
+            }
+
+            setupBookmark(project.id);
+            setupSubtitleAndNarration(project);
+            setupQuiz(project);
+            await setupRecommendations(project);
+        }
+
+        function setupBookmark(projectId) {
+            const btn = document.getElementById('btn-bookmark');
+            if (!btn || !isAuthenticated) return;
+            btn.addEventListener('click', async () => {
+                try {
+                    const result = await API.call(`bookmarks/${projectId}`, 'POST');
+                    btn.classList.toggle('btn-warning', !!result.bookmarked);
+                    btn.classList.toggle('btn-light', !result.bookmarked);
+                } catch (error) {
+                    alert('Failed to update bookmark: ' + error.message);
+                }
+            });
+        }
+
+        function setupSubtitleAndNarration(project) {
+            currentSubtitles = project.subtitles || [];
+            const langs = [...new Set(currentSubtitles.map(s => s.language_code))];
+            const langSelect = document.getElementById('subtitle-language-select');
+            langSelect.innerHTML = '';
+            if (!langs.length) {
+                subtitleLanguage = '';
+                langSelect.innerHTML = '<option value="">No subtitles</option>';
+                setSubtitleOverlayText('');
+            } else {
+                langs.forEach(lang => {
+                    const opt = document.createElement('option');
+                    opt.value = lang;
+                    opt.textContent = lang;
+                    langSelect.appendChild(opt);
+                });
+                const preferredLanguage = normalizeSubtitleLanguage(getCurrentContentLanguage());
+                const matchedLanguage = langs.find((lang) => normalizeSubtitleLanguage(lang) === preferredLanguage);
+                subtitleLanguage = matchedLanguage || langs[0];
+                langSelect.value = subtitleLanguage;
+            }
+
+            rebuildSubtitleTracks();
+            syncSubtitlePresentationMode();
+
+            langSelect.onchange = () => {
+                subtitleLanguage = langSelect.value;
+                updateSubtitleOverlay();
+                syncSubtitlePresentationMode();
+            };
+
+            const narrations = project.narrations || [];
+            const narSelect = document.getElementById('narration-select');
+            narSelect.innerHTML = '<option value="">Use original audio</option>';
+            narrations.forEach(n => {
+                const opt = document.createElement('option');
+                opt.value = n.file_path;
+                opt.textContent = `${n.language_code}: ${n.file_name}`;
+                narSelect.appendChild(opt);
+            });
+            narSelect.onchange = () => {
+                const audio = document.getElementById('narration-audio');
+                const video = document.getElementById('preview-video');
+                if (!narSelect.value) {
+                    audio.pause();
+                    audio.style.display = 'none';
+                    video.muted = false;
+                    return;
+                }
+                audio.src = narSelect.value;
+                audio.style.display = 'block';
+                video.muted = true;
+                audio.currentTime = getViewerDisplayTime();
+                if (!video.paused) {
+                    audio.play().catch(() => {});
+                }
+            };
+
+            const preferredNarration = narrations.find((narration) =>
+                normalizeSubtitleLanguage(narration.language_code) === normalizeSubtitleLanguage(getCurrentContentLanguage())
+            );
+            if (preferredNarration) {
+                narSelect.value = preferredNarration.file_path;
+            }
+            narSelect.onchange();
+        }
+
+        function setupQuiz(project) {
+            const quizzes = project.quizzes || [];
+            if (!quizzes.length) return;
+            const container = document.createElement('div');
+            container.className = 'card mb-4';
+            container.innerHTML = '<div class="card-header"><h5 class="mb-0">Comprehension Check</h5></div><div class="card-body" id="quiz-body"></div>';
+            document.getElementById('viewer-container').appendChild(container);
+            const body = container.querySelector('#quiz-body');
+
+            quizzes.forEach((q, idx) => {
+                const block = document.createElement('div');
+                block.className = 'mb-3';
+                block.innerHTML = `
+                    <div class="fw-bold mb-1">Q${idx + 1}. ${q.question}</div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="q-${q.id}" value="A"><label class="form-check-label">${q.choice_a}</label></div>
+                    <div class="form-check"><input class="form-check-input" type="radio" name="q-${q.id}" value="B"><label class="form-check-label">${q.choice_b}</label></div>
+                    ${q.choice_c ? `<div class="form-check"><input class="form-check-input" type="radio" name="q-${q.id}" value="C"><label class="form-check-label">${q.choice_c}</label></div>` : ''}
+                    ${q.choice_d ? `<div class="form-check"><input class="form-check-input" type="radio" name="q-${q.id}" value="D"><label class="form-check-label">${q.choice_d}</label></div>` : ''}
+                `;
+                body.appendChild(block);
+            });
+
+            const submit = document.createElement('button');
+            submit.className = 'btn btn-primary';
+            submit.textContent = 'Score';
+            submit.addEventListener('click', async () => {
+                let correct = 0;
+                quizzes.forEach(q => {
+                    const checked = body.querySelector(`input[name="q-${q.id}"]:checked`);
+                    if (checked && checked.value === q.correct_choice) correct += 1;
+                });
+                const score = quizzes.length ? (correct / quizzes.length) * 100 : 0;
+                alert(`Score: ${Math.round(score)} points`);
+                try {
+                    await API.call('logs', 'POST', {
+                        project_id: project.id,
+                        viewer_user_id: currentUser?.id || null,
+                        viewer_name: currentUser?.username || null,
+                        shared_key: shareKey || null,
+                        event_type: 'quiz_submit',
+                        score,
+                        payload: { correct, total: quizzes.length }
+                    });
+                } catch (error) {
+                    console.warn('Failed to record quiz_submit log', error);
+                }
+            });
+            body.appendChild(submit);
+        }
+
+        // Render media
+        function displayMedia(mediaList, project = null) {
+            const selectorContainer = document.getElementById('media-selector-container');
+            const selector = document.getElementById('media-selector');
+            if (selectorContainer) {
+                selectorContainer.style.display = 'none';
+            }
+            if (selector) {
+                selector.innerHTML = '';
+            }
+
+            if (!mediaList || mediaList.length === 0) {
+                document.getElementById('media-container').innerHTML =
+                    Number(project?.missing_media_count || 0) > 0
+                        ? '<div class="alert alert-warning m-3">Video files for this manual could not be found. Re-upload from the edit screen.</div>'
+                        : '<div class="alert alert-info">This manual has no media.</div>';
+                return;
+            }
+
+            // Display first media
+            const firstMedia = mediaList[0];
+            showMedia(firstMedia, project);
+
+            // Show selector when there are multiple media files
+            if (mediaList.length > 1) {
+                selectorContainer.style.display = 'block';
+
+                mediaList.forEach((media, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn btn-sm media-selector-btn ' + (index === 0 ? 'btn-primary' : 'btn-outline-primary');
+
+                    // Icon and type
+                    const icon = media.file_type === 'video' ? 'video' : 'image';
+                    btn.innerHTML = `<i class="fas fa-${icon}"></i> ${media.file_type === 'video' ? 'Video' : 'Image'} ${index + 1}`;
+
+                    btn.dataset.index = index;
+
+                    btn.addEventListener('click', () => {
+                        // Update selected state
+                        selector.querySelectorAll('button').forEach(b => {
+                            b.className = 'btn btn-sm media-selector-btn btn-outline-primary';
+                        });
+                        btn.className = 'btn btn-sm media-selector-btn btn-primary';
+
+                        // Display selected media
+                        showMedia(mediaList[index], project);
+                    });
+
+                    selector.appendChild(btn);
+                });
+            }
+        }
+
+        function seekViewerToEditedTime(targetTime) {
+            const video = document.getElementById('preview-video');
+            if (!video || !activeViewerMedia || activeViewerMedia.file_type !== 'video') {
+                return;
+            }
+            viewerEditedTime = Math.max(0, Math.min(targetTime, getViewerEditedDuration(activeViewerMedia)));
+            const mapping = getViewerPlaybackMappingAtEditedTime(activeViewerMedia, viewerEditedTime);
+            if (!mapping) {
+                return;
+            }
+            video.currentTime = mapping.sourceTime;
+            video.playbackRate = mapping.freeze ? 1 : mapping.playbackRate;
+            updateElementsVisibility();
+            updateSubtitleOverlay();
+            syncNarrationSeek();
+        }
+
+        function startViewerEditedPlayback(video) {
+            if (!video || !activeViewerMedia || activeViewerMedia.file_type !== 'video') {
+                return;
+            }
+            clearViewerPlaybackTimer();
+            viewerPlaybackTimer = setInterval(() => {
+                const media = activeViewerMedia;
+                const mapping = getViewerPlaybackMappingAtEditedTime(media, viewerEditedTime);
+                if (!mapping) {
+                    clearViewerPlaybackTimer();
+                    return;
+                }
+
+                if (mapping.freeze) {
+                    if (!video.paused) {
+                        viewerSuppressPauseEvent = true;
+                        video.pause();
+                    }
+                    video.playbackRate = 1;
+                    if (Math.abs((video.currentTime || 0) - mapping.sourceTime) > 0.04) {
+                        video.currentTime = mapping.sourceTime;
+                    }
+                    viewerEditedTime = Math.min(getViewerEditedDuration(media), viewerEditedTime + 0.05);
+                } else {
+                    video.playbackRate = mapping.playbackRate;
+                    if (Math.abs((video.currentTime || 0) - mapping.sourceTime) > 0.25) {
+                        video.currentTime = mapping.sourceTime;
+                    }
+                    if (video.paused) {
+                        viewerSuppressPlayEvent = true;
+                        video.play().catch(() => {});
+                    }
+                    const segment = mapping.segment;
+                    const sourceNow = Math.min(segment.source_end, Math.max(segment.source_start, video.currentTime || mapping.sourceTime));
+                    viewerEditedTime = segment.timeline_start + ((sourceNow - segment.source_start) / segment.playback_rate);
+                    if (sourceNow >= segment.source_end - 0.04) {
+                        viewerEditedTime = Math.min(getViewerEditedDuration(media), segment.timeline_end + 0.001);
+                    }
+                }
+
+                if (viewerEditedTime >= getViewerEditedDuration(media) - 0.001) {
+                    clearViewerPlaybackTimer();
+                    viewerEditedTime = getViewerEditedDuration(media);
+                    viewerSuppressPauseEvent = true;
+                    video.pause();
+                    if (!viewerCompletionFired) {
+                        viewerCompletionFired = true;
+                        onVideoEnded();
+                    }
+                }
+
+                updateElementsVisibility();
+                updateSubtitleOverlay();
+            }, 50);
+        }
+
+        function handleViewerVideoPlay(event) {
+            if (viewerSuppressPlayEvent) {
+                viewerSuppressPlayEvent = false;
+                return;
+            }
+            viewerCompletionFired = false;
+            startViewerEditedPlayback(event.currentTarget);
+            syncNarrationPlay();
+        }
+
+        function handleViewerVideoPause() {
+            if (viewerSuppressPauseEvent) {
+                viewerSuppressPauseEvent = false;
+                return;
+            }
+            clearViewerPlaybackTimer();
+            syncNarrationPause();
+        }
+
+        function handleViewerVideoSeek(event) {
+            if (!activeViewerMedia || activeViewerMedia.file_type !== 'video') {
+                return;
+            }
+            viewerEditedTime = mapViewerSourceTimeToEditedTime(activeViewerMedia, event.currentTarget.currentTime || 0);
+            updateElementsVisibility();
+            updateSubtitleOverlay();
+            syncNarrationSeek();
+        }
+
+        // Display selected media item
+        function showMedia(media, project = null) {
+            const videoContainer = document.getElementById('video-container');
+            const imageContainer = document.getElementById('image-container');
+            const videoElement = document.getElementById('preview-video');
+            const imageElement = document.getElementById('preview-image');
+            clearViewerDeferredLoad();
+            activeViewerMedia = media || null;
+            viewerEditedTime = 0;
+            clearViewerPlaybackTimer();
+            viewerCompletionFired = false;
+            if (media?.file_type === 'video') {
+                normalizeViewerEditPlan(media);
+            }
+
+            // Reset media state
+            unbindViewerVideoEvents(videoElement);
+            clearSubtitleTracks();
+            videoElement.src = '';
+            imageElement.src = '';
+            videoElement.onerror = null;
+            imageElement.onerror = null;
+            videoContainer.style.display = 'none';
+            imageContainer.style.display = 'none';
+            setSubtitleOverlayText('');
+
+            if (!media) {
+                updateMediaWarning(project);
+                return;
+            }
+
+            if (media.file_type === 'video') {
+                const requestToken = viewerProxyLoadToken;
+                const isHeavyOriginal = shouldDeferViewerVideoLoad(media);
+                videoElement.onerror = () => {
+                    videoContainer.style.display = 'none';
+                    showMediaLoadError(project, media.file_name);
+                };
+                updateMediaWarning(project);
+                videoElement.preload = isHeavyOriginal ? 'none' : 'metadata';
+                videoContainer.style.display = 'block';
+                videoElement.playsInline = true;
+                videoElement.setAttribute('playsinline', '');
+                videoElement.setAttribute('webkit-playsinline', '');
+                const playbackPath = getViewerPlaybackPath(media);
+                setTimeout(() => {
+                    if (requestToken !== viewerProxyLoadToken || String(activeViewerMedia?.id || '') !== String(media.id)) {
+                        return;
+                    }
+                    videoElement.src = playbackPath;
+                    videoElement.load?.();
+                }, 0);
+
+                // Bind video events
+                bindViewerVideoEvents(videoElement);
+                videoElement.addEventListener('loadedmetadata', () => {
+                    seekViewerToEditedTime(0);
+                }, { once: true });
+                rebuildSubtitleTracks();
+                syncSubtitlePresentationMode();
+            } else {
+                updateMediaWarning(project);
+                imageElement.onerror = () => {
+                    imageContainer.style.display = 'none';
+                    showMediaLoadError(project, media.file_name);
+                };
+                imageElement.src = media.file_path;
+                imageContainer.style.display = 'block';
+                syncSubtitlePresentationMode();
+            }
+        }
+
+        function updateSubtitleOverlay() {
+            const video = document.getElementById('preview-video');
+            if (!video || !video.src) {
+                setSubtitleOverlayText('');
+                return;
+            }
+            const time = getViewerDisplayTime();
+            const current = currentSubtitles.find(sub =>
+                sub.language_code === subtitleLanguage &&
+                time >= parseFloat(sub.start_time || 0) &&
+                time <= getSubtitleEndTime(sub)
+            );
+            setSubtitleOverlayText(current ? current.subtitle_text : '');
+        }
+
+        function setSubtitleOverlayText(text) {
+            const overlay = document.getElementById('subtitle-overlay');
+            if (!overlay) {
+                return;
+            }
+            const value = String(text || '').trim();
+            overlay.textContent = value;
+            overlay.classList.toggle('is-active', !!value);
+        }
+
+        function setupVideoFullscreenEvents() {
+            const video = document.getElementById('preview-video');
+            if (!video || video.dataset.fullscreenSubtitleBound === '1') {
+                return;
+            }
+            video.dataset.fullscreenSubtitleBound = '1';
+
+            ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((eventName) => {
+                document.addEventListener(eventName, syncSubtitlePresentationMode);
+            });
+
+            video.addEventListener('webkitbeginfullscreen', () => {
+                isNativeVideoFullscreen = true;
+                syncSubtitlePresentationMode();
+            });
+
+            video.addEventListener('webkitendfullscreen', () => {
+                isNativeVideoFullscreen = false;
+                syncSubtitlePresentationMode();
+            });
+        }
+
+        function bindViewerVideoEvents(videoElement) {
+            if (!videoElement) {
+                return;
+            }
+            unbindViewerVideoEvents(videoElement);
+            videoElement.addEventListener('play', handleViewerVideoPlay);
+            videoElement.addEventListener('pause', handleViewerVideoPause);
+            videoElement.addEventListener('seeking', handleViewerVideoSeek);
+            videoElement.addEventListener('loadedmetadata', syncSubtitlePresentationMode);
+        }
+
+        function unbindViewerVideoEvents(videoElement) {
+            if (!videoElement) {
+                return;
+            }
+            videoElement.removeEventListener('play', handleViewerVideoPlay);
+            videoElement.removeEventListener('pause', handleViewerVideoPause);
+            videoElement.removeEventListener('seeking', handleViewerVideoSeek);
+            videoElement.removeEventListener('loadedmetadata', syncSubtitlePresentationMode);
+        }
+
+        function rebuildSubtitleTracks() {
+            const video = document.getElementById('preview-video');
+            if (!video) {
+                return;
+            }
+
+            clearSubtitleTracks();
+
+            if (!currentSubtitles.length) {
+                return;
+            }
+
+            const subtitlesByLanguage = new Map();
+            currentSubtitles.forEach((subtitle) => {
+                const language = String(subtitle.language_code || '').trim();
+                if (!language) {
+                    return;
+                }
+                if (!subtitlesByLanguage.has(language)) {
+                    subtitlesByLanguage.set(language, []);
+                }
+                subtitlesByLanguage.get(language).push(subtitle);
+            });
+
+            subtitlesByLanguage.forEach((subtitles, language) => {
+                const track = document.createElement('track');
+                const vttText = buildSubtitleVtt(subtitles);
+                const blobUrl = URL.createObjectURL(new Blob([vttText], { type: 'text/vtt' }));
+                subtitleTrackObjectUrls.push(blobUrl);
+                track.kind = 'captions';
+                track.label = language;
+                track.srclang = normalizeSubtitleLanguage(language) || 'ja';
+                track.src = blobUrl;
+                track.dataset.generatedSubtitleTrack = '1';
+                track.default = normalizeSubtitleLanguage(language) === normalizeSubtitleLanguage(subtitleLanguage);
+                track.addEventListener('load', syncSubtitlePresentationMode);
+                video.appendChild(track);
+            });
+        }
+
+        function clearSubtitleTracks() {
+            const video = document.getElementById('preview-video');
+            if (!video) {
+                return;
+            }
+
+            Array.from(video.textTracks || []).forEach((track) => {
+                track.mode = 'disabled';
+            });
+
+            video.querySelectorAll('track[data-generated-subtitle-track="1"]').forEach((track) => {
+                track.remove();
+            });
+
+            subtitleTrackObjectUrls.forEach((url) => {
+                URL.revokeObjectURL(url);
+            });
+            subtitleTrackObjectUrls = [];
+        }
+
+        function syncSubtitlePresentationMode() {
+            const video = document.getElementById('preview-video');
+            const overlay = document.getElementById('subtitle-overlay');
+            const useNativeTrack = isVideoUsingNativeFullscreen(video);
+
+            if (overlay) {
+                overlay.classList.toggle('is-suppressed', useNativeTrack);
+            }
+
+            if (!video || !video.textTracks) {
+                return;
+            }
+
+            Array.from(video.textTracks).forEach((track) => {
+                track.mode = 'disabled';
+            });
+
+            if (!useNativeTrack) {
+                updateSubtitleOverlay();
+                return;
+            }
+
+            const selectedLanguage = normalizeSubtitleLanguage(subtitleLanguage);
+            if (!selectedLanguage) {
+                return;
+            }
+
+            const activeTrack = Array.from(video.textTracks).find((track) => {
+                return normalizeSubtitleLanguage(track.language) === selectedLanguage
+                    || normalizeSubtitleLanguage(track.label) === selectedLanguage;
+            });
+            if (activeTrack) {
+                activeTrack.mode = 'showing';
+            }
+        }
+
+        function isVideoUsingNativeFullscreen(video) {
+            if (!video) {
+                return false;
+            }
+            return Boolean(
+                isNativeVideoFullscreen ||
+                document.fullscreenElement === video ||
+                document.webkitFullscreenElement === video ||
+                video.webkitDisplayingFullscreen
+            );
+        }
+
+        function buildSubtitleVtt(subtitles) {
+            const rows = [...subtitles]
+                .sort((a, b) => parseFloat(a.start_time || 0) - parseFloat(b.start_time || 0))
+                .map((subtitle, index) => {
+                    const start = formatVttTime(subtitle.start_time || 0);
+                    const end = formatVttTime(getSubtitleEndTime(subtitle));
+                    const text = sanitizeVttText(subtitle.subtitle_text || '');
+                    return `${index + 1}\n${start} --> ${end}\n${text}\n`;
+                });
+
+            return `WEBVTT\n\n${rows.join('\n')}`;
+        }
+
+        function formatVttTime(seconds) {
+            const totalMilliseconds = Math.max(0, Math.round(parseFloat(seconds || 0) * 1000));
+            const hours = Math.floor(totalMilliseconds / 3600000);
+            const minutes = Math.floor((totalMilliseconds % 3600000) / 60000);
+            const secs = Math.floor((totalMilliseconds % 60000) / 1000);
+            const ms = totalMilliseconds % 1000;
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(ms).padStart(3, '0')}`;
+        }
+
+        function sanitizeVttText(text) {
+            return String(text || '')
+                .replace(/\r/g, '')
+                .split('\n')
+                .map((line) => line.replace(/-->/g, '→'))
+                .join('\n');
+        }
+
+        function normalizeSubtitleLanguage(language) {
+            return String(language || '')
+                .trim()
+                .toLowerCase()
+                .replace(/_/g, '-');
+        }
+
+        function getSubtitleEndTime(subtitle) {
+            const start = parseFloat(subtitle?.start_time || 0);
+            const end = parseFloat(subtitle?.end_time);
+            if (Number.isFinite(end) && end > start) {
+                return end;
+            }
+            return start + 2;
+        }
+
+        function syncNarrationPlay() {
+            const nar = document.getElementById('narration-audio');
+            if (nar.src) nar.play().catch(() => {});
+        }
+        function syncNarrationPause() {
+            const nar = document.getElementById('narration-audio');
+            if (nar.src) nar.pause();
+        }
+        function syncNarrationSeek() {
+            const nar = document.getElementById('narration-audio');
+            if (nar.src) nar.currentTime = getViewerDisplayTime();
+        }
+        async function onVideoEnded() {
+            if (!currentProject) return;
+            try {
+                await API.call('logs', 'POST', {
+                    project_id: currentProject.id,
+                    viewer_user_id: currentUser?.id || null,
+                    viewer_name: currentUser?.username || null,
+                    shared_key: shareKey || null,
+                    event_type: 'complete',
+                    watch_seconds: activeViewerMedia?.file_type === 'video'
+                        ? getViewerEditedDuration(activeViewerMedia)
+                        : (document.getElementById('preview-video').duration || 0)
+                });
+            } catch (error) {
+                console.warn('Failed to record completion log', error);
+            }
+        }
+
+        async function setupRecommendations(project) {
+            if (!project || !isAuthenticated) {
+                return;
+            }
+
+            const recommendContainer = document.getElementById('viewer-recommend-container');
+            const manualBlock = document.getElementById('viewer-related-manuals-block');
+            const manualList = document.getElementById('viewer-related-manuals');
+            const knowledgeBlock = document.getElementById('viewer-related-knowledge-block');
+            const knowledgeList = document.getElementById('viewer-related-knowledge');
+            if (!recommendContainer || !manualBlock || !manualList || !knowledgeBlock || !knowledgeList) {
+                return;
+            }
+
+            try {
+                const [projectsResult, knowledgeResult] = await Promise.allSettled([
+                    API.call('projects', 'GET', getViewerLanguageQuery()),
+                    API.call('knowledge', 'GET', getViewerLanguageQuery())
+                ]);
+
+                const relatedProjects = projectsResult.status === 'fulfilled'
+                    ? scoreRelatedProjects(project, projectsResult.value || [])
+                    : [];
+                const relatedKnowledge = knowledgeResult.status === 'fulfilled'
+                    ? scoreRelatedKnowledge(project, knowledgeResult.value || [])
+                    : [];
+
+                manualList.innerHTML = relatedProjects.map((item) => `
+                    <a class="viewer-recommend-card" href="view.html?id=${Number(item.id)}">
+                        <span class="badge bg-light text-dark border">${escapeHtml(item.department_name || 'DepartmentNot set')}</span>
+                        <strong>${escapeHtml(item.title || 'Untitled')}</strong>
+                        <p>${escapeHtml((item.description || '').trim() || 'No description.')}</p>
+                    </a>
+                `).join('');
+
+                knowledgeList.innerHTML = relatedKnowledge.map((item) => `
+                    <a class="viewer-recommend-card" href="knowledge.html?asset=${Number(item.id)}">
+                        <span class="badge bg-light text-dark border">${escapeHtml(item.department_name || 'DepartmentNot set')}</span>
+                        <strong>${escapeHtml(item.title || 'Untitled')}</strong>
+                        <p>${escapeHtml((item.summary || '').trim() || 'No summary.')}</p>
+                    </a>
+                `).join('');
+
+                manualBlock.style.display = relatedProjects.length ? 'block' : 'none';
+                knowledgeBlock.style.display = relatedKnowledge.length ? 'block' : 'none';
+                recommendContainer.style.display = (relatedProjects.length || relatedKnowledge.length) ? 'block' : 'none';
+                document.getElementById('viewer-container')?.appendChild(recommendContainer);
+            } catch (error) {
+                console.warn('recommendation load failed', error);
+            }
+        }
+
+        function scoreRelatedProjects(project, projectList) {
+            const currentTags = new Set(splitTagString(project.tags || '').map((tag) => tag.toLowerCase()));
+            return projectList
+                .filter((item) => String(item.id) !== String(project.id))
+                .map((item) => {
+                    let score = 0;
+                    if (String(item.department_id || '') === String(project.department_id || '')) score += 4;
+                    if (String(item.task_type_id || '') === String(project.task_type_id || '')) score += 3;
+                    if (String(item.status || '') === 'published') score += 1;
+                    splitTagString(item.tags || '').forEach((tag) => {
+                        if (currentTags.has(tag.toLowerCase())) {
+                            score += 2;
+                        }
+                    });
+                    return { ...item, _score: score };
+                })
+                .filter((item) => item._score > 0)
+                .sort((a, b) => b._score - a._score || compareDateDesc(a.updated_at, b.updated_at))
+                .slice(0, 4);
+        }
+
+        function scoreRelatedKnowledge(project, knowledgeList) {
+            const currentTags = new Set(splitTagString(project.tags || '').map((tag) => tag.toLowerCase()));
+            return knowledgeList
+                .map((item) => {
+                    let score = 0;
+                    if (String(item.linked_project_id || '') === String(project.id || '')) score += 100;
+                    if (String(item.department_id || '') === String(project.department_id || '')) score += 4;
+                    if (String(item.task_type_id || '') === String(project.task_type_id || '')) score += 3;
+                    splitTagString(item.tags || '').forEach((tag) => {
+                        if (currentTags.has(tag.toLowerCase())) {
+                            score += 2;
+                        }
+                    });
+                    return { ...item, _score: score };
+                })
+                .filter((item) => item._score > 0)
+                .sort((a, b) => b._score - a._score || compareDateDesc(a.updated_at, b.updated_at))
+                .slice(0, 4);
+        }
+
+        function splitTagString(value) {
+            return String(value || '')
+                .split(',')
+                .map((item) => item.trim())
+                .filter(Boolean);
+        }
+
+        function compareDateDesc(a, b) {
+            return new Date(b || 0).getTime() - new Date(a || 0).getTime();
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return str
+                .toString()
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Render timed overlay elements
+        function displayElements(elements) {
+            if (!elements || elements.length === 0) return;
+
+            const container = document.getElementById('elements-container');
+            container.innerHTML = '';
+
+            elements.forEach(element => {
+                const elementDiv = document.createElement('div');
+                elementDiv.className = `element ${element.element_type}`;
+                elementDiv.dataset.id = element.id;
+                elementDiv.dataset.startTime = element.start_time || 0;
+                elementDiv.dataset.endTime = element.end_time || 10;
+
+                // Set position and size
+                elementDiv.style.left = `${element.position_x}%`;
+                elementDiv.style.top = `${element.position_y}%`;
+                elementDiv.style.width = `${element.width}px`;
+                elementDiv.style.height = `${element.height}px`;
+
+                // Set rotation
+                if (element.rotation) {
+                    elementDiv.style.transform = `rotate(${element.rotation}deg)`;
+                }
+
+                // Apply element type styles
+                switch (element.element_type) {
+                    case 'text':
+                        elementDiv.textContent = element.content || 'Text';
+                        elementDiv.style.color = element.color || '#000000';
+                        elementDiv.style.backgroundColor = element.background || 'transparent';
+                        elementDiv.style.fontSize = `${element.font_size || 16}px`;
+                        elementDiv.style.fontFamily = element.font_family || 'sans-serif';
+                        break;
+
+                    case 'rectangle':
+                        elementDiv.style.backgroundColor = element.background || 'rgba(0, 123, 255, 0.5)';
+                        if (element.border_width) {
+                            elementDiv.style.borderWidth = `${element.border_width}px`;
+                            elementDiv.style.borderColor = element.border_color || 'transparent';
+                        }
+                        break;
+
+                    case 'circle':
+                        elementDiv.style.backgroundColor = element.background || 'rgba(220, 53, 69, 0.5)';
+                        elementDiv.style.borderRadius = '50%';
+                        if (element.border_width) {
+                            elementDiv.style.borderWidth = `${element.border_width}px`;
+                            elementDiv.style.borderColor = element.border_color || 'transparent';
+                        }
+                        break;
+
+                    case 'arrow':
+                        elementDiv.style.backgroundColor = element.color || '#dc3545';
+                        elementDiv.style.height = `${element.height || 2}px`;
+
+                        // Arrow head
+                        const arrowHead = document.createElement('div');
+                        arrowHead.className = 'arrow-head';
+                        arrowHead.style.borderColor = `transparent transparent transparent ${element.color || '#dc3545'}`;
+                        elementDiv.appendChild(arrowHead);
+                        break;
+                }
+
+                // Start hidden and toggle by timeline
+                elementDiv.style.display = 'none';
+
+                container.appendChild(elementDiv);
+            });
+
+            // Update initial visibility
+            updateElementsVisibility();
+        }
+
+        // Update visibility based on the current time
+        function updateElementsVisibility() {
+            const videoElement = document.getElementById('preview-video');
+            const currentTime = activeViewerMedia?.file_type === 'video'
+                ? getViewerDisplayTime()
+                : (videoElement?.paused ? 0 : (videoElement?.currentTime || 0));
+
+            const elements = document.querySelectorAll('.element');
+            elements.forEach(element => {
+                const startTime = parseFloat(element.dataset.startTime) || 0;
+                const endTime = parseFloat(element.dataset.endTime) || 10;
+
+                // Show while in time range, always show for images
+                if (document.getElementById('image-container').style.display !== 'none' ||
+                    (currentTime >= startTime && currentTime <= endTime)) {
+                    element.style.display = 'block';
+                } else {
+                    element.style.display = 'none';
+                }
+            });
+        }
+
+        // Show error UI
+        function showError(message) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error-message').textContent = message;
+            document.getElementById('error-container').style.display = 'block';
+        }
+    </script>
+
+    <footer class="app-footer">
+        <div class="container app-footer-inner">
+            <div class="app-footer-sign">
+                <span class="app-footer-dot"></span>
+                <span>NexSuite</span>
+            </div>
+            <div class="app-footer-copy">NexSuite Community</div>
+            <div class="app-footer-meta">
+                <span class="app-footer-version">Version 1.0.0</span>
+                <span class="app-footer-links">
+                    <a class="app-footer-link" href="terms.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

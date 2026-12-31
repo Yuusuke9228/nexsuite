@@ -1,0 +1,1000 @@
+<div class="container-fluid mt-3 mb-5">
+<div class="row g-3">
+<aside class="col-lg-3">
+<div class="card help-sidebar-card">
+<div class="card-header">Ayuda para buscar</div>
+<div class="card-body">
+<input class="form-control mb-3" id="help-search" placeholder="Buscar por nombre de función/operación"/>
+<div class="small text-muted mb-2">menú</div>
+<nav class="help-tree" id="help-tree">
+<details class="help-group" open="">
+<summary>Introducción</summary>
+<ul>
+<li><a data-search="Inicio más rápido Introducción Configuración inicial Hoja de ruta" href="#help-start">comienzo más corto</a></li>
+<li><a data-search="Iniciar sesión Nuevo Registro Autoridad Administrador Editor Visor" href="#help-login">Inicio de sesión y permisos</a></li>
+<li><a data-search="Lista de permisos Usuario Organización Tipo de trabajo Administrador Editor Visor Configuración del sistema" href="#help-role-matrix">Lista de permisos</a></li>
+<li><a data-search="Configuración de pantalla Navegación por menús" href="#help-screen">Configuración de pantalla</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>gestión manual</summary>
+<ul>
+<li><a data-search="Hoja de planificación de etiquetas de búsqueda de filtro de lista manual" href="#help-project-list">Listar y buscar</a></li>
+<li><a data-search="Crear nuevo manual Guardar borrador" href="#help-project-create">Crear nuevo</a></li>
+<li><a data-search="Editar Actualizar Descripción detallada Estado Aprobar Compartir" href="#help-project-edit">editar</a></li>
+<li><a data-search="Eliminar tarjeta de lista de eliminación directa del administrador" href="#help-project-delete">Eliminar (solo administrador)</a></li>
+<li><a data-search="Plantilla Muestra Duplicación Distribución Distribución masiva" href="#help-template">plantilla/muestra</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>edición de vídeo</summary>
+<ul>
+<li><a data-search="Smartphone vídeo PC importar transferencia iPhone Android USB" href="#help-phone-transfer">Transferir vídeos de teléfonos inteligentes a la PC</a></li>
+<li><a data-search="Miniatura de imagen de vídeo de carga multimedia" href="#help-media">medios de comunicación</a></li>
+<li><a data-search="Elemento Texto Forma Flecha Imagen Superposición" href="#help-elements">edición de elementos</a></li>
+<li><a data-search="Línea de tiempo Mostrar tiempo Arrastrar Cambiar tamaño Buscar" href="#help-timeline">línea de tiempo</a></li>
+<li><a data-search="Subtítulo STT Audio Transcripción Narración" href="#help-subtitle">Subtítulos/STT</a></li>
+<li><a data-search="Criterios de aprobación de la prueba de confirmación de comprensión del cuestionario" href="#help-quiz">prueba</a></li>
+<li><a data-search="Historial de versiones Historial de cambios Diferencias" href="#help-version">Historial de cambios</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>Compartir/Ver</summary>
+<ul>
+<li><a data-search="Enlace compartido Fecha de caducidad Dejar de compartir Copiar" href="#help-share">enlace compartido</a></li>
+<li><a data-search="exportación de descarga html" href="#help-download">descargar</a></li>
+<li><a data-search="Pantalla de visualización Smartphone Responsivo Subtítulos Superposición Narración" href="#help-view">Pantalla de visualización</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>gestión del conocimiento</summary>
+<ul>
+<li><a data-search="Etiquetas del cuerpo del filtro del árbol de organización de búsqueda de conocimientos" href="#help-knowledge-search">Buscar y filtrar</a></li>
+<li><a data-search="Cuerpo de texto enriquecido Crear Actualizar vista Editar" href="#help-knowledge-edit">Crear/Actualizar</a></li>
+<li><a data-search="Archivo adjunto OCR pdf imagen Office" href="#help-knowledge-attachment">Archivos adjuntos y OCR</a></li>
+<li><a data-search="Alcance de la divulgación Departamento Autoridad para toda la empresa" href="#help-knowledge-permission">reglas de autoridad</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>Desarrollo de recursos humanos</summary>
+<ul>
+<li><a data-search="Mapa de habilidades Elementos principales Elementos menores Nivel de dificultad Recuento de adquisiciones" href="#help-skill-map">Creación de mapas de habilidades</a></li>
+<li><a data-search="Análisis de aprendizaje Matriz de progreso por usuario" href="#help-skill-analytics">análisis de adquisición</a></li>
+<li><a data-search="tarea de gantt del plan de educación ojt" href="#help-ojt">Plan educativo (OJT Gantt)</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>Gestión de operaciones</summary>
+<ul>
+<li><a data-search="Plan de creación Tarea Marcador Gantt" href="#help-ops">Planes/Tareas/Marcadores</a></li>
+<li><a data-search="Organización Tipo de Trabajo Ruta de Aprobación" href="#help-departments">Organización/tipo de trabajo</a></li>
+<li><a data-search="Usuario Administrador Editor Visor Cambiar" href="#help-users">Gestión de usuarios</a></li>
+<li><a data-search="Notificación Campana Lista Lectura Aprobación Alerta de asistencia" href="#help-notification">centro de notificaciones</a></li>
+<li><a data-search="Panel de informe de registro de navegación" href="#help-report">Ver informe</a></li>
+<li><a data-search="Recordatorio de fecha límite del curso Alerta de curso perdido" href="#help-learning">gestión del aprendizaje</a></li>
+<li><a data-search="Flujo de aprobación Opcional Esperando aprobación Rechazar solicitud" href="#help-approval">Flujo de aprobación</a></li>
+<li><a data-search="sso saml scim idp" href="#help-sso-scim">SSO/SAML/SCIM</a></li>
+<li><a data-search="Cadena de hash de manipulación de registros de auditoría" href="#help-audit">Registro de auditoría/detección de manipulación</a></li>
+<li><a data-search="Manual de inicio del administrador Introducción Configuración inicial" href="#help-admin-manual">manual de inicio del administrador</a></li>
+</ul>
+</details>
+<details class="help-group" open="">
+<summary>suplemento</summary>
+<ul>
+<li><a data-search="Cómo utilizar la ayuda Árbol de búsqueda Captura de pantalla Ampliar" href="#help-help-page">Cómo utilizar esta ayuda</a></li>
+<li><a data-search="teclado de método abreviado" href="#help-shortcut">atajo</a></li>
+<li><a data-search="resolución de problemas de resolución de problemas" href="#help-trouble">solución de problemas</a></li>
+<li><a data-search="Términos de uso Política de uso compartido" href="#help-terms">términos de servicio</a></li>
+<li><a data-search="integración de puntos finales de API" href="#help-api">Descripción general de la API</a></li>
+</ul>
+</details>
+</nav>
+<div class="small text-muted mt-2" id="help-empty" style="display:none;">No se encontraron artículos coincidentes.</div>
+</div>
+</div>
+</aside>
+<main class="col-lg-9" id="help-content">
+<section class="card help-cover mb-3">
+<div class="card-body">
+<div class="help-cover-kicker">manual de funcionamiento completo</div>
+<h1 class="help-cover-title">Ayuda que puedes utilizar mientras miras la pantalla.</h1>
+<div class="help-anchor-grid">
+<a class="help-anchor-card" href="#help-start">
+<div class="help-anchor-title">lo primero que hay que hacer</div>
+<div class="help-anchor-text">Consulta el orden en el que los tocarás el primer día de implementación.</div>
+</a>
+<a class="help-anchor-card" href="#help-phone-transfer">
+<div class="help-anchor-title">Importar vídeo</div>
+<div class="help-anchor-text">Explicaré los pasos para importar videos tomados con un teléfono inteligente a una PC.</div>
+</a>
+<a class="help-anchor-card" href="#help-project-create">
+<div class="help-anchor-title">creación manual</div>
+<div class="help-anchor-text">Vea todo, desde crear una nueva página hasta editarla y compartirla.</div>
+</a>
+<a class="help-anchor-card" href="#help-view">
+<div class="help-anchor-title">La perspectiva del espectador</div>
+<div class="help-anchor-text">Compare y compruebe cómo se ve en la PC y en el teléfono inteligente.</div>
+</a>
+</div>
+</div>
+</section>
+<section class="card help-section" data-search="Inicio más rápido Introducción Configuración inicial Hoja de ruta" id="help-start">
+<div class="card-header">comienzo más corto</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>Esta es la primera entrada. Primero, entra como administrador y comprueba qué menús puedes ver.</figcaption>
+</figure>
+<figure class="help-shot">
+<img alt="Pantalla superior de gestión manual" src="docs/manuals.png"/>
+<figcaption>Este es el punto de partida después de iniciar sesión. En una PC, hay una barra lateral para exploración a la izquierda y un área principal con una lista de elementos que requieren acción a la derecha.</figcaption>
+</figure>
+</div>
+<p class="help-lead">No es necesario memorizar todas las funciones inmediatamente después de la instalación. Puede comenzar la operación completando los tres puntos siguientes: "Crear una", "Ver una vez" y "Asignar a una organización".</p>
+<ol class="help-step-list mb-0">
+<li>Inicie sesión con una cuenta de administrador y confirme que puede ver los menús "Gestión manual", "Gestión del conocimiento", "Desarrollo de recursos humanos" y gestión en el menú superior.</li>
+<li>En `Gestión manual`, verifique la división de roles entre la barra lateral de exploración a la izquierda y el área principal de lista a la derecha.</li>
+<li>Haga clic en "Agregar manual" para crear un borrador, ingrese el título, departamento, tipo de trabajo y descripción, y luego guárdelo.</li>
+<li>Si solo tiene videos tomados con su teléfono inteligente, primero lea el capítulo "Cómo obtener videos del teléfono inteligente en su PC" y lleve los archivos a su PC.</li>
+<li>Después de guardar, toque "Carga de medios", "Opciones de uso compartido", "Gestión de aprendizaje" y "Flujo de aprobación" en orden.</li>
+<li>Compruebe la apariencia de las PC y los teléfonos inteligentes desde "Examinar" y, finalmente, prepare la base operativa con "Gestión de organización" y "Gestión de usuarios".</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Iniciar sesión Nuevo Registro Autoridad Administrador Editor Visor" id="help-login">
+<div class="card-header">Inicio de sesión y permisos</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Hay una pestaña de inicio de sesión/nuevo registro debajo del logotipo. El menú visible cambia dependiendo de su rol.</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>Ingrese su nombre de usuario y contraseña en la pestaña "Iniciar sesión" y presione "Iniciar sesión".</li>
+<li>Sólo si no hay usuarios en el momento de la instalación inicial, regístrese desde la pestaña "Nuevo registro".</li>
+<li>Después de iniciar sesión, confirme que el menú de nombre de usuario se muestra en la esquina superior derecha.</li>
+<li>Si no puede ver "Gestión de la organización" o "Gestión de usuarios", lo más probable es que se deba a una diferencia de roles más que a un mal funcionamiento.</li>
+</ol>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">administrador</div>
+<p class="mb-0">Funcionalidad completa disponible. Responsable de la gestión de usuarios, la organización misma, la configuración de aprobación, la configuración del sistema y las tareas del curso.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">editor</div>
+<p class="mb-0">Podrás crear manuales, actualizar conocimientos, actualizar tipos de trabajo y actualizar el desarrollo de recursos humanos. No puede administrar usuarios ni cambiar la organización en sí.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">espectador</div>
+<p class="mb-0">La atención se centra en la navegación y el aprendizaje. Puede ver los manuales y los conocimientos que necesita, y también consultar la lista de usuarios y la información de la organización.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="card help-section" data-search="Lista de permisos Usuario Organización Tipo de trabajo Administrador Editor Visor Configuración del sistema" id="help-role-matrix">
+<div class="card-header">Lista de permisos</div>
+<div class="card-body">
+<div class="help-note mb-3">
+<strong>Política de operación</strong><br/>
+                            Sólo los administradores pueden gestionar usuarios y cambiar la propia organización. Los editores y espectadores también pueden ver la lista de usuarios y la información de la organización. Los administradores y editores pueden actualizar los tipos de trabajo. La configuración del sistema es sólo para administradores.
+                        </div>
+<div class="table-responsive">
+<table class="table table-sm align-middle">
+<thead>
+<tr>
+<th>función</th>
+<th>espectador</th>
+<th>editor</th>
+<th>administrador</th>
+<th>suplemento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lista de usuarios/detalles</td>
+<td>Se puede ver</td>
+<td>Se puede ver</td>
+<td>Se puede ver</td>
+<td>Solo los administradores pueden agregar, editar y eliminar</td>
+</tr>
+<tr>
+<td>Lista de organizaciones/Detalles de la organización</td>
+<td>Se puede ver</td>
+<td>Se puede ver</td>
+<td>Se puede ver</td>
+<td>Solo los administradores pueden agregar, editar y eliminar órganos de la organización.</td>
+</tr>
+<tr>
+<td>tipo de trabajo</td>
+<td>Ver sólo</td>
+<td>Agregar/editar/eliminar posible</td>
+<td>Agregar/editar/eliminar posible</td>
+<td>Seleccione una organización y configúrela</td>
+</tr>
+<tr>
+<td>manual</td>
+<td>Navegar dentro del rango público</td>
+<td>Nueva creación posible</td>
+<td>Todos los artículos se pueden gestionar.</td>
+<td>El rango de publicación es solo para el creador/dentro del departamento/usuarios específicos/organizaciones específicas/compañía completa. Sólo el creador o administrador puede actualizar la unidad principal y sólo el administrador puede eliminarla.</td>
+</tr>
+<tr>
+<td>conocimiento</td>
+<td>Navegar dentro del rango público</td>
+<td>Crear/actualizar/eliminar sección de departamento propio</td>
+<td>Todos los artículos se pueden gestionar.</td>
+<td>La lista y la cantidad de elementos están controlados por el rango de divulgación. Puede seleccionar varias organizaciones específicas.</td>
+</tr>
+<tr>
+<td>Desarrollo de recursos humanos (habilidades/OJT)</td>
+<td>Explora tu departamento</td>
+<td>Actualizar propio departamento</td>
+<td>Actualizar todas las organizaciones</td>
+<td>Sólo los administradores pueden eliminar mapas de habilidades</td>
+</tr>
+<tr>
+<td>Gestión del aprendizaje (asignación de curso/recordatorio)</td>
+<td>Consulta tu estado de inscripción</td>
+<td>Centrado en la navegación</td>
+<td>Se puede asignar, actualizar, eliminar y recordar</td>
+<td>El resumen del curso también es para administradores.</td>
+</tr>
+<tr>
+<td>Configuración del sistema</td>
+<td>No es posible</td>
+<td>No es posible</td>
+<td>Se puede ver/actualizar</td>
+<td>Contiene configuraciones de SSO/STT/API</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="help-note mb-0">
+<strong>suplemento</strong><br/>
+                            Con los requisitos actuales, puede operar con tres niveles: `Visor = Sólo lectura`, `Editor = Actualización de datos comerciales` y `Administrador = Configuración y administración generales` sin agregar nuevos roles.
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="Configuración de pantalla Navegación por menús" id="help-screen">
+<div class="card-header">Configuración de pantalla</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="Captura de pantalla general de la pantalla de gestión manual" src="docs/manuals.png"/>
+<figcaption>Puede cambiar de pantalla usando el menú superior y en ``Administración manual'', puede buscar a la izquierda y verificar y operar a la derecha.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>`Manual Management` es el punto de entrada para crear y buscar manuales. En una PC, use el siguiente orden: ``Gire a la izquierda para estrechar → Derecha para ver → Operar como está''.</li>
+<li>La `Gestión del Conocimiento` es un lugar para organizar documentos y procedimientos. En una PC, utilice el siguiente flujo: "Buscar en la pantalla de lista → Leer en la pantalla de visualización → Crear en la pantalla de edición".</li>
+<li>El "desarrollo de recursos humanos" se ocupa de mapas de habilidades, análisis del aprendizaje y planificación OJT.</li>
+<li>Los administradores también verán "Gestión de la organización", "Gestión de usuarios" y "Visualización de operaciones".</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Lista manual Filtro Buscar Etiqueta Tabla de planificación Árbol de organización Directorio" id="help-project-list">
+<div class="card-header"><i class="fas fa-folder-tree me-2"></i>Listado manual y búsqueda.</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="Lista manual, árbol de organización, pantalla de hoja de planificación." src="docs/manuals.png"/>
+<figcaption>En la PC, el ``Árbol de organización'', el ``Refinamiento detallado'' y la ``Tabla de planificación de creación'' están organizados a la izquierda, y la ``Acción requerida'' y las ``Tarjetas de lista'' están organizadas a la derecha. Las operaciones en la parte inferior de la tarjeta de lista se centran en íconos y el significado se puede entender al pasar el cursor sobre ellos.</figcaption>
+</figure>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-chart-column me-2"></i>tarjeta resumen</div>
+<p class="mb-0">Primero miraré "Manual completo", "Publicado", "Borrador", "Plantilla", "Plan" y "Requiere acción", y decidiré qué abordaré hoy.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-folder-tree me-2"></i>árbol de organización</div>
+<p class="mb-0">La ``Búsqueda por organización'' en el lado izquierdo se utiliza como un directorio. Si selecciona un departamento mientras mira la insignia numérica, puede limitar todos los elementos de ese departamento.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-filter me-2"></i>Filtro detallado</div>
+<p class="mb-0">Los "Filtros avanzados" del lado izquierdo suelen permanecer cerrados. Abrir sólo cuando el árbol por sí solo no sea suficiente.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title"><i class="fas fa-calendar-check me-2"></i>Tabla de planificación de creación</div>
+<p class="mb-0">La ``Tabla de planificación de creación'' también está en el lado izquierdo y está cerrada de forma predeterminada. Se abre solo cuando necesitas confirmar tu horario o registrarte.</p>
+</div>
+</div>
+<h3 class="h5 mt-3">Cómo utilizar esta pantalla</h3>
+<ol class="help-step-list mb-0">
+<li>Primero, consulte la tarjeta de resumen en la parte superior para ver si hay muchos "requiere acción" o "borradores".</li>
+<li>A continuación, seleccione el departamento de destino usando "Buscar por organización" en el lado izquierdo. La insignia numérica indica la cantidad de manuales de ese departamento.</li>
+<li>Sólo cuando todavía haya una gran cantidad de elementos, abra el "filtro detallado" en el lado izquierdo e ingrese "detalles del trabajo", "nombre del manual", "palabras clave de texto completo" y "etiquetas".</li>
+<li>Mire la cantidad de "manuales mostrados" a la derecha para asegurarse de no limitar demasiado su búsqueda.</li>
+<li>En la parte inferior de la tarjeta de lista en el lado derecho, hay íconos de operación para "Ojo = Ver", "Más = Agregar manual", "Lápiz = Editar" y "Papelera = Eliminar". En una PC, aparecerá una explicación cuando pase el mouse sobre ella.</li>
+<li>Si desea crear uno nuevo, use "Agregar manual" en la esquina superior derecha, o si desea comenzar desde una plantilla, use "Crear a partir de plantilla".</li>
+<li>Sólo cuando desee registrar lo que planea crear en el futuro, abra el "Plan de creación" en el lado izquierdo. Compruebe las perspectivas a largo plazo utilizando la ``pantalla Gantt''.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Crear nuevo manual Guardar borrador" id="help-project-create">
+<div class="card-header">Crear nuevo manual</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Una amplia pantalla de edición con información básica a la izquierda, vista previa y línea de tiempo en el centro, y herramientas de edición y lista de materiales a la derecha. Las funciones disponibles antes y después de guardar cambiarán.</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>Presione `Agregar manual` en la pantalla de lista.</li>
+<li>Ingrese el "Título" en el lado izquierdo. No puedes guardar si está vacío.</li>
+<li>Seleccione "Departamento". Si no hay candidatos, solicite a su administrador que registre su organización.</li>
+<li>Seleccione "Tipo de trabajo". Si no lo encuentra, es posible que el tipo de trabajo no esté registrado.</li>
+<li>Escriba un breve resumen en "Descripción" y escriba una explicación larga o notas en "Explicación detallada". La "explicación detallada" se edita tal como la ve, no Markdown.</li>
+<li>Introduzca "etiquetas" separadas por comas. Ejemplo: `Seguridad, para recién llegados, inspección diaria`.</li>
+<li>Si activa "Tratar como plantilla", puede reutilizarla como plantilla.</li>
+<li>El "Estado" generalmente comienza con "Borrador" y cambia a "Publicar" cuando esté listo para publicar.</li>
+<li>Una vez que presione "Guardar", podrá utilizar la carga de medios, el uso compartido, la gestión del aprendizaje, etc.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Editar Actualizar Descripción detallada Estado Aprobar Compartir" id="help-project-edit">
+<div class="card-header">edición manual</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Esta pantalla maneja todo, desde explicaciones, aprobaciones, uso compartido, tareas del curso y edición de videos, todo a la vez.</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>Una vez que tenga la información básica a la izquierda, presione `Guardar` y verifique que las funciones de edición de la derecha funcionen como se esperaba.</li>
+<li>La "Descripción" es una breve introducción a la pantalla de visualización, por lo que será más fácil de leer si no es demasiado larga.</li>
+<li>La "explicación detallada" se puede editar tal cual, con títulos, viñetas, negrita y enlaces. Ingrese de la misma manera que en la pantalla de conocimiento.</li>
+<li>Ajuste la posición de reproducción usando "Vista previa/Transporte" en el centro y seleccione un video o imagen de la lista de materiales a la derecha.</li>
+<li>Puede reducir el tiempo de entrada usando "Insertar posición actual en el tiempo del paso" y "Crear subtítulos desde la posición actual".</li>
+<li>Antes de cambiar el "Estado" a "Publicar", verifique todo, desde la vista previa, los subtítulos, el uso compartido y la visualización del teléfono inteligente.</li>
+<li>Presione `Atrás` para regresar a la lista, pero los cambios realizados antes de guardar no se reflejarán. En caso de duda, guarde primero.</li>
+</ol>
+<div class="help-note mb-0">
+<strong>Cuando se utiliza el flujo de aprobación</strong><br/>
+                            Se supone que los manuales con "Usar flujo de aprobación (opcional)" activado se operan solicitando aprobación después de guardarlos. Si desea hacerlo público, envíe su solicitud primero.
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="Eliminar tarjeta de lista de eliminación directa del administrador" id="help-project-delete">
+<div class="card-header">Eliminación manual (solo administrador)</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="Pantalla operada desde tarjeta de lista" src="docs/manuals.png"/>
+<figcaption>La eliminación se puede realizar directamente desde la tarjeta de lista. Es seguro ejecutarlo después de limitar el objetivo utilizando el árbol de organización o los filtros.</figcaption>
+</figure>
+<div class="help-note help-warning">
+<strong>Nota</strong><br/>
+                            Una vez eliminado, no se puede deshacer, incluidos los medios, elementos, subtítulos, recursos compartidos e historial asociados.
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="Plantilla Muestra Duplicación Distribución Distribución masiva" id="help-template">
+<div class="card-header">Plantilla/Muestra</div>
+<div class="card-body">
+<figure class="help-shot">
+<img alt="Pantalla de lista para proceder a la gestión de plantillas" src="docs/manuals.png"/>
+<figcaption>`Gestión de plantillas` y `Crear con plantillas` en la parte superior derecha de la lista son las entradas a la operación de plantillas. Será más fácil perderse si primero verifica el departamento de destino en el árbol de la organización antes de crearlo.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Abra el manual existente, active "Tratar como plantilla" y guárdelo.</li>
+<li>Si es necesario, agregue "clasificación de plantilla" para facilitar la búsqueda por propósito.</li>
+<li>Regrese a la lista y presione `Crear a partir de plantilla` para crear un nuevo manual duplicando la plantilla.</li>
+<li>Si utiliza "Distribución por lotes a departamentos" con el cuerpo principal de la plantilla abierto, puede implementar el mismo estándar en varios departamentos.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Smartphone vídeo PC importar transferencia iPhone Android USB" id="help-phone-transfer">
+<div class="card-header">Transfiere vídeos tomados con tu smartphone a tu PC</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Los videos transferidos desde su teléfono inteligente a su PC se pueden usar en esta "carga de medios". El primer paso es colocar el archivo de video en su PC.</figcaption>
+</figure>
+<p class="help-lead">Este capítulo es el primer paso para operar la aplicación. Si puede "colocar el video grabado con su teléfono inteligente en el escritorio de su PC o en la carpeta de descarga", puede proceder a cargar la aplicación.</p>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">Que preparar primero</div>
+<ul class="mb-0">
+<li>Cuerpo del teléfono inteligente</li>
+<li>PC</li>
+<li>Cable USB</li>
+<li>Vídeo tomado</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">errores comunes</div>
+<ul class="mb-0">
+<li>Usando un cable de carga dedicado</li>
+<li>el teléfono inteligente permanece bloqueado</li>
+<li>No has presionado "Confiar en esta computadora" en tu iPhone.</li>
+<li>La configuración USB de Android sigue siendo "Solo carga"</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Finalización estimada</div>
+<p class="mb-0">El archivo de vídeo está visible en la carpeta de su PC y se puede reproducir haciendo doble clic en él. Una vez que llegues a este punto, podrás subirlo.</p>
+</div>
+</div>
+<h3 class="h5 mt-3">El método más fiable: transferir con un cable USB</h3>
+<ol class="help-step-list mb-3">
+<li>Asegúrese de que el video que tomó con su teléfono inteligente esté en "Fotos" o "Galería".</li>
+<li>Con la pantalla de tu smartphone desbloqueada, conéctalo a tu PC mediante el cable USB.</li>
+<li>Cuando aparezca una pantalla de confirmación en su teléfono inteligente, seleccione "Confiar" para iPhone, o "Transferencia de archivos" o "MTP" para Android.</li>
+<li>Abra la carpeta en su PC. Utilice Finder o Fotos en Mac, Explorer en Windows.</li>
+<li>Abra carpetas como "DCIM", "Cámara", "Películas", "Videos", etc. y busque el video que grabó.</li>
+<li>Copie el video que encontró arrastrándolo al "Escritorio" o "Descargas" de su PC.</li>
+<li>Después de copiar, haga doble clic en el video en su PC para reproducirlo y confirmar que se transfirió correctamente.</li>
+</ol>
+<h3 class="h5">Para iPhone</h3>
+<ol class="help-step-list mb-3">
+<li>¿Confías en esta computadora? Cuando vea `, presione `Confiar` e ingrese la contraseña de su dispositivo.</li>
+<li>Si estás usando una Mac, también puedes usar AirDrop. Seleccione Mac desde el botón compartir.</li>
+<li>En Windows, abre tu iPhone en el Explorador y busca el vídeo en "Almacenamiento interno".</li>
+</ol>
+<h3 class="h5">Para Android</h3>
+<ol class="help-step-list mb-3">
+<li>Cuando el USB aparezca en el campo de notificación, ábrelo y selecciona "Transferencia de archivos".</li>
+<li>Si lo deja en modo "Sólo carga", no podrá ver vídeos en su PC. Si no puede verlo, verifique esta configuración primero.</li>
+<li>Busque carpetas como "Almacenamiento interno compartido", "DCIM", "Cámara", "Películas", etc.</li>
+</ol>
+<h3 class="h5">Comprobar si no se encuentra</h3>
+<ul class="mb-0">
+<li>Vuelva a enchufar el cable</li>
+<li>Cambiar a otro puerto USB</li>
+<li>cambiar a otro cable</li>
+<li>Mantenga la pantalla de su teléfono inteligente desbloqueada</li>
+<li>Presione nuevamente el cuadro de diálogo de confirmación en el teléfono inteligente</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Miniatura de imagen de vídeo de carga multimedia" id="help-media">
+<div class="card-header">gestión de medios</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Registre videos e imágenes desde ``Carga de medios'' en la parte inferior izquierda y edítelos cambiando desde la lista de vista previa/miniaturas a la derecha.</figcaption>
+</figure>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">Qué hacer antes de subir</div>
+<ul class="mb-0">
+<li>Introduce un título y guarda.</li>
+<li>Pon el archivo de vídeo en tu PC</li>
+<li>Mantenga los nombres de los archivos breves y fáciles de entender</li>
+</ul>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Principales formatos compatibles</div>
+<p class="mb-0">Se supone que los vídeos son MP4/WebM/Ogg, y que las imágenes son JPEG/PNG/GIF/SVG.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Cuando no se muestra</div>
+<p class="mb-0">Existe la posibilidad de que el archivo no se haya guardado, la carga no se haya completado, el archivo se haya eliminado o la ruta haya caducado.</p>
+</div>
+</div>
+<h3 class="h5 mt-3">Instrucciones de carga detalladas</h3>
+<ol class="help-step-list mb-0">
+<li>Ingrese al menos un "Título" en la "Información del manual" a la izquierda y presione "Guardar".</li>
+<li>Después de guardar, confirme que la tarjeta "Carga de medios" se muestra en la parte inferior izquierda.</li>
+<li>Presione `Seleccionar archivo` para abrir la pantalla de selección de archivos en su PC.</li>
+<li>Abra la carpeta que copió desde "Escritorio", "Descargas" o su teléfono inteligente y seleccione un video o imagen que desee incluir.</li>
+<li>Cuando aparezca el nombre del archivo, presione `Cargar`.</li>
+<li>Una vez completado, verifique que la cantidad de miniaturas haya aumentado en la lista de medios en la parte inferior de la pantalla.</li>
+<li>Haga clic en la miniatura y compruebe si aparece el vídeo/imagen correcto en la vista previa de la derecha.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Elemento Texto Forma Flecha Imagen Superposición" id="help-elements">
+<div class="card-header">edición de elementos</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Superponga los elementos explicativos encima de la vista previa. Los botones rápidos en la parte superior y las herramientas de edición en la parte inferior son las mismas funciones de adición de elementos.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Puede agregar "texto", "título", "punta de flecha", "cuadrado", "círculo" y "superposición de imágenes fijas".</li>
+<li>Después de agregar, haga clic en el elemento para seleccionarlo y ajustar su posición y tamaño.</li>
+<li>Utilice "Duplicar", "Frente" y "Atrás" para organizar el orden de apilamiento.</li>
+<li>"Flecha + oraciones cortas" es más fácil de transmitir en el campo que oraciones largas.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Línea de tiempo Mostrar tiempo Arrastrar Cambiar tamaño Buscar" id="help-timeline">
+<div class="card-header">línea de tiempo</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Administre el tiempo de visualización con tres pistas: medios, elementos y subtítulos.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Ajuste la posición actual usando el control deslizante "buscar" debajo de la vista previa, "1 segundo atrás/adelante" y "5 segundos atrás/adelante".</li>
+<li>Haga clic en la barra `Línea de tiempo` para seleccionar el objetivo.</li>
+<li>Puede ajustar la posición inicial de la barra de subtítulos arrastrándola y su longitud cambiando su tamaño hacia la izquierda y hacia la derecha.</li>
+<li>Aumentar el "zoom" facilita la realización de ajustes precisos de sincronización. Será más fácil trabajar si lo extiende antes de realizar ajustes detallados.</li>
+<li>Verifique que el tiempo de visualización sea natural durante la reproducción y reajústelo si hay una discrepancia.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Subtítulo STT Audio Transcripción Narración" id="help-subtitle">
+<div class="card-header">Subtítulos / STT / Narración</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>El idioma de los subtítulos, la transcripción, la lista de subtítulos, la sobrescritura de la narración y la edición de formas de onda se combinan en un solo bloque.</figcaption>
+</figure>
+<ol class="help-step-list mb-3">
+<li>Seleccione el video que desea subtitular y verifique el "idioma de los subtítulos".</li>
+<li>Presione "Generar base de transcripción de subtítulos" o "Ejecutar STT de audio real" para crear el primer candidato de subtítulo.</li>
+<li>Si desea operar sin cargos, registre el "comando de susurro más rápido" en la configuración del sistema y luego use la "ejecución STT de voz real".</li>
+<li>Puede copiar los subtítulos generados a otro idioma ingresando "destino de traducción" y presionando "traducción local".</li>
+<li>Seleccione una línea de la lista de subtítulos, modifique `inicio`, `fin`, `texto de subtítulo` y `guardar`.</li>
+<li>Ajuste el tiempo moviendo la barra de subtítulos en la línea de tiempo.</li>
+<li>Si desea utilizar una voz diferente, coloque el archivo en "Sobrescritura de audio (Narración)" y cárguelo.</li>
+</ol>
+<div class="help-note mb-0">
+<strong>Confirmación antes de la publicación.</strong><br/>
+                            Es más seguro no omitir los subtítulos, ya que a menudo se reproducen en silencio en el set.
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="Criterios de aprobación de la prueba de confirmación de comprensión del cuestionario" id="help-quiz">
+<div class="card-header">función de prueba</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Los manuales que tienen cuestionarios registrados se mostrarán como "Verificación de comprensión" en la segunda mitad de la pantalla de visualización, y usted seleccionará las opciones y las "Calificará".</figcaption>
+</figure>
+<ul class="mb-0">
+<li>Los resultados de las respuestas se envían al registro de visualización y se utilizan para determinar la puntuación promedio en el panel y la gestión del aprendizaje.</li>
+<li>Si se establece un "estándar de aprobación" en la tarea del curso, los resultados del examen también afectarán el estado del curso.</li>
+<li>En esta versión, el panel de edición dedicado para ingresar preguntas directamente no está en primer plano.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Historial de versiones Historial de cambios Diferencias" id="help-version">
+<div class="card-header">Historial de cambios</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>El "historial de cambios" en la parte inferior de la pantalla de edición muestra registros de guardados y actualizaciones.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>Cuando actualiza y guarda un manual, se acumula un historial.</li>
+<li>Puede consultar la fecha y hora, quién realizó la actualización y los detalles de la actualización.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Enlace compartido Fecha de caducidad Dejar de compartir Copiar" id="help-share">
+<div class="card-header">enlace compartido</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Los manuales guardados tendrán una "opción Compartir".</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Cuando presione "Generar enlace compartido", se mostrará la URL compartida y la fecha de vencimiento.</li>
+<li>Distribuya la URL con `copiar` y ábrala para ver si puede ver el contenido.</li>
+<li>El diseño de impresión de "Descargar como HTML" también incluye un código QR compartido, por lo que si lo coloca en un documento en papel, será más fácil abrirlo en un teléfono inteligente.</li>
+<li>Para detenerlo, presione "Dejar de compartir".</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="exportación de descarga html" id="help-download">
+<div class="card-header">Descargar/Exportar</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>`Descargar como HTML` es una función que abre un visor HTML para su distribución.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Presione `Descargar como HTML`.</li>
+<li>Revisa el contenido abierto y comprueba que la descripción, los medios y los elementos sean visibles correctamente.</li>
+<li>Puede imprimir o convertir a PDF directamente desde "Imprimir/Guardar PDF" en la parte superior.</li>
+<li>Si se ha generado un enlace compartido, también se mostrará un código QR compartido en el diseño de impresión.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Pantalla de visualización Smartphone Responsivo Subtítulos Superposición Narración" id="help-view">
+<div class="card-header">Pantalla de visualización (compatible con teléfono inteligente)</div>
+<div class="card-body">
+<div class="help-view-compare">
+<figure class="help-shot help-shot-desktop">
+<div class="help-shot-media help-shot-media-desktop">
+
+</div>
+<figcaption>Los subtítulos se superpondrán naturalmente al vídeo en tu PC. La visualización normal son subtítulos superpuestos y, cuando el vídeo está en pantalla completa, puedes leer subtítulos nativos.</figcaption>
+</figure>
+<figure class="help-shot help-shot-mobile">
+<div class="help-shot-media help-shot-media-mobile">
+
+</div>
+<figcaption>En los teléfonos inteligentes, básicamente usamos "reproducción en línea" y nos aseguramos de que los subtítulos no desaparezcan incluso cuando la pantalla está configurada en pantalla completa. Incluso en pantallas pequeñas, puedes leer con menos movimiento ocular.</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-3">
+<li>Abra la pantalla de visualización desde el "icono de ojo" en la tarjeta de lista o desde el enlace compartido.</li>
+<li>Verifique que el título, departamento, tipo de trabajo y autor sean correctos en la parte superior de la pantalla.</li>
+<li>Verifique sus selecciones de reproducción de video, cambio de medios, idioma de subtítulos y anulación de audio.</li>
+<li>Al usar subtítulos, asegúrese de que el texto se superponga naturalmente a la parte inferior del video en la vista normal y que los subtítulos sigan siendo visibles incluso en pantalla completa.</li>
+<li>Lea la "explicación detallada" y consulte los "manuales relacionados" en la parte inferior de la pantalla. ` Marque el material que desea mostrar a continuación.</li>
+<li>Verifique una vez tanto en su PC como en su teléfono inteligente antes de publicar.</li>
+</ol>
+<div class="help-mini-grid">
+<div class="help-mini-card">
+<div class="help-mini-card-title">Puntos a ver al revisar el PC</div>
+<p class="mb-0">Observe la cantidad de texto, si los subtítulos distraen demasiado el video, la duración de la explicación, la facilidad para cambiar entre múltiples medios y la posición de visualización del cuestionario.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Puntos a ver al revisar tu smartphone</div>
+<p class="mb-0">Comprueba que la información importante esté visible en la primera pantalla, que sea fácil de tocar, que el texto no sea demasiado pequeño y que los subtítulos sean lo suficientemente grandes como para leerse tanto en vista normal como en pantalla completa.</p>
+</div>
+<div class="help-mini-card">
+<div class="help-mini-card-title">Operación recomendada</div>
+<p class="mb-0">Las explicaciones son breves, se brindan precauciones al principio, se requieren subtítulos y las operaciones que se pueden abrir directamente desde el QR son compatibles con el sitio.</p>
+</div>
+</div>
+<div class="help-note mb-0">
+<strong>Ver orden de cheque</strong><br/>
+                            1. El video se puede reproducir  2. Los subtítulos se pueden leer sobre el video  3. Se puede complementar con audio o descripción detallada  4. No hay zonas difíciles de pulsar en móvil. Revisar en este orden reduce omisiones.
+                        </div>
+</div>
+</section>
+<section class="card help-section" data-search="Etiquetas del cuerpo del filtro del árbol de organización de búsqueda de conocimientos" id="help-knowledge-search">
+<div class="card-header">Búsqueda y filtrado de conocimientos.</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>En la pantalla de lista, el árbol de organización y la búsqueda están a la izquierda y la lista de tarjetas de conocimientos está a la derecha. Tanto la operación superior como la operación de la tarjeta están centradas en íconos, para que puedas concentrarte en lo que estás buscando.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Primero, seleccione el departamento en el árbol "Buscar por organización" en la parte superior izquierda. Si presiona la organización principal, las organizaciones secundarias también se reducirán.</li>
+<li>Agregue "palabras clave", "tipo" y "estado" para limitar su búsqueda solo cuando sea necesario.</li>
+<li>Presione el "icono de ojo" en la tarjeta de lista para pasar a la pantalla de visualización y presione el "icono de lápiz" para pasar a la pantalla de edición.</li>
+<li>Puedes facilitar la búsqueda de la palabra que buscas incluyéndola no sólo en el título, sino también en el texto, resumen y etiquetas.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Cuerpo de texto enriquecido Crear Actualizar vista Editar" id="help-knowledge-edit">
+<div class="card-header">Creación/actualización de conocimiento</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Las nuevas creaciones y ediciones se realizan en pantallas de edición independientes. Esta es una configuración de banco de trabajo donde se muestra un campo de entrada a la izquierda y siempre se muestra una vista previa horizontal a la derecha.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Para crear uno nuevo, presione ``Crear nuevo'' en la pantalla de lista, y para modificar uno existente, presione ``Editar'' en la pantalla de visualización.</li>
+<li>Establezca el título, tipo, estado, rango de divulgación, departamento y tipo de trabajo en el lado izquierdo de la pantalla de edición.</li>
+<li>Escriba un resumen de 2 a 3 líneas en el "Resumen" y organice el "Cuerpo" usando títulos, negrita y viñetas en un editor de texto enriquecido.</li>
+<li>Ajuste mientras mira la vista previa de lado a lado a la derecha y confirme haciendo clic en "Guardar" en la parte superior.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Archivo adjunto OCR pdf imagen Office" id="help-knowledge-attachment">
+<div class="card-header">Archivos adjuntos y OCR</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Los archivos adjuntos se administran desde el bloque inferior de la pantalla de edición. Sólo se pueden cargar conocimientos guardados.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Abra el conocimiento de destino en la pantalla de edición y guárdelo primero.</li>
+<li>Presione "Seleccionar archivo" en "Adjuntos" en la parte inferior y seleccione el documento.</li>
+<li>Presione `Cargar` y verifique que el nombre del archivo, el tamaño, la fecha y la hora se muestren en la lista de archivos adjuntos.</li>
+<li>Las mejoras de búsqueda de OCR dependen de la configuración del lado del servidor.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Alcance de la divulgación Departamento Organización Usuario específico Organización específica Toda la empresa Autoridad" id="help-knowledge-permission">
+<div class="card-header">Reglas de permiso de conocimiento</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Establezca el rango de divulgación y el estado en la pantalla de edición. Después de guardar, verifique la apariencia y las recomendaciones en la parte inferior en una pantalla de visualización separada.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>"Solo autor" es para borradores personales.</li>
+<li>"En el Departamento" se refiere a los procedimientos y materiales educativos del departamento.</li>
+<li>El "usuario específico" se utiliza cuando desea compartir individualmente.</li>
+<li>"Organización específica" se utiliza cuando desea compartir con varias organizaciones, incluidas otras organizaciones.</li>
+<li>"Companywide" es para regulaciones y estándares de seguridad comunes.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Mapa de habilidades Elementos principales Elementos menores Nivel de dificultad Conteo de adquisiciones Importación CSV" id="help-skill-map">
+<div class="card-header">Creación de mapas de habilidades (por organización)</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Hay una lista de mapas de habilidades a la izquierda, edición de elementos en el centro y una pestaña de análisis/OJT a la derecha.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Abra "Desarrollo de recursos humanos" y seleccione el departamento de destino.</li>
+<li>Para crear un nuevo mes, seleccione la versión del mes anterior y presione "Nuevo mapa de habilidades". Puede crear la edición del próximo mes basándose en la edición seleccionada actualmente.</li>
+<li>Ingrese el "año y mes objetivo (AAAA-MM)" en el cuadro de diálogo de creación. Los juicios se harán en función del año y mes objetivo, no de la fecha actual.</li>
+<li>Verifique el título, la versión actual y las notas. Al crear un nuevo mes, normalmente activa la "Versión actual".</li>
+<li>Ingrese el "elemento principal" y el "elemento menor", el nivel de dificultad, el recuento de adquisiciones y la explicación.</li>
+<li>Confirme con "Guardar elemento" y deje una instantánea con "Guardar historial" si es necesario.</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>No reescriba el "Año/Mes" en la versión anterior y utilícelo durante otro mes. El funcionamiento correcto es mantener la versión anterior y agregar un nuevo mes.</li>
+<li>Ejemplo: si selecciona la versión de marzo y especifica "Nuevo mapa de habilidades" → "2026-04", puede crear la versión de abril basada en la versión de marzo.</li>
+<li>Incluso después de crear la versión de abril, la versión de marzo permanece en la lista, por lo que puede usarla para comparaciones y auditorías anteriores.</li>
+<li>Los administradores pueden generar una plantilla para el registro masivo desde una "plantilla CSV".</li>
+<li>Ingrese "nombre_departamento" como nombre de la organización y "mes_versión" como "AAAA-MM". No se requiere identificación.</li>
+<li>La línea `#` al principio de la plantilla es una línea explicativa. Puedes dejarlo como está e importarlo.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Análisis de aprendizaje Matriz de progreso por usuario" id="help-skill-analytics">
+<div class="card-header">Análisis de aprendizaje (por usuario)</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>En la pestaña "Análisis de aprendizaje", puede verificar la cantidad de personas a las que se dirige, la cantidad de elementos, la tasa de logros y la matriz.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Cambie a la pestaña "Análisis de aprendizaje" y seleccione "Año y mes de análisis" en la parte superior.</li>
+<li>Si no hay ninguna versión para ese mes, se tomará y mostrará automáticamente la versión anterior más reciente.</li>
+<li>Al presionar "Entrar" para cada usuario, puede registrar el recuento de dominio, el nivel y la nota.</li>
+<li>Al presionar "Analizar" para cada usuario, puede verificar la organización a la que pertenece en ese momento y su estado de logros por mapa de habilidades.</li>
+<li>Utilice la ``Matriz de Adquisición'' para ver quién ha cumplido qué habilidades y en qué medida.</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>Ejemplo: si crea una edición de febrero y agrega una edición de abril, la edición de febrero se heredará y se mostrará en la vista de marzo.</li>
+<li>El estado de aprendizaje también se mantiene mensualmente y cuando abra el mes pasado, se mostrará el último contenido actualizado para ese mes.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="tarea de gantt del plan de educación ojt" id="help-ojt">
+<div class="card-header">Plan educativo (OJT Gantt)</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Siga los planes y tareas de OJT en la vista Gantt.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Cree un nuevo plan en la pestaña `Plan educativo (OJT Gantt)`.</li>
+<li>Seleccione el plan que creó y agregue sus tareas OJT debajo de él.</li>
+<li>Verifique el Gantt a la derecha para ver superposiciones y retrasos, y actualice el progreso y el estado.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Plan de creación Tarea Marcador Gantt" id="help-ops">
+<div class="card-header">Planes/Tareas/Marcadores</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>El cronograma de creación y la pantalla Gantt en la parte superior se utilizan para gestionar el progreso de los procedimientos a mantener.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>`Tabla de planificación de creación (por organización)` es una gestión del cronograma del manual que se preparará a partir de ahora.</li>
+<li>Las ``Instrucciones de tarea'' en la pantalla de edición es un campo para dejar solicitudes de corrección individuales y tareas.</li>
+<li>Los marcadores en la pantalla de visualización se utilizan para guardar manuales de uso frecuente para uso personal.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Organización Tipo de trabajo Aprobación Ruta Importación CSV" id="help-departments">
+<div class="card-header">Gestión de organización/tipo de trabajo</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Administre árboles organizativos con relaciones entre padres e hijos, configuraciones de flujo de aprobación de la empresa, tipos de trabajo y definiciones de rutas de aprobación, todo a la vez.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Seleccione la organización de destino en "Gestión de organizaciones".</li>
+<li>Al crear una nueva organización, establezca el nombre, la organización principal, la descripción y la ruta de aprobación.</li>
+<li>En `Tipo de trabajo`, agregue la clasificación de trabajo que maneja la organización.</li>
+<li>En "Definición de ruta de aprobación", cree un paso para la aprobación del administrador o la aprobación de un usuario específico.</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>Los administradores pueden generar una plantilla para el registro por lotes de organizaciones desde una "plantilla CSV" y actualizarla toda a la vez mediante la "importación CSV".</li>
+<li>`parent_name` es el nombre de la organización principal y `approval_route_name` es el nombre de la ruta de aprobación. No se requiere ID de padre ni ID de raíz.</li>
+<li>Incluso si escribe la fila de la organización secundaria antes que la organización principal, si los nombres de las organizaciones en la plantilla coinciden, se resolverán e importarán en orden.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Usuario Administrador Editor Visor Cambiar Importación CSV" id="help-users">
+<div class="card-header">Gestión de usuarios</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Administre el registro de usuarios, afiliación, autoridad, fecha de transferencia e historial.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Regístrese como "nuevo usuario".</li>
+<li>Configure su nombre de usuario, correo electrónico, nombre, departamento, función y contraseña inicial si es necesario.</li>
+<li>Si las cifras de progreso educativo son incorrectas, primero verifique si su departamento y función son correctos.</li>
+</ol>
+<ul class="mt-3 mb-0">
+<li>El administrador puede generar una plantilla para el registro masivo desde la "plantilla CSV" y registrar/actualizar todo a la vez usando la "importación CSV".</li>
+<li>Para `nombre_departamento`, ingrese el nombre de su organización. Si deja la "contraseña" en blanco, solo se generarán automáticamente nuevos usuarios y el resultado CSV se generará por separado.</li>
+<li>`transfer_effect_date` está en formato `AAAA-MM-DD`. La línea `#` al principio de la plantilla tiene fines explicativos, por lo que puede dejarla como está.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Notificación Campana Lista Lectura Aprobación Alerta de asistencia" id="help-notification">
+<div class="card-header">centro de notificaciones</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>Presione la campana de notificación en la parte superior derecha para abrir el recuento de no leídos y las últimas notificaciones.</figcaption>
+</figure>
+<figure class="help-shot">
+
+<figcaption>Presione `Lista` para ir al centro de notificaciones.</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-0">
+<li>Haga clic en la campana de notificación en la esquina superior derecha cuando aparezca un número rojo.</li>
+<li>Si es necesario, abra el Centro de notificaciones en "Lista".</li>
+<li>Haga clic en "Todos leídos" para eliminar todos los elementos no leídos a la vez.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Panel de informe de registro de navegación" id="help-report">
+<div class="card-header">Ver registro/informe</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Verifique la tasa de visualización, la tasa de finalización, el puntaje promedio de las pruebas, el total por manual y el total por espectador.</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Abra "Visualización de operaciones" y verifique la tendencia general con las tarjetas de métricas en la parte superior.</li>
+<li>Por ``manual'', identifique los pasos que no se ven o que tienen una tasa de finalización baja.</li>
+<li>``Por espectador'' para ver quién ha visto y cuánto.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Recordatorio de fecha límite del curso Alerta de curso perdido" id="help-learning">
+<div class="card-header">Gestión del aprendizaje (plazos de cursos, recordatorios automáticos, alertas de inasistencia)</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Los manuales guardados mostrarán una tarjeta "Gestión de aprendizaje".</figcaption>
+</figure>
+<ol class="help-step-list mb-0">
+<li>Establezca la "organización objetivo de la tarea", la "fecha límite del curso", la "puntaje estándar para aprobar" y el "intervalo de recordatorio" si es necesario.</li>
+<li>Presione "Asignar curso a la organización" para asignarlo a la persona objetivo.</li>
+<li>Realice un seguimiento de los cursos perdidos y las fechas vencidas con "alertas de asistencia" y notificaciones en la pantalla de lista.</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="Flujo de aprobación Opcional Esperando aprobación Rechazar solicitud" id="help-approval">
+<div class="card-header">Flujo de aprobación (opcional)</div>
+<div class="card-body">
+<div class="help-shot-grid">
+<figure class="help-shot">
+
+<figcaption>La base de la ruta de aprobación se crea en "Gestión de la organización".</figcaption>
+</figure>
+<figure class="help-shot">
+
+<figcaption>Las solicitudes y devoluciones también se enviarán a la campana de notificación.</figcaption>
+</figure>
+</div>
+<ol class="help-step-list mb-0">
+<li>Un administrador crea una ruta de aprobación.</li>
+<li>El editor activa "Usar flujo de aprobación (opcional)" y guarda.</li>
+<li>Envíe una solicitud de revisión utilizando "Enviar solicitud de aprobación".</li>
+<li>El aprobador puede "Aprobar y publicar" o "Devolver".</li>
+</ol>
+</div>
+</section>
+<section class="card help-section" data-search="sso saml scim idp" id="help-sso-scim">
+<div class="card-header">SSO / SAML / SCIM</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>La configuración de SSO la maneja la API del administrador.</li>
+<li>Los metadatos SAML se pueden obtener con `type=sso&amp;action=metadata`.</li>
+<li>Después de emitir un token SCIM, los usuarios se pueden crear, actualizar y desactivar utilizando la API `type=scim`.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Cadena de hash de manipulación de registros de auditoría" id="help-audit">
+<div class="card-header">Registro de auditoría/detección de manipulación</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>Las API de actualización se registran automáticamente en el registro de auditoría.</li>
+<li>La manipulación se puede detectar mediante cadenas hash.</li>
+<li>Los administradores usan `type=audit&amp;action=logs` y `verify` para verificar.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Manual de inicio del administrador Introducción Configuración inicial" id="help-admin-manual">
+<div class="card-header">manual de inicio del administrador</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>Esta es una página de introducción/establecimiento exclusiva para administradores.</figcaption>
+</figure>
+<a class="btn btn-outline-primary btn-sm" href="admin-manual.html" rel="noopener noreferrer" target="_blank">
+<i class="fas fa-user-shield"></i> Abrir manual de inicio del administrador
+                        </a>
+</div>
+</section>
+<section class="card help-section" data-search="Cómo utilizar la ayuda Árbol de búsqueda Captura de pantalla Ampliar" id="help-help-page">
+<div class="card-header">Cómo utilizar esta ayuda</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>La búsqueda y el árbol están a la izquierda y el texto a la derecha.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>Si ingresa "subtítulos", "compartir", "aprobación", etc. en el campo de búsqueda en la parte superior izquierda, solo quedarán los capítulos relacionados.</li>
+<li>Puede utilizar el árbol de la izquierda para navegar por los capítulos por grupo de funciones.</li>
+<li>Cada captura de pantalla se puede ampliar haciendo clic.</li>
+<li>Esta ayuda consta únicamente de imágenes fijas y texto.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="teclado de método abreviado" id="help-shortcut">
+<div class="card-header">atajo</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>`Espacio`: Reproducir / Pausa</li>
+<li>`Ctrl/Cmd + Z`: Undo</li>
+<li>`Ctrl/Cmd + Y`: Redo</li>
+<li>`Ctrl/Cmd + D`: elemento duplicado</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="resolución de problemas de resolución de problemas" id="help-trouble">
+<div class="card-header">solución de problemas</div>
+<div class="card-body">
+<div class="help-note">
+<strong>3 artículos para ver primero</strong><br/>
+                            Primero verifique si ha iniciado sesión, si ha guardado los datos de destino y si tiene privilegios suficientes.
+                        </div>
+<ul class="mb-0">
+<li>Error de inicio de sesión: verifique el nombre de usuario, la contraseña y si está deshabilitado.</li>
+<li>Faltan medios: es posible que no se hayan guardado, se hayan eliminado o que la ruta haya caducado.</li>
+<li>Error de carga: verifique los límites de tamaño de archivo y los permisos de escritura para las "cargas".</li>
+<li>Error en la generación de subtítulos: verifique si el video está seleccionado y la configuración STT está habilitada.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="Términos de uso Política de uso compartido" id="help-terms">
+<div class="card-header">términos de servicio</div>
+<div class="card-body">
+<figure class="help-shot">
+
+<figcaption>La página Términos de uso se puede abrir desde el pie de página.</figcaption>
+</figure>
+<ul class="mb-0">
+<li>Antes de compartir externamente, verifique que la información se pueda compartir y que no haya problemas con el alcance de la autoridad.</li>
+<li>Los medios que contengan derechos de autor o información personal se divulgarán después de determinar las reglas operativas.</li>
+</ul>
+</div>
+</section>
+<section class="card help-section" data-search="integración de puntos finales de API" id="help-api">
+<div class="card-header">Descripción general de la API principal</div>
+<div class="card-body">
+<ul class="mb-0">
+<li>Autenticación: `iniciar sesión`, `registrarse`</li>
+<li>Manual de vídeo: `proyectos`, `medios`, `elementos`, `pasos`, `subtítulos`, `narraciones`, `cuestionarios`, `versiones`, `logs`</li>
+<li>Conocimiento: `conocimiento`, `archivos-de-conocimiento`, `búsqueda-de-conocimiento`</li>
+<li>Operaciones: `planes`, `tareas de trabajo`, `marcadores`, `plantillas`, `usuarios`, `notificaciones`, `aprobación`, `aprendizaje`</li>
+<li>Desarrollo de recursos humanos: `skill-maps`, `skill-progress`, `ojt-plans`, `ojt-tasks`</li>
+</ul>
+</div>
+</section>
+</main>
+</div>
+</div><div aria-hidden="true" class="help-image-modal" id="help-image-modal">
+<button aria-label="cerca" class="help-image-close" id="help-image-close" type="button">
+<i class="fas fa-times"></i>
+</button>
+<div class="help-image-stage">
+<img alt="" id="help-image-preview"/>
+<div class="help-image-caption" id="help-image-caption"></div>
+</div>
+</div><footer class="app-footer">
+<div class="container app-footer-inner">
+<div class="app-footer-sign">
+<span class="app-footer-dot"></span>
+<span>NexSuite</span>
+</div>
+<div class="app-footer-copy">NexSuite Community</div>
+<div class="app-footer-meta">
+<span class="app-footer-version">Version 1.0.0</span>
+<span class="app-footer-links">
+<a class="app-footer-link" href="terms.html" rel="noopener noreferrer" target="_blank">términos de servicio</a>
+</span>
+</div>
+</div>
+</footer>
