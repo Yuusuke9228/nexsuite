@@ -7,7 +7,7 @@ Development branch: [HTTPS staging](deploy/README.md) · [Test evidence and outs
 Self-hosted video work instructions, searchable knowledge and team training records.
 Turn a repeated demonstration into a manual, add a quiz, then review progress by department.
 
-**0.1.0-alpha.1 · Local evaluation only.** Use synthetic data on a trusted workstation.
+**Development branch · Local evaluation only.** Use synthetic data on a trusted workstation.
 Do not expose this build to a network or store private files. [Read the deployment blockers](SECURITY.md).
 
 ![English manual library with three example drafts](docs/manuals.png)
@@ -30,7 +30,7 @@ Create a dedicated **empty** utf8mb4 database called `nexsuite` and a password-p
 ```bash
 git clone https://github.com/Yuusuke9228/nexsuite.git
 cd nexsuite
-git switch --detach v0.1.0-alpha.1
+git rev-parse HEAD  # include this revision in bug reports
 export DB_HOST=127.0.0.1 DB_PORT=3306 DB_NAME=nexsuite DB_USER=nexsuite
 export APP_URL=http://127.0.0.1:18761
 read -rsp 'Database password: ' DB_PASS; echo
@@ -49,7 +49,7 @@ Installation builds [the schema](sql/schema.sql), applies [migrations](sql/migra
 
 ## Development branch
 
-The tagged alpha above predates the large-media migration. On the development branch use 64-bit PHP with fileinfo. Stop active uploads before upgrading: old partial transfers must restart. Run the migration before accepting uploads. Reserve room for the parts, the assembled file, temporary files and editing proxies. See [validation and limitations](docs/validation.md).
+The quick start uses `main`. Only to reproduce the older alpha, run `git switch --detach v0.1.0-alpha.1` immediately after cloning and entering the directory. That tag predates the large-media migration. On the development branch use 64-bit PHP with fileinfo. Stop active uploads before upgrading: old partial transfers must restart. Run the migration before accepting uploads. Reserve room for the parts, the assembled file, temporary files and editing proxies. See [validation and limitations](docs/validation.md).
 
 ## Upgrades and recovery
 
