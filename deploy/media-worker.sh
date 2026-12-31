@@ -22,4 +22,5 @@ ulimit -v 2097152
 exec /usr/bin/timeout -k 5 1800 /usr/bin/bwrap --unshare-all --new-session --die-with-parent \
     --clearenv --setenv PATH /usr/bin --setenv OPENBLAS_NUM_THREADS 1 --cap-drop ALL \
     --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --ro-bind /etc/alternatives /etc/alternatives --ro-bind /etc/ld.so.cache /etc/ld.so.cache \
     --proc /proc --dev /dev --tmpfs /tmp --ro-bind "$source" /input "$@"

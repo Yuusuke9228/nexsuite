@@ -1,5 +1,5 @@
 // Exercise the actual browser uploader against a disposable, seeded local database.
-const { chromium, request } = require('playwright');
+const { chromium } = require('playwright');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
@@ -19,7 +19,7 @@ async function run(file) {
     assert.ok(file);
     const size = fs.statSync(file).size;
     const browser = await chromium.launch({channel: process.env.CHROME_CHANNEL || undefined});
-    const guest = await request.newContext({ignoreHTTPSErrors:tls});
+    const guest = await browser.newContext({ignoreHTTPSErrors:tls});
     try {
         const page = await browser.newPage({ignoreHTTPSErrors:tls});
         const login = await page.request.post(origin + '/api/api.php?type=login', {
@@ -60,7 +60,7 @@ async function run(file) {
             assert.equal(await checksum('.'+media.file_path),await checksum(file));
             console.log('SHA-256 matched');
             const url = origin + media.file_path;
-            assert.equal((await guest.get(url,{headers:{Range:"bytes=0-31"}})).status(),404);
+            assert.equal((await guest.request.get(url,{headers:{Range:"bytes=0-31"}})).status(),404);
             const range = await page.request.get(url,{headers:{Range:'bytes=1048576-1049599'}});
             assert.equal(range.status(),206);
             assert.equal((await range.body()).length,1024);
@@ -82,7 +82,7 @@ async function run(file) {
         }
     } finally {
         await browser.close();
-        await guest.dispose();
+
     }
 }
 assert.ok(process.argv.length > 2);
