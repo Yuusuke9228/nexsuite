@@ -94,7 +94,9 @@ class ViewingLog
     {
         if ($sharedKey) {
             $row = $this->db->fetchRow(
-                "SELECT id FROM project_shares WHERE project_id = ? AND share_key = ? AND expiry_date > NOW()",
+                "SELECT s.id FROM project_shares s JOIN projects p ON p.id=s.project_id
+                 WHERE s.project_id = ? AND s.share_key = ? AND s.expiry_date > NOW()
+                 AND p.status='published' AND (p.approval_required=0 OR p.approval_status='approved')",
                 [intval($projectId), $sharedKey]
             );
             if ($row) {

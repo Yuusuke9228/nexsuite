@@ -2117,35 +2117,38 @@ $runner->test('Media chunk upload assembles split files into a saved media recor
 
     $media = new Media($db);
     $uploadId = 'chunktest_assembly_01';
-    $chunk1 = createUploadedFile('part1.bin', 'video/mp4', 'AAAAA');
-    $chunk2 = createUploadedFile('part2.bin', 'video/mp4', 'BBBBBBB');
+    $bytes = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=');
+    $chunk1 = createUploadedFile('part1.bin', 'image/png', substr($bytes, 0, 40));
+    $chunk2 = createUploadedFile('part2.bin', 'image/png', substr($bytes, 40));
 
     try {
         $media->uploadMediaChunk($chunk1, [
+            'chunk_size' => 40,
             'project_id' => 22,
             'upload_id' => $uploadId,
             'chunk_index' => 0,
             'total_chunks' => 2,
-            'file_name' => 'sample.mp4',
-            'file_type' => 'video/mp4',
-            'file_size' => 12
+            'file_name' => 'sample.png',
+            'file_type' => 'image/png',
+            'file_size' => strlen($bytes)
         ], 7);
         $media->uploadMediaChunk($chunk2, [
+            'chunk_size' => 40,
             'project_id' => 22,
             'upload_id' => $uploadId,
             'chunk_index' => 1,
             'total_chunks' => 2,
-            'file_name' => 'sample.mp4',
-            'file_type' => 'video/mp4',
-            'file_size' => 12
+            'file_name' => 'sample.png',
+            'file_type' => 'image/png',
+            'file_size' => strlen($bytes)
         ], 7);
 
         $result = $media->completeChunkUpload(['upload_id' => $uploadId], 7);
         $localPath = dirname(__DIR__) . '/' . ltrim(strval($result['file_path'] ?? ''), '/');
 
-        assertSameValue('video', $result['file_type'], 'assembled upload should be stored as video');
+        assertSameValue('image', $result['file_type'], 'assembled PNG should be stored as image');
         assertTrueCondition(file_exists($localPath), 'assembled media file should exist on disk');
-        assertSameValue('AAAAABBBBBBB', strval(file_get_contents($localPath)), 'assembled file should contain the chunk sequence');
+        assertSameValue($bytes, file_get_contents($localPath), 'assembled file should contain the chunk sequence');
         assertCountValue(1, findInsertCalls($db, 'media_files'), 'media_files should be inserted once after assembly');
         assertCountValue(1, findInsertCalls($db, 'timeline'), 'timeline should be inserted once after assembly');
         assertTrueCondition(!is_dir(UPLOAD_TMP_DIR . '/' . $uploadId), 'temporary chunk directory should be removed after completion');
@@ -2211,6 +2214,7 @@ $runner->test('Media cancel chunk upload removes temporary chunk files', functio
 
     try {
         $media->uploadMediaChunk($chunk, [
+            'chunk_size' => 5,
             'project_id' => 23,
             'upload_id' => $uploadId,
             'chunk_index' => 0,
@@ -3163,7 +3167,7 @@ $runner->test('Project share link generation creates a public viewer URL', funct
     $db = new FakeDb();
     $db->whenFetchRowContains(
         'SELECT * FROM projects WHERE id = ?',
-        ['id' => 70, 'title' => '共有manual', 'created_by' => 7]
+        ['id' => 70, 'title' => '共有manual', 'created_by' => 7, 'status'=>'published']
     );
     $db->whenFetchRowContains('SELECT id FROM project_shares WHERE project_id = ?', false);
 
@@ -3183,7 +3187,7 @@ $runner->test('Project shared fetch returns project data with media and elements
     );
     $db->whenFetchRow(
         static fn(string $sql, array $params): bool => str_contains($sql, 'FROM projects p') && !str_contains($sql, 'project_shares'),
-        ['id' => 70, 'title' => '共有manual', 'creator_name' => 'admin']
+        ['id' => 70, 'title' => '共有manual', 'creator_name' => 'admin', 'status'=>'published']
     );
     $fixturePath = createFixtureFile('uploads/project_70/share_clip.mp4', 'fake shared media');
     try {
@@ -3222,7 +3226,7 @@ $runner->test('Project shared fetch flags missing media files without returning 
     );
     $db->whenFetchRow(
         static fn(string $sql, array $params): bool => str_contains($sql, 'FROM projects p') && !str_contains($sql, 'project_shares'),
-        ['id' => 71, 'title' => '欠損manual', 'creator_name' => 'admin']
+        ['id' => 71, 'title' => '欠損manual', 'creator_name' => 'admin', 'status'=>'published']
     );
     $db->whenFetchRowContains('SELECT title FROM projects WHERE id = ?', ['title' => '欠損manual']);
     $db->whenFetchAllContains(

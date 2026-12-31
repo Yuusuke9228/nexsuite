@@ -21,16 +21,20 @@ class Media
     public function __construct($db)
     {
         $this->db = $db;
-        $this->ensureSchema();
+        // The baseline and migrations install these columns. Do not run DDL per chunk.
     }
 
-    private function ensureSchema(): void
+    // Fixed lock stripes serialize upload/complete/cancel without unbounded lock files.
+    public function lockTransfer($uploadId)
     {
-        $this->db->query("ALTER TABLE media_files ADD COLUMN IF NOT EXISTS source_duration FLOAT DEFAULT NULL AFTER duration");
-        $this->db->query("ALTER TABLE media_files ADD COLUMN IF NOT EXISTS edited_duration FLOAT DEFAULT NULL AFTER source_duration");
-        $this->db->query("ALTER TABLE media_files ADD COLUMN IF NOT EXISTS edit_plan_json LONGTEXT NULL AFTER edited_duration");
-        $this->db->query("UPDATE media_files SET source_duration = duration WHERE source_duration IS NULL AND duration IS NOT NULL");
-        $this->db->query("UPDATE media_files SET edited_duration = duration WHERE edited_duration IS NULL AND duration IS NOT NULL");
+        $id = $this->sanitizeUploadId($uploadId);
+        $root = $this->getChunkRootDir();
+        $this->ensureDirectory($root);
+        $handle = fopen($root . '/.lock-' . (crc32($id) & 255), 'c');
+        if (!$handle || !flock($handle, LOCK_EX)) {
+            throw new RuntimeException('Upload storage unavailable.');
+        }
+        return $handle;
     }
 
     private function toLocalPath($storedPath)
@@ -694,7 +698,7 @@ class Media
 
     private function removeDirectory(string $dir): void
     {
-        if (!is_dir($dir)) {
+        if (!is_dir($dir) || is_link($dir)) {
             return;
         }
 
@@ -858,6 +862,14 @@ class Media
 
     private function storeUploadedMediaRecord(int $projectId, int $userId, string $originalFileName, string $mediaType, string $localPath, int $fileSize): array
     {
+        $mime = (new finfo(FILEINFO_MIME_TYPE))->file($localPath);
+        $allowed = $mediaType === 'video'
+            ? array_merge(ALLOWED_VIDEO_TYPES, ['application/ogg'])
+            : array_merge(ALLOWED_IMAGE_TYPES, ['image/bmp','image/x-ms-bmp']);
+        if (!in_array($mime, $allowed, true) || $mime === 'image/svg+xml') {
+            @unlink($localPath);
+            throw new RuntimeException('Unsupported media content.');
+        }
         $webPath = $this->toWebPath($localPath);
         $duration = null;
         if ($mediaType === 'video') {
@@ -877,19 +889,23 @@ class Media
             'created_by' => $userId
         ];
 
-        $mediaId = $this->db->insert('media_files', $mediaData);
-        if (!$mediaId) {
+        try {
+            $this->db->beginTransaction();
+            $mediaId = $this->db->insert('media_files', $mediaData);
+            if (!$mediaId || !$this->db->insert('timeline', [
+                'project_id' => $projectId,
+                'media_id' => $mediaId,
+                'start_time' => 0,
+                'end_time' => $duration ?: 10
+            ])) {
+                throw new RuntimeException('Could not register media.');
+            }
+            $this->db->commit();
+        } catch (Throwable $error) {
             @unlink($localPath);
-            throw new Exception('メディア情報の登録に失敗しました。');
+            $this->db->rollback();
+            throw $error;
         }
-
-        $timelineData = [
-            'project_id' => $projectId,
-            'media_id' => $mediaId,
-            'start_time' => 0,
-            'end_time' => $duration ? $duration : 10
-        ];
-        $this->db->insert('timeline', $timelineData);
 
         $result = [
             'id' => $mediaId,
@@ -987,6 +1003,11 @@ class Media
             throw new Exception($this->getUploadErrorMessage(intval($file['error'] ?? UPLOAD_ERR_NO_FILE)));
         }
 
+        if ($chunkSize < 1 || $chunkSize > 8 * 1024 * 1024 || $totalChunks > 16384
+            || $totalChunks !== intdiv($totalSize - 1, $chunkSize) + 1
+            || (int)$file['size'] !== min($chunkSize, $totalSize - $chunkIndex * $chunkSize)) {
+            throw new Exception('Invalid upload chunk length or count.');
+        }
         $mediaType = $this->detectMediaType($fileName, $fileType);
         if ($mediaType === false) {
             throw new Exception('このファイル形式はサポートされていません。');
@@ -1015,6 +1036,8 @@ class Media
                 || intval($existing['project_id'] ?? 0) !== $projectId
                 || intval($existing['user_id'] ?? 0) !== intval($userId)
                 || intval($existing['total_chunks'] ?? 0) !== $totalChunks
+                || intval($existing['chunk_size'] ?? 0) !== $chunkSize
+                || strval($existing['file_type'] ?? '') !== $fileType
                 || strval($existing['file_name'] ?? '') !== $fileName
                 || intval($existing['file_size'] ?? 0) !== $totalSize
             ) {
@@ -1024,7 +1047,11 @@ class Media
             $meta['updated_at'] = time();
         }
 
-        file_put_contents($metaPath, json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        $encoded = json_encode($meta, JSON_THROW_ON_ERROR);
+        if (file_put_contents($metaPath . '.tmp', $encoded, LOCK_EX) !== strlen($encoded)
+            || !rename($metaPath . '.tmp', $metaPath)) {
+            throw new RuntimeException('Cannot persist upload state.');
+        }
 
         $chunkPath = $this->chunkFilePath($dir, $chunkIndex);
         $incomingSize = intval($file['size'] ?? 0);
@@ -1165,7 +1192,10 @@ class Media
                         fclose($input);
                         throw new Exception('チャンクの読み込み中にErrorが発生しました。');
                     }
-                    fwrite($output, $buffer);
+                    if (fwrite($output, $buffer) !== strlen($buffer)) {
+                        fclose($input);
+                        throw new RuntimeException('Incomplete write. Check available storage.');
+                    }
                 }
                 fclose($input);
             }

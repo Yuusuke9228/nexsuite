@@ -1556,11 +1556,11 @@ class KnowledgeAsset
         }
 
         header_remove('Content-Type');
-        header('Content-Type: ' . ($attachment['mime_type'] ?: 'application/octet-stream'));
+        header('Content-Type: application/octet-stream');
         header('Content-Length: ' . strval(filesize($localPath) ?: 0));
         header('X-Content-Type-Options: nosniff');
         header(
-            'Content-Disposition: inline; filename*=UTF-8\'\'' . rawurlencode(strval($attachment['file_name'] ?? basename($localPath)))
+            'Content-Disposition: attachment; filename*=UTF-8\'\'' . rawurlencode(strval($attachment['file_name'] ?? basename($localPath)))
         );
 
         readfile($localPath);

@@ -218,8 +218,15 @@ class Ops
         }
 
         $fileName = $file['name'];
-        $fileExt = pathinfo($fileName, PATHINFO_EXTENSION);
-        $newFileName = uniqid('narration_') . '.' . $fileExt;
+        $projectId = (int)$projectId;
+        $fileExt = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+        $types = ['mp3'=>['audio/mpeg'], 'wav'=>['audio/x-wav','audio/wav'],
+            'm4a'=>['audio/mp4','video/mp4','audio/x-m4a'], 'aac'=>['audio/aac','audio/x-hx-aac-adts'],
+            'webm'=>['audio/webm','video/webm'], 'ogg'=>['audio/ogg','application/ogg']];
+        if (!in_array(mime_content_type($file['tmp_name']), $types[$fileExt] ?? [], true)) {
+            throw new Exception('Unsupported narration format.');
+        }
+        $newFileName = 'narration_' . bin2hex(random_bytes(20)) . '.' . $fileExt;
         $uploadDir = dirname(__DIR__) . '/uploads/project_' . $projectId . '/';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);

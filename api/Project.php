@@ -1894,6 +1894,10 @@ class Project
         if ((int)$project['created_by'] !== (int)$userId && !(new Auth($this->db))->isAdmin($userId)) {
             throw new Exception('Only the owner or an administrator can share this manual.');
         }
+        if (($project['status'] ?? '') !== 'published'
+            || (!empty($project['approval_required']) && ($project['approval_status'] ?? '') !== 'approved')) {
+            throw new Exception('Publish and approve the manual before sharing.');
+        }
 
         try {
             // project_shares テーブルが存在するかconfirmation
@@ -2009,7 +2013,8 @@ class Project
         $sql = "SELECT ps.*, p.id as project_id, p.title 
             FROM project_shares ps
             JOIN projects p ON ps.project_id = p.id 
-            WHERE ps.share_key = ? AND ps.expiry_date > NOW()";
+            WHERE ps.share_key = ? AND ps.expiry_date > NOW()
+              AND p.status = 'published' AND (p.approval_required = 0 OR p.approval_status = 'approved')";
         $share = $this->db->fetchRow($sql, [$shareKey]);
 
         if (!$share) {
@@ -2033,6 +2038,10 @@ class Project
         if (!$project) {
             error_log("getSharedProject: Project not found");
             throw new Exception('The manual could not be found.');
+        }
+        if (($project['status'] ?? '') !== 'published'
+            || (!empty($project['approval_required']) && ($project['approval_status'] ?? '') !== 'approved')) {
+            throw new Exception('This manual is no longer available.');
         }
 
         $project = $this->attachProjectMedia($project);

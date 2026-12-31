@@ -97,8 +97,10 @@ try {
     // Require authentication except for the explicitly public endpoints.
     $auth = new Auth($db);
     $auditTrail = new AuditTrail($db);
-    $enterpriseIdentityBootstrap = new EnterpriseIdentity($db);
-    $approvalBootstrap = new ApprovalFlow($db);
+    if ($resourceType !== 'media' || !in_array($action, ['chunk', 'status'], true)) {
+        $enterpriseIdentityBootstrap = new EnterpriseIdentity($db);
+        $approvalBootstrap = new ApprovalFlow($db);
+    }
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode(['error' => 'Service unavailable']);
@@ -151,6 +153,35 @@ if ((!$skipAuth || $userId !== null) && (!$userId || !$db->fetchRow('SELECT id F
 }
 // Endpoint routing.
 try {
+    $reading = $_SERVER['REQUEST_METHOD'] === 'GET';
+    if (!$reading && $resourceType === 'departments' && !$auth->isAdmin($userId)) {
+        http_response_code(403);
+        echo json_encode(['error'=>'Only administrators can modify departments.']);
+        exit;
+    }
+    if (!$reading && in_array($resourceType, ['plans','worktasks','narrations','media','elements','steps','quizzes','subtitles','stt','ai-procedure','templates','knowledge','knowledge-files'], true)
+        && !$auth->canEdit($userId)) {
+        http_response_code(403);
+        exit;
+    }
+    if (in_array($resourceType, ['worktasks','narrations'], true) || ($resourceType === 'bookmarks' && !$reading)) {
+        $access = new AccessControl($db);
+        $projectId = $resourceId;
+        if ($resourceType === 'worktasks' && !$reading) {
+            $projectId = $_SERVER['REQUEST_METHOD'] === 'POST'
+                ? ($data['project_id'] ?? null)
+                : ($db->fetchRow('SELECT project_id FROM project_tasks WHERE id=?', [$resourceId])['project_id'] ?? null);
+        } elseif ($resourceType === 'narrations' && !$reading) {
+            $projectId = $_POST['project_id'] ?? null;
+        }
+        if (!filter_var($projectId, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]])
+            || !(($reading || $resourceType === 'bookmarks')
+                ? $access->canViewProject($userId, $projectId)
+                : $access->canManageProject($userId, $projectId))) {
+            http_response_code(403);
+            exit;
+        }
+    }
     switch ($resourceType) {
         case 'login':
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -309,6 +340,9 @@ try {
                 }
                 echo json_encode($result);
             } else if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                if (in_array($action, ['chunk','status','complete','cancel'], true)) {
+                    $transferLock = $media->lockTransfer($_POST['upload_id'] ?? '');
+                }
                 if ($action === 'chunk') {
                     if (!isset($_FILES['file'])) {
                         throw new Exception('The chunked upload part could not be found.');
@@ -558,6 +592,12 @@ try {
             break;
 
         case 'plans':
+            if (!$reading && !$auth->isAdmin($userId) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+                if (!$db->fetchRow('SELECT id FROM manual_plans WHERE id=? AND created_by=?', [$resourceId, $userId])) {
+                    http_response_code(403);
+                    exit;
+                }
+            }
             $ops = new Ops($db);
             if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                 echo json_encode($ops->getPlans($_GET));
@@ -590,7 +630,9 @@ try {
         case 'bookmarks':
             $ops = new Ops($db);
             if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-                echo json_encode($ops->getBookmarks($userId));
+                $access = new AccessControl($db);
+                echo json_encode(array_values(array_filter($ops->getBookmarks($userId),
+                    fn($row) => $access->canViewProject($userId, $row['project_id']))));
             } else if ($_SERVER['REQUEST_METHOD'] === 'POST' && $resourceId) {
                 echo json_encode($ops->toggleBookmark($resourceId, $userId));
             } else {
@@ -619,9 +661,15 @@ try {
 
         case 'templates':
             $templateManager = new TemplateManager($db);
+            $access = new AccessControl($db);
+            if (!$reading && (!$resourceId || !$access->canViewProject($userId, $resourceId))) {
+                http_response_code(403);
+                exit;
+            }
 
             if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-                echo json_encode($templateManager->getTemplates());
+                echo json_encode(array_values(array_filter($templateManager->getTemplates(),
+                    fn($row) => $access->canViewProject($userId, $row['id']))));
             } else if ($_SERVER['REQUEST_METHOD'] === 'POST' && $resourceId && $action === 'instantiate') {
                 $departmentId = intval($data['department_id'] ?? 0);
                 $titlePrefix = $data['title_prefix'] ?? '';

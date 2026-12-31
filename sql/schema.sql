@@ -129,7 +129,7 @@ CREATE TABLE IF NOT EXISTS media_files (
     file_name VARCHAR(255) NOT NULL,
     file_path VARCHAR(255) NOT NULL,
     file_type ENUM('video', 'image') NOT NULL,
-    file_size INT NOT NULL,
+    file_size BIGINT UNSIGNED NOT NULL,
     duration FLOAT DEFAULT NULL,
     source_duration FLOAT DEFAULT NULL,
     edited_duration FLOAT DEFAULT NULL,
