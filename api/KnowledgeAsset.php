@@ -2,6 +2,7 @@
 // KnowledgeAsset.php - knowledge asset management
 
 require_once __DIR__ . '/UserDepartmentResolver.php';
+require_once __DIR__ . '/KnowledgeSearch.php';
 
 class KnowledgeAsset
 {
@@ -840,6 +841,13 @@ class KnowledgeAsset
         }
 
         if (!empty($filters['q'])) {
+            $ocr = defined('OCR_CLI_COMMAND') && OCR_CLI_COMMAND !== '';
+            $ocrClause = '';
+            if ($ocr) {
+                new KnowledgeSearch($this->db);
+                $ocrClause = "OR EXISTS (SELECT 1 FROM knowledge_attachment_ocr o
+                    WHERE o.asset_id=a.id AND o.status='completed' AND o.extracted_text LIKE ?)";
+            }
             $conditions[] = "(
                 a.title LIKE ?
                 OR a.summary LIKE ?
@@ -848,8 +856,10 @@ class KnowledgeAsset
                 OR kat.title LIKE ?
                 OR kat.summary LIKE ?
                 OR kat.body_markdown LIKE ?
+                $ocrClause
             )";
             $keyword = '%' . trim($filters['q']) . '%';
+            if ($ocr) $params[] = $keyword;
             $params[] = $keyword;
             $params[] = $keyword;
             $params[] = $keyword;
@@ -1512,6 +1522,15 @@ class KnowledgeAsset
             'uploaded_by' => intval($userId)
         ]);
 
+        if ($attachmentId && defined('OCR_CLI_COMMAND') && OCR_CLI_COMMAND !== ''
+            && in_array($extension, ['png','jpg','jpeg','webp'], true)
+            && in_array(mime_content_type($targetPath), ['image/png','image/jpeg','image/webp'], true)) {
+            try {
+                (new KnowledgeSearch($this->db))->extractAndStoreAttachmentText($attachmentId);
+            } catch (Throwable $error) {
+                error_log('OCR failed for attachment ' . (int)$attachmentId);
+            }
+        }
         $attachment = $this->db->fetchRow("SELECT * FROM knowledge_asset_attachments WHERE id = ?", [$attachmentId]);
         return $attachment ? $this->hydrateAttachmentForResponse($attachment) : null;
     }

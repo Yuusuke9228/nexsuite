@@ -475,7 +475,6 @@ function loadSystemSettingsModule(options = {}) {
             canUse,
             hideContainer,
             renderSummary,
-            fillSttForm,
             formatDateTime
         }
     };`

@@ -3,7 +3,8 @@ const { chromium, request } = require('playwright');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
-const origin = 'http://127.0.0.1:18763';
+const tls = process.env.NX_TLS === 'yes';
+const origin = tls ? 'https://127.0.0.1:18764' : 'http://127.0.0.1:18763';
 const file = process.argv[2];
 
 // Hash incrementally so testing multi-GiB files does not exhaust memory.
@@ -17,9 +18,9 @@ async function checksum(path) {
 async function run() {
     const size = fs.statSync(file).size;
     const browser = await chromium.launch({channel: process.env.CHROME_CHANNEL || undefined});
-    const guest = await request.newContext();
+    const guest = await request.newContext({ignoreHTTPSErrors:tls});
     try {
-        const page = await browser.newPage();
+        const page = await browser.newPage({ignoreHTTPSErrors:tls});
         const login = await page.request.post(origin + '/api/api.php?type=login', {
             data:{username:'admin',password:process.env.DEMO_PASSWORD}
         });
@@ -41,9 +42,11 @@ async function run() {
                 return API.uploadChunkedFile('media',document.querySelector('input').files[0],{project_id:1});
             }, token);
             if (!pass) {
+                uploading.catch(() => {});
                 await Promise.race([uploading, page.waitForFunction(() => Object.keys(localStorage).some(k =>
                     k.startsWith('video-manual-upload') && JSON.parse(localStorage[k]).received_count >= 3))]);
                 await page.reload();
+                await assert.rejects(uploading);
                 console.log('Interrupted after',chunks,'chunks');
                 continue;
             }

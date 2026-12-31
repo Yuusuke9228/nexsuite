@@ -1,5 +1,7 @@
 # NexSuite 日本語ガイド
 
+開発ブランチ：[HTTPS検証手順](deploy/README.md) / [試験結果と未検証範囲](docs/validation.md)
+
 [English](README.md) / [セキュリティ](SECURITY.md) / [変更履歴](CHANGELOG.md)
 
 作業動画と手順書、ナレッジ、理解度クイズ、スキルマップ、OJT計画を管理するセルフホスト型アプリです。

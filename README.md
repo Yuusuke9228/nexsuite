@@ -1,5 +1,7 @@
 # NexSuite
 
+Development branch: [HTTPS staging](deploy/README.md) · [Test evidence and outstanding risks](docs/validation.md)
+
 [日本語](README.ja.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
 Self-hosted video work instructions, searchable knowledge and team training records.

@@ -12,8 +12,6 @@ class SkillMap
     {
         $this->db = $db;
         $this->ensureSchema();
-        $this->ensureHelpSampleMap();
-        $this->ensureHelpSampleOjtPlan();
     }
 
     private function ensureSchema()

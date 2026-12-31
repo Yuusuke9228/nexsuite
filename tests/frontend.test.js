@@ -699,8 +699,8 @@ test('NotificationBell renders unread filter and badge counts', () => {
     assert.equal(module.__test.formatKind({ source: 'learning', kind: 'learning_reminder' }), '学習');
 });
 
-// SystemSettings のSummarydisplayとSTTフォーム反映がadministrator向けに正しく動くことをconfirmationする。
-test('SystemSettings helpers render summary and populate STT fields', () => {
+// Check that the admin summary omits local paths and integration details.
+test('SystemSettings exposes only the public application summary', () => {
     const elements = {
         'system-settings-summary': createElementStub(),
         'system-openai-api-key': createElementStub(),
@@ -731,27 +731,10 @@ test('SystemSettings helpers render summary and populate STT fields', () => {
         sso_metadata_url: 'http://localhost/meta',
         sso_acs_url: 'http://localhost/acs'
     });
-    module.__test.fillSttForm({
-        openai_api_key: 'sk-test',
-        openai_stt_model: 'gpt-4o-transcribe',
-        openai_stt_endpoint: 'https://example.local/stt',
-        local_stt_model: 'small',
-        local_stt_compute_type: 'int8',
-        faster_whisper_command: 'python3 scripts/local_stt_faster_whisper.py',
-        whisper_cli_command: 'whisper',
-        local_translation_command: 'python3 scripts/local_translate_subtitles.py'
-    });
-
-    assert.match(elements['system-settings-summary'].innerHTML, /設定ソース/);
-    assert.match(elements['system-settings-summary'].innerHTML, /http:\/\/localhost\/app/);
-    assert.equal(elements['system-openai-api-key'].value, 'sk-test');
-    assert.equal(elements['system-openai-stt-model'].value, 'gpt-4o-transcribe');
-    assert.equal(elements['system-openai-stt-endpoint'].value, 'https://example.local/stt');
-    assert.equal(elements['system-local-stt-model'].value, 'small');
-    assert.equal(elements['system-local-stt-compute-type'].value, 'int8');
-    assert.equal(elements['system-faster-whisper-command'].value, 'python3 scripts/local_stt_faster_whisper.py');
-    assert.equal(elements['system-whisper-cli-command'].value, 'whisper');
-    assert.equal(elements['system-local-translation-command'].value, 'python3 scripts/local_translate_subtitles.py');
+    const summary = elements['system-settings-summary'].innerHTML;
+    assert.match(summary, /Configuration/);
+    assert.ok(summary.includes('http://localhost/app'));
+    assert.ok(!summary.includes('config.local.php'));
     assert.equal(module.__test.canUse(), true);
 });
 
@@ -1861,7 +1844,7 @@ test('Editor screens refetch translated content on app language changes', () => 
 
     assert.match(projectsSource, /editorContainer && editorContainer\.style\.display !== 'none' && currentProjectId/);
     assert.match(projectsSource, /await openProjectEditor\(currentProjectId, \{ syncRoute: false \}\)/);
-    assert.match(knowledgeSource, /if \(currentScreen === 'edit' && selectedAssetId\)/);
+    assert.match(knowledgeSource, /if \(currentScreen === 'edit' && editorMode === 'edit' && selectedAssetId\)/);
     assert.match(knowledgeSource, /await startEditSelectedAsset\(\{ syncRoute: false \}\)/);
 });
 

@@ -6,6 +6,7 @@ require_once 'I18n.php';
 require_once 'Database.php';
 require_once 'MigrationManager.php';
 require_once 'Auth.php';
+require_once 'SessionStore.php';
 require_once 'AccessControl.php';
 require_once 'Project.php';
 require_once 'Media.php';
@@ -93,6 +94,7 @@ header('Content-Language: ' . $resolvedLocale);
 try {
     // Resolve the database connection.
     $db = Database::getInstance();
+    $sessions = new SessionStore($db->pdo());
 
     // Require authentication except for the explicitly public endpoints.
     $auth = new Auth($db);
@@ -126,7 +128,7 @@ $skipAuth = in_array($resourceType, ['login'], true)
 
 if (!$skipAuth) {
     $token = getBearerToken();
-    if (!$token || !$auth->validateToken($token)) {
+    if (!$token || !$auth->validateToken($token) || !$sessions->active($token)) {
         http_response_code(401);
         echo json_encode(
             ['error' => $translator->translate('Authentication is required.')],
@@ -141,7 +143,7 @@ if (!$skipAuth) {
     $userId = null;
     if ($isPublicLogIngest) {
         $token = getBearerToken();
-        if ($token && $auth->validateToken($token)) {
+        if ($token && $auth->validateToken($token) && $sessions->active($token)) {
             $userId = $auth->getUserIdFromToken($token);
         }
     }
@@ -183,6 +185,14 @@ try {
         }
     }
     switch ($resourceType) {
+        case 'logout':
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                http_response_code(405);
+                exit;
+            }
+            $sessions->logout($token);
+            echo '{"success":true}';
+            break;
         case 'login':
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $username = $data['username'] ?? '';
@@ -192,10 +202,15 @@ try {
                     throw new Exception('Enter the username and password.');
                 }
 
-                $result = $auth->login($username, $password);
-                if (PHP_SAPI === 'cli-server') {
-                    setcookie('nx_preview', $result['token'], ['path'=>'/uploads/', 'httponly'=>true, 'samesite'=>'Strict']);
+                if (!is_string($username) || !is_string($password)) throw new Exception('Invalid login.');
+                if (!$sessions->allowLogin($username)) {
+                    http_response_code(429);
+                    header('Retry-After: 300');
+                    echo '{"error":"Please wait before trying again."}';
+                    exit;
                 }
+                $result = $auth->login($username, $password);
+                $sessions->register($result['token'], (int)$result['user']['id']);
 
                 try {
                     $learning = new LearningManager($db);
@@ -822,10 +837,8 @@ try {
                     'stt' => $systemSettings->getSpeechToTextSettings()
                 ]);
             } else if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
-                echo json_encode([
-                    'message' => 'The system settings were saved.',
-                    'stt' => $systemSettings->updateSpeechToTextSettings($data ?: [], $userId)
-                ]);
+                http_response_code(405);
+                echo json_encode(['error'=>'Configure integrations on the server.']);
             } else {
                 throw new Exception('The request is invalid.');
             }

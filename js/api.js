@@ -534,6 +534,11 @@ const API = (function () {
      * 認証トークンをClear
      */
     function clearToken() {
+        if (token && typeof fetch === 'function') {
+            fetch(buildEndpointUrl('logout'), {
+                method: 'POST', keepalive: true, headers: {Authorization: 'Bearer ' + token}
+            }).catch(() => {});
+        }
         token = null;
     }
 

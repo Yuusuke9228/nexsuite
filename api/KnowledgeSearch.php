@@ -34,8 +34,8 @@ class KnowledgeSearch
 
         $this->db->query("CREATE INDEX IF NOT EXISTS idx_knowledge_ocr_asset ON knowledge_attachment_ocr(asset_id)");
         $this->db->query("CREATE INDEX IF NOT EXISTS idx_knowledge_ocr_status ON knowledge_attachment_ocr(status)");
-        $this->db->query("ALTER TABLE knowledge_assets ADD FULLTEXT INDEX ft_knowledge_assets_text (title, summary, body_markdown, tags)");
-        $this->db->query("ALTER TABLE knowledge_attachment_ocr ADD FULLTEXT INDEX ft_knowledge_attachment_ocr_text (extracted_text)");
+        $this->db->query("ALTER TABLE knowledge_assets ADD FULLTEXT INDEX IF NOT EXISTS ft_knowledge_assets_text (title, summary, body_markdown, tags)");
+        $this->db->query("ALTER TABLE knowledge_attachment_ocr ADD FULLTEXT INDEX IF NOT EXISTS ft_knowledge_attachment_ocr_text (extracted_text)");
     }
 
     public function searchAssetIds($query, $limit = 500)
