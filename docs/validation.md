@@ -1,6 +1,16 @@
 # Release validation: development branch
 
-**Not a production release.** These results cover the preview router on loopback, not a reverse proxy or production server.
+**Not a production release.** The development branch also has a [loopback HTTPS staging profile](../deploy/README.md). Do not apply these results to the alpha tag.
+
+## HTTPS staging results
+
+Caddy to PHP-FPM, private MariaDB, synthetic data. Run the tests below separately on an isolated seeded installation with DISPOSABLE_DB=yes, NX_TLS=yes, NODE_EXTRA_CA_CERTS pointing to the test CA and DEMO_PASSWORD injected privately.
+
+- node tests/acceptance.js: 77 HTTP checks, including department CSV import, approval, blocking pending shares, learning assignment and logout revocation.
+- node tests/screens.js chromium and node tests/screens.js webkit: navigation, dashboard separation, opening the manual editor and typing Japanese and ASCII into a new knowledge draft. WebKit used a narrow viewport, not physical hardware.
+- CHROME_CHANNEL=chrome node tests/media-browser.js /path/to/test.mp4: 2,399,786,960 bytes, 1,200 seconds, interrupted after three chunks, resumed with 287 total acknowledged requests, SHA-256 matched, anonymous 404, authenticated 206 and Chrome decoded at 1190.0201 seconds.
+- node tests/integrations.js /path/to/speech.mp4: local faster-whisper recognized “Inspect the package. Check the label. Record the result.” Tesseract indexed a synthetic PNG found by a word absent from its parent article. Requires server-configured local tools, English language data and Chrome. Also checked four nonpublic file paths.
+- Restored a disposable dump into a second schema (61 tables in each), checked subtitle and OCR records, and compared extracted uploads recursively. Not a full disaster recovery exercise.
 
 ## Tests and reproduction
 
@@ -27,7 +37,7 @@ Reviewed application authorization for media, plans, work tasks, narrations, boo
 
 ## Open release gates
 
-- Production web server routing, TLS, browser token lifecycle, rate limits, per-user storage quotas, rich-text review, worker isolation and backup restore rehearsal.
+- Independent security review, external asset and browser token protection, per-user storage quotas, rich-text review, worker isolation, production load testing and full recovery exercise.
 - Full editor and mobile browser workflows; simultaneous transfers, failure recovery under disk exhaustion, proxy limits, codec matrix and actual long-distance connections.
-- Anonymous playback of shared media, optional speech/OCR/AI services, full translation review and end-to-end coverage of approval, CSV, OJT and learning workflows. A list endpoint check is not a complete workflow test.
+- Anonymous playback of shared media, additional speech/OCR providers and AI procedures, full translation review and end-to-end coverage of approval, CSV, OJT and learning workflows. A list endpoint check is not a complete workflow test.
 - Disabled endpoints documented in README are not supported.

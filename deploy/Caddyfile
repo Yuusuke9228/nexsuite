@@ -3,7 +3,7 @@
     auto_https disable_redirects
 }
 {$NX_SITE} {
-    bind {$NX_BIND:0.0.0.0}
+    bind {$NX_BIND:127.0.0.1}
     tls {$NX_CERT} {$NX_KEY}
     request_body {
         max_size 16MB

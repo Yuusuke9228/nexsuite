@@ -1844,7 +1844,7 @@ test('Editor screens refetch translated content on app language changes', () => 
 
     assert.match(projectsSource, /editorContainer && editorContainer\.style\.display !== 'none' && currentProjectId/);
     assert.match(projectsSource, /await openProjectEditor\(currentProjectId, \{ syncRoute: false \}\)/);
-    assert.match(knowledgeSource, /if \(currentScreen === 'edit' && selectedAssetId\)/);
+    assert.match(knowledgeSource, /if \(currentScreen === 'edit' && editorMode === 'edit' && selectedAssetId\)/);
     assert.match(knowledgeSource, /await startEditSelectedAsset\(\{ syncRoute: false \}\)/);
 });
 
