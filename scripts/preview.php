@@ -37,6 +37,17 @@ if (str_starts_with($path, '/uploads/')) {
                 }
             }
         }
+        if (!$allowed && preg_match('~^/uploads/project_([1-9][0-9]*)/[a-zA-Z0-9_.-]+$~D', $path, $match)) {
+            $key = $_COOKIE['nx_share_'.$match[1]] ?? '';
+            if (is_string($key) && $key !== '') {
+                $allowed = (bool)$db->fetchRow("SELECT 1 FROM project_shares s
+                    JOIN projects p ON p.id=s.project_id
+                    JOIN media_files m ON m.project_id=p.id
+                    WHERE p.id=? AND BINARY s.share_key=? AND s.expiry_date>NOW()
+                    AND p.status='published' AND (p.approval_required=0 OR p.approval_status='approved')
+                    AND BINARY m.file_path=? LIMIT 1", [$match[1],$key,$path]);
+            }
+        }
     } catch (Throwable $error) {
         $allowed = false;
     }

@@ -1,6 +1,8 @@
 <?php
 // Media.php - メディアファイル管理クラス
 
+final class MediaStorageFull extends RuntimeException {}
+
 class Media
 {
     private $db;
@@ -151,21 +153,26 @@ class Media
             return;
         }
 
-        @touch($lockPath);
+        $lock = @fopen($lockPath, 'x');
+        if (!$lock) return;
+        fclose($lock);
         $tmpPath = $proxyLocalPath . '.tmp.mp4';
         $scaleFilter = 'scale=' . self::EDITOR_PROXY_MAX_WIDTH . ':-2:force_original_aspect_ratio=decrease';
-        $command = sprintf(
-            'nohup sh -c %s >/dev/null 2>&1 &',
-            escapeshellarg(
-                escapeshellarg($ffmpeg)
-                . ' -y -i ' . escapeshellarg($sourceLocalPath)
+        $encode = defined('MEDIA_SANDBOX') && MEDIA_SANDBOX
+            ? '/bin/sh ' . escapeshellarg(__DIR__.'/../deploy/media-worker.sh') . ' proxy '
+                . escapeshellarg($sourceLocalPath) . ' ' . escapeshellarg($tmpPath)
+            : escapeshellarg($ffmpeg)
+                . ' -nostdin -protocol_whitelist file -threads 2 -y -i ' . escapeshellarg($sourceLocalPath)
                 . ' -map 0:v:0 -map 0:a?'
                 . ' -vf ' . escapeshellarg($scaleFilter)
                 . ' -pix_fmt yuv420p -movflags +faststart'
-                . ' -c:v libx264 -preset veryfast -crf ' . intval(self::EDITOR_PROXY_VIDEO_CRF)
+                . ' -c:v libx264 -threads 2 -preset veryfast -crf ' . intval(self::EDITOR_PROXY_VIDEO_CRF)
                 . ' -c:a aac -b:a ' . self::EDITOR_PROXY_AUDIO_BITRATE
-                . ' ' . escapeshellarg($tmpPath)
-                . ' && mv ' . escapeshellarg($tmpPath) . ' ' . escapeshellarg($proxyLocalPath)
+                . ' ' . escapeshellarg($tmpPath);
+        $command = sprintf(
+            'nohup sh -c %s </dev/null >/dev/null 2>&1 &',
+            escapeshellarg($encode
+                . ' && test -s ' . escapeshellarg($tmpPath) . ' && mv ' . escapeshellarg($tmpPath) . ' ' . escapeshellarg($proxyLocalPath)
                 . ' ; rm -f ' . escapeshellarg($tmpPath) . ' ' . escapeshellarg($lockPath)
             )
         );
@@ -1065,6 +1072,7 @@ class Media
             ];
         }
 
+        $this->requireSpace($dir, $incomingSize);
         $tmpChunkPath = $chunkPath . '.tmp';
         @unlink($tmpChunkPath);
         if (!$this->moveIncomingFile(strval($file['tmp_name']), $tmpChunkPath)) {
@@ -1129,6 +1137,16 @@ class Media
         ];
     }
 
+    // Keep acknowledged parts intact when an assembly would consume the reserve.
+    private function requireSpace(string $dir, int $bytes): void
+    {
+        $available = @disk_free_space($dir);
+        $reserve = defined('MEDIA_RESERVE_BYTES') ? max(0, (int)MEDIA_RESERVE_BYTES) : 268435456;
+        if ($available !== false && $available - $bytes < $reserve) {
+            throw new MediaStorageFull('Insufficient storage. Free space and retry this file.');
+        }
+    }
+
     public function completeChunkUpload(array $payload, $userId): array
     {
         $this->prepareUploadRuntime();
@@ -1169,6 +1187,7 @@ class Media
         $storedFileName = $this->generateStoredFileName($fileName);
         $targetPath = $uploadDir . $storedFileName;
 
+        $this->requireSpace($uploadDir, $fileSize);
         $output = @fopen($targetPath, 'wb');
         if (!$output) {
             throw new Exception('結合先ファイルを作成できませんでした。');
@@ -1194,7 +1213,7 @@ class Media
                     }
                     if (fwrite($output, $buffer) !== strlen($buffer)) {
                         fclose($input);
-                        throw new RuntimeException('Incomplete write. Check available storage.');
+                        throw new MediaStorageFull('Incomplete write. Check available storage.');
                     }
                 }
                 fclose($input);
@@ -1348,7 +1367,11 @@ class Media
         // FFmpeg等が利用可能な場合はそれを利用してより正確に取得可能
         try {
             if (function_exists('exec')) {
-                $command = "ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 " . escapeshellarg($filePath);
+                $command = "ffprobe -protocol_whitelist file -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 " . escapeshellarg($filePath);
+                if (defined('MEDIA_SANDBOX') && MEDIA_SANDBOX) {
+                    $command = '/bin/sh ' . escapeshellarg(__DIR__.'/../deploy/media-worker.sh')
+                        . ' probe ' . escapeshellarg($filePath);
+                }
                 $output = [];
                 exec($command, $output, $returnCode);
 

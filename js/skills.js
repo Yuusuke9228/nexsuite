@@ -2,6 +2,7 @@
  * Training（スキルマップ / acquisition analysis / OJT計画）モジュール
  */
 const Skills = (function () {
+    const feedback = (key, fallback) => window.AppI18n?.t?.('skills.feedback.' + key, {}, fallback) || fallback;
     let departments = [];
     let maps = [];
     let currentDepartmentId = null;
@@ -173,7 +174,7 @@ const Skills = (function () {
             await loadOjtPlans();
             translateSkillsTree();
         } catch (error) {
-            alert('Trainingデータの読み込みに失敗しました: ' + (error.message || error));
+            alert((feedback('load', 'Could not load data')) + ': ' + (error.message || error));
         }
     }
 
@@ -297,7 +298,7 @@ const Skills = (function () {
             await loadOjtPlans();
             translateSkillsTree();
         } catch (error) {
-            alert('スキルマップ詳細の読み込みに失敗しました: ' + (error.message || error));
+            alert((feedback('load', 'Could not load data')) + ': ' + (error.message || error));
         }
     }
 
@@ -467,7 +468,7 @@ const Skills = (function () {
         const mapId = Number(currentMap?.id || 0) || 0;
         const categoryId = Number(category?.id || 0) || 0;
         if (mapId <= 0 || categoryId <= 0) {
-            alert('Related materialsはSave済みのlarge項目から開いてください。');
+            alert(feedback('materials', 'Save the category first.'));
             return;
         }
 
@@ -562,7 +563,7 @@ const Skills = (function () {
             }
             await loadMaps();
         } catch (error) {
-            alert('スキルマップのSaveに失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         }
     }
 
@@ -573,7 +574,7 @@ const Skills = (function () {
 
         const categories = collectCategories();
         if (!categories.length) {
-            alert('カテゴリを1subject以上設定してください。');
+            alert(feedback('category', 'Add at least one category.'));
             return;
         }
 
@@ -584,13 +585,13 @@ const Skills = (function () {
             }
             await selectMap(currentMap.id);
         } catch (error) {
-            alert('Skill itemのSaveに失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         }
     }
 
     async function createMap() {
         if (!canWrite()) {
-            alert('スキルマップ作成はadministrator/editorのみ実行できます。');
+            alert(feedback('write', 'Only administrators and editors can make changes.'));
             return;
         }
 
@@ -603,7 +604,7 @@ const Skills = (function () {
         }
         const normalizedMonth = normalizeMonth(month);
         if (!normalizedMonth) {
-            alert('年月は YYYY-MM 形式で入力してください。');
+            alert(feedback('month', 'Use YYYY-MM.'));
             return;
         }
 
@@ -630,7 +631,7 @@ const Skills = (function () {
             }
             await loadMaps();
         } catch (error) {
-            alert('スキルマップ作成に失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         }
     }
 
@@ -650,7 +651,7 @@ const Skills = (function () {
             currentMap = null;
             await loadMaps();
         } catch (error) {
-            alert('スキルマップDeleteに失敗しました: ' + (error.message || error));
+            alert((feedback('remove', 'Could not delete the item')) + ': ' + (error.message || error));
         }
     }
 
@@ -671,7 +672,7 @@ const Skills = (function () {
             }
             await selectMap(currentMap.id);
         } catch (error) {
-            alert('履歴Saveに失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         }
     }
 
@@ -690,7 +691,7 @@ const Skills = (function () {
             });
             showToast(`転送完了: 追加 ${Number(res?.created_count || 0)} / 既存 ${Number(res?.skipped_count || 0)}`);
         } catch (error) {
-            alert('Task type転送に失敗しました: ' + (error.message || error));
+            alert((feedback('export', 'Export failed')) + ': ' + (error.message || error));
         }
     }
 
@@ -1296,7 +1297,7 @@ const Skills = (function () {
 
     async function saveBulkProgress() {
         if (!canWrite()) {
-            alert('Batch inputはadministrator/editorのみupdateできます。');
+            alert(feedback('write', 'Only administrators and editors can make changes.'));
             return;
         }
 
@@ -1340,7 +1341,7 @@ const Skills = (function () {
                 await loadUserSkillProfile(selectedAnalysisUserId);
             }
         } catch (error) {
-            alert('Batch inputのSaveに失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         } finally {
             saveButtons.forEach((button) => {
                 button.innerHTML = originalLabels.get(button.id) || button.innerHTML;
@@ -1538,7 +1539,7 @@ const Skills = (function () {
         const userId = Number(progressTargetUserId || 0);
         const itemId = Number(document.getElementById('skill-progress-item-select')?.value || 0);
         if (!userId || !itemId) {
-            alert('ユーザーとSkill itemを選択してください。');
+            alert(feedback('member', 'Select a user and a skill.'));
             return;
         }
 
@@ -1559,7 +1560,7 @@ const Skills = (function () {
             await loadProgress();
             await loadUserSkillProfile(userId);
         } catch (error) {
-            alert('習得状況のSaveに失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         }
     }
 
@@ -1741,7 +1742,7 @@ const Skills = (function () {
                             await loadOjtTasks(currentPlanId);
                             await loadOjtPlans();
                         } catch (error) {
-                            alert('OJTタスクDeleteに失敗しました: ' + (error.message || error));
+                            alert((feedback('remove', 'Could not delete the item')) + ': ' + (error.message || error));
                         }
                     });
                 });
@@ -1836,7 +1837,7 @@ const Skills = (function () {
     async function saveOjtPlan(event) {
         event.preventDefault();
         if (!canWrite()) {
-            alert('OJT計画はadministrator/editorのみEditできます。');
+            alert(feedback('write', 'Only administrators and editors can make changes.'));
             return;
         }
 
@@ -1852,7 +1853,7 @@ const Skills = (function () {
         };
 
         if (!payload.title) {
-            alert('計画Enter a title.');
+            alert(feedback('title', 'Enter a title.'));
             return;
         }
 
@@ -1864,18 +1865,18 @@ const Skills = (function () {
             document.getElementById('ojt-plan-form')?.reset();
             await loadOjtPlans();
         } catch (error) {
-            alert('OJT計画のSaveに失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         }
     }
 
     async function saveOjtTask(event) {
         event.preventDefault();
         if (!canWrite()) {
-            alert('OJTタスクはadministrator/editorのみEditできます。');
+            alert(feedback('write', 'Only administrators and editors can make changes.'));
             return;
         }
         if (!currentPlanId) {
-            alert('先にOJT計画を選択してください。');
+            alert(feedback('plan', 'Select an OJT plan first.'));
             return;
         }
 
@@ -1892,7 +1893,7 @@ const Skills = (function () {
         };
 
         if (!payload.title) {
-            alert('タスク名を入力してください。');
+            alert(feedback('title', 'Enter a title.'));
             return;
         }
 
@@ -1905,7 +1906,7 @@ const Skills = (function () {
             await loadOjtTasks(currentPlanId);
             await loadOjtPlans();
         } catch (error) {
-            alert('OJTタスクのSaveに失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         }
     }
 
@@ -1915,13 +1916,13 @@ const Skills = (function () {
             await loadOjtTasks(currentPlanId);
             await loadOjtPlans();
         } catch (error) {
-            alert('OJTタスクupdateに失敗しました: ' + (error.message || error));
+            alert((feedback('save', 'Could not save changes')) + ': ' + (error.message || error));
         }
     }
 
     async function exportSkillMapExcel() {
         if (!currentMap || !currentMap.id) {
-            alert('先にスキルマップを選択してください。');
+            alert(feedback('map', 'Select a skill map first.'));
             return;
         }
 
@@ -1996,7 +1997,7 @@ const Skills = (function () {
 
     async function exportSkillAnalyticsExcel() {
         if (!currentMap || !currentMap.id) {
-            alert('先にスキルマップを選択してください。');
+            alert(feedback('map', 'Select a skill map first.'));
             return;
         }
 
@@ -2022,7 +2023,7 @@ const Skills = (function () {
 
     async function exportOjtPlanExcel() {
         if (!currentPlanId) {
-            alert('先にOJT計画を選択してください。');
+            alert(feedback('plan', 'Select an OJT plan first.'));
             return;
         }
 
@@ -2048,7 +2049,7 @@ const Skills = (function () {
         }
         const month = normalizeMonth(input);
         if (!month) {
-            alert('年月は YYYY-MM 形式で入力してください。');
+            alert(feedback('month', 'Use YYYY-MM.'));
             return null;
         }
         return month;
@@ -2475,20 +2476,20 @@ const Skills = (function () {
 
     async function exportSkillCsvTemplate() {
         if (!canManageCsvImports()) {
-            alert('CSV入出力はadministratorのみ実行できます。');
+            alert(feedback('admin', 'Only administrators can import or export CSV files.'));
             return;
         }
 
         try {
             await CsvTools.downloadTemplate('skill-maps');
         } catch (error) {
-            alert('スキルマップCSV templateの出力に失敗しました: ' + (error.message || error));
+            alert((feedback('export', 'Export failed')) + ': ' + (error.message || error));
         }
     }
 
     async function importSkillCsv(file) {
         if (!canManageCsvImports()) {
-            alert('CSV入出力はadministratorのみ実行できます。');
+            alert(feedback('admin', 'Only administrators can import or export CSV files.'));
             return;
         }
 
@@ -2497,7 +2498,7 @@ const Skills = (function () {
             alert(CsvTools.buildImportSummary(result));
             await loadBootstrap();
         } catch (error) {
-            alert('スキルマップCSVの取込に失敗しました: ' + (error.message || error));
+            alert((feedback('import', 'Import failed')) + ': ' + (error.message || error));
         }
     }
 
@@ -2526,7 +2527,7 @@ const Skills = (function () {
                 } catch (error) {
                     const restored = await restorePreferredSkillDepartmentAfterError(error);
                     if (!restored) {
-                        alert('組織切替に失敗しました: ' + (error.message || error));
+                        alert((feedback('load', 'Could not load data')) + ': ' + (error.message || error));
                     }
                 }
             });
@@ -2632,7 +2633,7 @@ const Skills = (function () {
                 try {
                     await exportSkillMapExcel();
                 } catch (error) {
-                    alert('スキルマップのExcel出力に失敗しました: ' + (error.message || error));
+                    alert((feedback('export', 'Export failed')) + ': ' + (error.message || error));
                 }
             });
         }
@@ -2643,7 +2644,7 @@ const Skills = (function () {
                 try {
                     await exportSkillAnalyticsExcel();
                 } catch (error) {
-                    alert('ユーザー分析のExcel出力に失敗しました: ' + (error.message || error));
+                    alert((feedback('export', 'Export failed')) + ': ' + (error.message || error));
                 }
             });
         }
@@ -2725,7 +2726,7 @@ const Skills = (function () {
                 try {
                     await exportOjtPlanExcel();
                 } catch (error) {
-                    alert('OJT計画のExcel出力に失敗しました: ' + (error.message || error));
+                    alert((feedback('export', 'Export failed')) + ': ' + (error.message || error));
                 }
             });
         }
