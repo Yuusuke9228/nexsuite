@@ -98,10 +98,8 @@ try {
 
     // Require authentication except for the explicitly public endpoints.
     $auth = new Auth($db);
-    $auditTrail = new AuditTrail($db);
-    if ($resourceType !== 'media' || !in_array($action, ['chunk', 'status'], true)) {
-        $enterpriseIdentityBootstrap = new EnterpriseIdentity($db);
-        $approvalBootstrap = new ApprovalFlow($db);
+    if ($resourceType === 'audit' || in_array($_SERVER['REQUEST_METHOD'], ['POST','PUT','PATCH','DELETE'], true)) {
+        $auditTrail = new AuditTrail($db);
     }
 } catch (Exception $e) {
     http_response_code(500);

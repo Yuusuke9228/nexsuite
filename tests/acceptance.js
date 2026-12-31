@@ -26,7 +26,7 @@ async function run() {
     await api(null,'projects',undefined,401);
     for (const name of ['departments','users','projects','knowledge','notifications','templates',
         'bookmarks','plans','learning','skill-maps&department_id=1','ojt-plans&department_id=1',
-        'reports&id=dashboard&action=overview','system-settings','approval-settings','approval-routes']) {
+        'reports&id=dashboard&action=overview','system-settings','audit','approval-settings','approval-routes']) {
         await api(admin,name);
     }
     for (const role of ['viewer','editor']) {
