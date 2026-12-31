@@ -96,9 +96,6 @@ const Auth = (function () {
      * Logout処理
      */
     function logout() {
-        if (window.location?.hostname === '127.0.0.1') {
-            fetch('/preview-logout', {method:'POST', keepalive:true}).catch(() => {});
-        }
         if (typeof window.setFullscreenEditorMode === 'function') {
             window.setFullscreenEditorMode(false);
         }

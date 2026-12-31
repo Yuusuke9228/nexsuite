@@ -9,6 +9,7 @@
     let currentUser = null;
     let currentScreen = 'browser';
     let currentAsset = null;
+    let readyForNewAsset = false;
     let selectedAssetId = null;
     let editorAssetId = null;
     let editorMode = 'new';
@@ -202,6 +203,7 @@
         if (!initAuth()) {
             return;
         }
+        const newAction = document.getElementById('knowledge-new-asset');
         bindEvents();
         refreshKnowledgeTooltips(document);
         applyEditability();
@@ -209,6 +211,8 @@
         await loadReferenceData();
         await loadAssets();
         await applyRouteFromLocation({ syncRoute: false });
+        readyForNewAsset = true;
+        if (newAction) newAction.disabled = !canWrite();
         window.addEventListener('popstate', () => {
             applyRouteFromLocation({ syncRoute: false }).catch((error) => {
                 console.warn('Knowledge screen history restoration failed', error);
@@ -424,7 +428,7 @@
                 return;
             }
 
-            if (currentScreen === 'edit' && selectedAssetId) {
+            if (currentScreen === 'edit' && editorMode === 'edit' && selectedAssetId) {
                 await openAsset(selectedAssetId, { syncRoute: false });
                 await startEditSelectedAsset({ syncRoute: false });
             }
@@ -1384,7 +1388,7 @@
         if (!content) {
             return;
         }
-        content.innerHTML = `<div class="knowledge-attachment-office-html">${result.value || '<p>Could not extract the content.</p>'}</div>`;
+        content.innerHTML = `<div class="knowledge-attachment-office-html">${DOMPurify.sanitize(result.value, {USE_PROFILES:{html:true}, FORBID_TAGS:['style','form','input','img'], FORBID_ATTR:['style']})}</div>`;
     }
 
     async function renderPptxAttachmentPreview(blob) {
@@ -1990,7 +1994,7 @@
 
         const editor = document.getElementById('knowledge-body-editor');
         if (editor) {
-            editor.contentEditable = editable ? 'true' : 'false';
+            if (editor.isContentEditable !== editable) editor.contentEditable = editable ? 'true' : 'false';
             editor.classList.toggle('bg-light', !editable);
         }
 
@@ -2000,7 +2004,7 @@
 
         const newButton = document.getElementById('knowledge-new-asset');
         if (newButton) {
-            newButton.disabled = !editable;
+            newButton.disabled = !readyForNewAsset || !editable;
         }
 
         const viewEditButton = document.getElementById('knowledge-view-edit');

@@ -435,6 +435,9 @@ class UserManager
         if (!$result) {
             throw new Exception('ユーザー情報のupdateに失敗しました。');
         }
+        if ($passwordChanged || array_key_exists('is_active', $userData) || isset($userData['role'])) {
+            $this->db->query('DELETE FROM app_sessions WHERE user_id=?', [$userId]);
+        }
 
         if ($departmentSelection !== null) {
             $this->syncDepartmentMemberships(

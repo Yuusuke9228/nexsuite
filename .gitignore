@@ -15,3 +15,6 @@
 *.zip
 /config/ai/*local*
 __pycache__/
+!/js/vendor/
+!/js/vendor/purify.min.js
+!/js/vendor/DOMPurify-LICENSE

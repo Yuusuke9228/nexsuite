@@ -1,7 +1,7 @@
 // Mutates the seeded DB: start a dedicated local instance, never use a live site.
 const assert = require('node:assert/strict');
 const {randomBytes} = require('node:crypto');
-const base = 'http://127.0.0.1:18763/api/api.php?type=';
+const base = (process.env.NX_TLS === 'yes' ? 'https://127.0.0.1:18764' : 'http://127.0.0.1:18763') + '/api/api.php?type=';
 let passed = 0;
 
 // Validate both HTTP status and response shape; do not log tokens or user records.
@@ -11,7 +11,7 @@ async function api(token, endpoint, body, expected = 200, method = body ? 'POST'
         body:JSON.stringify(body)
     });
     const text = await response.text();
-    assert.equal(response.status,expected,method+' '+endpoint+' '+response.status+' '+(response.ok?'':text.slice(0,120)));
+    assert.equal(response.status,expected,method+' '+endpoint.split('&')[0]+' '+response.status+' '+(response.ok?'':text.slice(0,120)));
     const data = text && JSON.parse(text);
     if (expected === 200) assert.ok(data && !data.error, endpoint);
     passed++;
@@ -82,6 +82,30 @@ async function run() {
     assert.ok((await api(admin,'skill-maps&department_id=1')).length);
     const {plan} = await api(admin,'ojt-plans',item);
     assert.ok((await api(admin,'ojt-tasks',{plan_id:plan.id,title:'Check progress'})).task.id);
+    await workflows(admin,item);
+    await api(admin,'logout',{});
+    await api(admin,'projects',undefined,401);
     console.log(passed,'HTTP checks passed');
+}
+
+// Round-trip the department CSV, approval decision and learning assignment.
+async function workflows(admin,item) {
+    const {csv} = await api(admin,'csv-template&target=departments');
+    const form = new FormData();
+    form.set('target','departments');
+    const name = 'QA-'+randomBytes(5).toString('hex');
+    form.set('file',new Blob([csv.trimEnd()+'\r\n'+name+',Demo,Operations,\r\n'],{type:'text/csv'}),'qa.csv');
+    const result = await fetch(base+'csv-import',{method:'POST',body:form,headers:{Authorization:'Bearer '+admin}});
+    assert.equal(result.status,200);
+    assert.equal((await result.json()).created_count,1);
+    passed++;
+    const {id} = await api(admin,'projects',{...item,visibility:'company',approval_required:1});
+    const route = 'approvals&id='+id+'&action=';
+    assert.equal((await api(admin,route+'submit',{})).approval_status,'pending');
+    await api(admin,'share&id='+id,{},400);
+    assert.equal((await api(admin,route+'approve',{})).approval_status,'approved');
+    const assignment = await api(admin,'learning&action=assign',{project_id:id,user_ids:[1],due_date:'2035-01-01'});
+    assert.equal(assignment.created_count,1);
+    await api(admin,'logs',{project_id:id,event_type:'complete'});
 }
 run().catch(e=>{console.error(passed,'passed before failure',e.message);process.exitCode=1});

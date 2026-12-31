@@ -1,31 +1,32 @@
 <?php
-// Run with the PHP development server on loopback and synthetic data only.
-if (PHP_SAPI !== 'cli-server') exit;
+// Only serve via the documented front controller or the loopback preview.
+if (PHP_SAPI !== 'cli-server' && PHP_SAPI !== 'fpm-fcgi') exit;
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
 header('Cache-Control: no-store');
-$path = rawurldecode(explode('?', $_SERVER['REQUEST_URI'], 2)[0]);
-if (str_contains($path, '..') || str_contains($path, '//') || str_contains($path, '\\')) {
-    http_response_code(404);
+$path = rawurldecode(explode('?', $_SERVER['NX_URI'] ?? $_SERVER['REQUEST_URI'], 2)[0]);
+if (PHP_SAPI === 'fpm-fcgi' && empty($_SERVER['NX_URI'])) {
+    http_response_code(503);
     exit;
 }
-if ($path === '/preview-logout' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    setcookie('nx_preview', '', ['expires'=>1, 'path'=>'/uploads/', 'httponly'=>true, 'samesite'=>'Strict']);
+if (str_contains($path, '..') || str_contains($path, '//') || str_contains($path, '\\')) {
+    http_response_code(404);
     exit;
 }
 if (str_starts_with($path, '/uploads/')) {
     require_once __DIR__.'/../api/config.php';
     require_once __DIR__.'/../api/Database.php';
     require_once __DIR__.'/../api/Auth.php';
+    require_once __DIR__.'/../api/SessionStore.php';
     require_once __DIR__.'/../api/AccessControl.php';
     require_once __DIR__.'/../api/KnowledgeAsset.php';
     $allowed = false;
     try {
         $db = Database::getInstance();
         $auth = new Auth($db);
-        $token = $_COOKIE['nx_preview'] ?? '';
-        if ($token && $auth->validateToken($token)) {
+        $token = $_COOKIE['nx_media'] ?? '';
+        if ($token && $auth->validateToken($token) && (new SessionStore($db->pdo()))->active($token)) {
             $uid = $auth->getUserIdFromToken($token);
             if ($uid && $db->fetchRow('SELECT id FROM users WHERE id=? AND is_active=1', [$uid])) {
                 if (preg_match('~^/uploads/project_([1-9][0-9]*)/[a-zA-Z0-9_.-]+$~D', $path, $m)) {
@@ -52,14 +53,17 @@ if (preg_match('~^/api/(api|setup)\.php$~D', $path)) {
     require dirname(__DIR__) . $path;
     return true;
 }
-if ($path === '/install.php') require dirname(__DIR__).$path;
-if (!preg_match('~^/(?:[a-z-]+\.html|(?:favicon|nexsuite-logo)\.(?:ico|svg)|(?:css|js|locales|img|content)/[a-zA-Z0-9_./-]+\.(?:js|css|svg|json|html)|docs/manuals\.png|uploads/[a-zA-Z0-9_./-]+\.(?:mp4|webm|ogg|mov|m4v|jpg|jpeg|gif|png|webp|pdf|xlsx|docx|pptx))$~D', $path) || str_contains($path, '..')) {
+if (!preg_match('~^/(?:[a-z-]+\.html|(?:favicon|nexsuite-logo)\.(?:ico|svg)|(?:css|js|locales|img|content)/[a-zA-Z0-9_./-]+\.(?:js|css|svg|json|html)|docs/manuals\.png)$~D', $path) || str_contains($path, '..')) {
     http_response_code(404);
     exit;
 }
-if ($path === '/index.html') {
-    header('Content-Type: text/html; charset=utf-8');
-    readfile(dirname(__DIR__).$path);
-    return true;
+$file = dirname(__DIR__).$path;
+if (!is_file($file) || realpath($file) !== $file) {
+    http_response_code(404);
+    exit;
 }
-return false;
+$mime = ['html'=>'text/html','css'=>'text/css','js'=>'text/javascript','json'=>'application/json',
+    'svg'=>'image/svg+xml','ico'=>'image/x-icon','png'=>'image/png'];
+header('Content-Type: '.$mime[pathinfo($file, PATHINFO_EXTENSION)]);
+readfile($file);
+return true;

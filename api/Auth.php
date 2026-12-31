@@ -123,6 +123,7 @@ class Auth {
         $expirationTime = $issuedAt + (24 * 3600); // 24時間 = 1日
 
         $payload = json_encode([
+            'jti' => bin2hex(random_bytes(16)),
             'user_id' => $userId,
             'iat' => $issuedAt,
             'exp' => $expirationTime
