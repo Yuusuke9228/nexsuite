@@ -49,6 +49,12 @@ async function run() {
         }
     }
     const item = {title:'QA example',department_id:1,default_language:'en',content_language_code:'en'};
+    // Concurrent audit writers must not fork the chain or conceal earlier issues.
+    const before = await api(admin,'audit&action=verify');
+    await Promise.all(Array.from({length:8},(_,i)=>api(admin,'plans',{...item,title:'Parallel '+i})));
+    const after = await api(admin,'audit&action=verify');
+    assert.equal(after.checked_count,before.checked_count+8);
+    assert.deepEqual(after.invalid_items,before.invalid_items);
     const project_id = 1;
     const form = new FormData();
     form.set('project_id','1');

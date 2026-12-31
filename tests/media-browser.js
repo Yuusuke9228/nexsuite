@@ -86,4 +86,9 @@ async function run(file) {
     }
 }
 assert.ok(process.argv.length > 2);
-Promise.all(process.argv.slice(2).map(run)).catch(e=>{console.error(e);process.exitCode=1});
+// Playwright's response sockets can outlive closed browsers on large range requests.
+Promise.allSettled(process.argv.slice(2).map(run)).then(results => {
+    const failed = results.filter(result=>result.status==='rejected');
+    for (const result of failed) console.error(result.reason);
+    process.exit(failed.length ? 1 : 0);
+});

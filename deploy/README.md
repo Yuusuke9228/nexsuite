@@ -24,3 +24,9 @@ caddy run --config deploy/Caddyfile
 ## 日本語
 
 架空データ専用のHTTPS検証環境です。通常の静的配信は禁止です。上記のループバックURLをインストール時に指定し、専用ユーザー・専用DBで実行してください。更新前には書き込みを止め、DB、アップロード、設定、インストールロック、コードを同じ時点で保全します。復旧先のDB接続先を切り替え、セッション失効と秘密情報の更新後に権限と動画再生を確認します。正式運用前の未検証項目は [検証記録](../docs/validation.md) を参照してください。
+
+## Optional isolated codec profile
+
+For the Ubuntu 22.04 CI profile install bubblewrap and ffmpeg and verify both commands in the media CI job as the PHP worker account. Set `define('MEDIA_SANDBOX', true);` in the private configuration to run Media.php proxy encoding and duration probing through deploy/media-worker.sh. No fallback to unrestricted conversion is attempted in this mode. Test with the actual host policy before enabling. Ubuntu 24.04 runner policy blocked namespace creation in our test; do not weaken host protections. Keep secrets out of /usr. This is not isolation for OCR, speech recognition or other external commands.
+
+Set MEDIA_RESERVE_BYTES for chunk receipt and assembly (default 256 MiB). The check does not reserve space atomically. Budget for concurrent parts, outputs and proxies. Share links grant one hour of project-scoped access to registered media via HttpOnly cookies. Reload the valid share to renew. Each new request checks revocation, expiry, publication and approval; already delivered bytes cannot be revoked.
