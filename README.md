@@ -45,6 +45,10 @@ Open [the English UI](http://127.0.0.1:18761/index.html?lang=en) and sign in as 
 
 Installation builds [the schema](sql/schema.sql), applies [migrations](sql/migrations) and creates local configuration and a lock. Never commit those files. Demo data requires empty departments and projects. If installation fails partway, inspect the CLI error and retry in a fresh checkout and empty database, not by rerunning SQL over existing data.
 
+## Development branch
+
+The tagged alpha above predates the large-media migration. On the development branch use 64-bit PHP with fileinfo. Stop active uploads before upgrading: old partial transfers must restart. Run the migration before accepting uploads. Reserve room for the parts, the assembled file, temporary files and editing proxies. See [validation and limitations](docs/validation.md).
+
 ## Upgrades and recovery
 
 Stop writes. Back up the entire database, uploads, api/config.local.php and installed.lock outside the checkout. Verify restoration in isolation. Review release notes, switch to the target tag and run `php scripts/manage.php migrate` once. Check sign-in, access boundaries and media playback before resuming. MariaDB DDL can commit implicitly. Roll back by restoring the matching code, database and files together. No upgrade from private forks has been certified.

@@ -30,8 +30,13 @@ jobs:
           DB_HOST: 127.0.0.1
           DB_USER: nexsuite
           DB_PASS: ci-disposable
-          APP_URL: http://127.0.0.1:18761
+          APP_URL: http://127.0.0.1:18763
         run: |
-          ADMIN_PASSWORD="$(openssl rand -hex 24)" php scripts/manage.php install
+          DEMO_PASSWORD="$(openssl rand -hex 24)"
+          ADMIN_PASSWORD="$DEMO_PASSWORD" php scripts/manage.php install
           php scripts/manage.php migrate
           php scripts/manage.php demo
+          php -S 127.0.0.1:18763 scripts/preview.php > "$RUNNER_TEMP/preview.log" 2>&1 &
+          trap 'kill "$!"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:18763/api/setup.php?action=status
+          DISPOSABLE_DB=yes DEMO_PASSWORD="$DEMO_PASSWORD" node tests/acceptance.js

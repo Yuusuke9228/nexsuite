@@ -36,7 +36,7 @@ class AppConfig
 
         // ファイルUpload設定
         self::defineConstant('UPLOAD_DIR', dirname(__DIR__) . '/uploads/');
-        self::defineConstant('UPLOAD_TMP_DIR', rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'video-manual-app-chunks' . DIRECTORY_SEPARATOR);
+        self::defineConstant('UPLOAD_TMP_DIR', dirname(__DIR__) . '/uploads/.chunks/');
         self::defineConstant('MAX_FILE_SIZE', 4 * 1024 * 1024 * 1024);
         self::defineConstant('UPLOAD_CHUNK_SIZE', 8 * 1024 * 1024);
         self::defineConstant('UPLOAD_CHUNK_TTL', 24 * 60 * 60);
@@ -85,7 +85,7 @@ class AppConfig
 
         @mkdir(dirname(__DIR__) . '/logs', 0755, true);
         @mkdir(dirname(__DIR__) . '/uploads', 0755, true);
-        @mkdir(UPLOAD_TMP_DIR, 0755, true);
+        @mkdir(UPLOAD_TMP_DIR, 0700, true);
 
         ini_set('session.cookie_httponly', '1');
         ini_set('session.use_only_cookies', '1');

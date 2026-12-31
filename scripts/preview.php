@@ -43,6 +43,9 @@ if (str_starts_with($path, '/uploads/')) {
         http_response_code(404);
         exit;
     }
+    require_once __DIR__.'/../api/MediaStream.php';
+    MediaStream::send($path);
+    return true;
 }
 if ($path === '/') $path = '/index.html';
 if (preg_match('~^/api/(api|setup)\.php$~D', $path)) {
