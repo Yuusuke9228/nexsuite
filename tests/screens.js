@@ -28,8 +28,23 @@ async function check(engine, mobile) {
             if (name==='dashboard') assert.equal(await page.isVisible('#system-settings-container'),false);
             console.log(engine.name(),name);
         }
-        await page.locator('.edit-project').first().click();
+        const projectId = await page.locator('.edit-project').first().getAttribute('data-id');
+        const edit = page.locator('.edit-project[data-id="'+projectId+'"]');
+        await edit.click();
         await page.waitForSelector('#project-editor-container');
+        const manual = page.locator('#project-detailed-description-editor');
+        const sample = 'QA 手順 ' + Date.now();
+        await page.waitForFunction(()=>document.getElementById('project-title')?.value);
+        await manual.fill(sample);
+        await page.fill('#project-description','Training example');
+        const updated = page.waitForResponse(r=>r.url().includes('type=projects') && r.request().method()==='PUT');
+        await page.click('#btn-save-project');
+        assert.equal((await updated).status(),200);
+        await page.goto(host+'/index.html?lang=en&screen=projects',{waitUntil:'domcontentloaded',timeout:40000});
+        await edit.click();
+        await page.waitForFunction(value=>document.getElementById('project-detailed-description-editor')?.innerText.includes(value),sample);
+        assert.equal(await page.inputValue('#project-description'),'Training example');
+        console.log(engine.name(),'manual persisted');
         // Delay the initial list: route restoration must not reset an early draft.
         await page.route('**/api/api.php?type=knowledge*', async route => {
             await new Promise(resolve => setTimeout(resolve, 600));
@@ -49,6 +64,18 @@ async function check(engine, mobile) {
         }
         await page.waitForTimeout(400);
         assert.equal((await body.innerText()).trim(),'検査手順A','Rich text: '+await body.innerHTML());
+        await page.fill('#knowledge-title',sample);
+        await page.selectOption('#knowledge-visibility','private');
+        const created = page.waitForResponse(r=>r.url().includes('type=knowledge') && r.request().method()==='POST');
+        await page.click('#knowledge-save-btn');
+        const result = await created;
+        assert.equal(result.status(),200);
+        const asset = await result.json();
+        assert.ok(asset.id);
+        await page.goto(host+'/knowledge.html?lang=en&mode=edit&asset='+asset.id,{waitUntil:'domcontentloaded'});
+        await body.waitFor({state:'visible'});
+        assert.equal((await body.innerText()).trim(),'検査手順A');
+        assert.equal(await page.inputValue('#knowledge-title'),sample);
         assert.deepEqual(failures,[]);
         console.log(engine.name(),'editor OK');
     } finally {

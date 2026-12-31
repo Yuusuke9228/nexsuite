@@ -1,11 +1,11 @@
 // Exercise the actual browser uploader against a disposable, seeded local database.
-const { chromium, request } = require('playwright');
+const { chromium } = require('playwright');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const tls = process.env.NX_TLS === 'yes';
 const origin = tls ? 'https://127.0.0.1:18764' : 'http://127.0.0.1:18763';
-const file = process.argv[2];
+assert.equal(process.env.DISPOSABLE_DB,'yes');
 
 // Hash incrementally so testing multi-GiB files does not exhaust memory.
 async function checksum(path) {
@@ -15,10 +15,11 @@ async function checksum(path) {
 }
 
 // Interrupt after three acknowledged chunks, reload, resume and check range playback.
-async function run() {
+async function run(file) {
+    assert.ok(file);
     const size = fs.statSync(file).size;
     const browser = await chromium.launch({channel: process.env.CHROME_CHANNEL || undefined});
-    const guest = await request.newContext({ignoreHTTPSErrors:tls});
+    const guest = await browser.newContext({ignoreHTTPSErrors:tls});
     try {
         const page = await browser.newPage({ignoreHTTPSErrors:tls});
         const login = await page.request.post(origin + '/api/api.php?type=login', {
@@ -59,7 +60,7 @@ async function run() {
             assert.equal(await checksum('.'+media.file_path),await checksum(file));
             console.log('SHA-256 matched');
             const url = origin + media.file_path;
-            assert.equal((await guest.get(url)).status(),404);
+            assert.equal((await guest.request.get(url,{headers:{Range:"bytes=0-31"}})).status(),404);
             const range = await page.request.get(url,{headers:{Range:'bytes=1048576-1049599'}});
             assert.equal(range.status(),206);
             assert.equal((await range.body()).length,1024);
@@ -74,14 +75,21 @@ async function run() {
                 await video.play();
                 await new Promise(resolve => video.requestVideoFrameCallback(resolve));
                 video.pause();
-                return video.currentTime;
+                const time = video.currentTime;
+                video.removeAttribute('src');
+                video.load();
+                return time;
             },url);
             assert.ok(playback >= 1190);
             console.log('Decoded at',playback);
         }
     } finally {
         await browser.close();
-        await guest.dispose();
+        console.log('Browser closed');
     }
 }
-run().catch(e=>{console.error(e);process.exitCode=1});
+assert.ok(process.argv.length > 2);
+Promise.all(process.argv.slice(2).map(run)).catch(error=>{
+    console.error(error);
+    process.exitCode=1;
+});

@@ -80,6 +80,20 @@ class AuditTrail
 
     public function logHttpMutation($entry)
     {
+        // Serialize tail read and append across PHP workers sharing this database.
+        $lock = $this->db->fetchRow("SELECT GET_LOCK(CONCAT('nx-audit:', DATABASE()), 5) AS acquired");
+        if ((int)($lock['acquired'] ?? 0) !== 1) {
+            throw new RuntimeException('Audit log lock unavailable.');
+        }
+        try {
+            return $this->appendMutation($entry);
+        } finally {
+            $this->db->fetchRow("SELECT RELEASE_LOCK(CONCAT('nx-audit:', DATABASE()))");
+        }
+    }
+
+    private function appendMutation($entry)
+    {
         $requestJson = $this->encodeJson($entry['request_body'] ?? null);
         $responseJson = $this->encodeJson($entry['response_body'] ?? null);
         $actorUserId = isset($entry['actor_user_id']) && $entry['actor_user_id'] ? intval($entry['actor_user_id']) : null;

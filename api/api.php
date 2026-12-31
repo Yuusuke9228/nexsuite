@@ -98,10 +98,8 @@ try {
 
     // Require authentication except for the explicitly public endpoints.
     $auth = new Auth($db);
-    $auditTrail = new AuditTrail($db);
-    if ($resourceType !== 'media' || !in_array($action, ['chunk', 'status'], true)) {
-        $enterpriseIdentityBootstrap = new EnterpriseIdentity($db);
-        $approvalBootstrap = new ApprovalFlow($db);
+    if ($resourceType === 'audit' || in_array($_SERVER['REQUEST_METHOD'], ['POST','PUT','PATCH','DELETE'], true)) {
+        $auditTrail = new AuditTrail($db);
     }
 } catch (Exception $e) {
     http_response_code(500);
@@ -1056,6 +1054,11 @@ try {
             if ($_SERVER['REQUEST_METHOD'] === 'GET' && $resourceId) {
                 // View via a shared link without authentication.
                 $result = $project->getSharedProject($resourceId, $languageCode);
+                $pid = (int)$result['id'];
+                setcookie('nx_share_'.$pid, $resourceId, [
+                    'path'=>"/uploads/project_{$pid}/", 'secure'=>(bool)SESSION_COOKIE_SECURE,
+                    'httponly'=>true, 'samesite'=>'Strict', 'expires'=>time()+3600
+                ]);
                 echo json_encode($result);
             } else if ($_SERVER['REQUEST_METHOD'] === 'POST' && $resourceId) {
                 // Create a shared link.
@@ -1169,7 +1172,7 @@ try {
             break;
     }
 } catch (Exception $e) {
-    http_response_code(400);
+    http_response_code($e instanceof MediaStorageFull ? 507 : 400);
     echo json_encode(
         ['error' => $translator->translate($e instanceof PDOException ? 'Database error' : $e->getMessage())],
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES

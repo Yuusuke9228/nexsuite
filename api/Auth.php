@@ -9,16 +9,6 @@ class Auth {
      */
     public function __construct($db) {
         $this->db = $db;
-        $this->ensureSchema();
-    }
-
-    private function ensureSchema()
-    {
-        $hasIsActive = $this->db->fetchRow("SHOW COLUMNS FROM users LIKE 'is_active'");
-        if (!$hasIsActive) {
-            $this->db->query("ALTER TABLE users ADD COLUMN is_active TINYINT(1) NOT NULL DEFAULT 1 AFTER role");
-            $this->db->query("ALTER TABLE users ADD INDEX idx_users_is_active (is_active)");
-        }
     }
     
     /**

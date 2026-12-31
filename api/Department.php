@@ -11,37 +11,6 @@ class Department
     public function __construct($db)
     {
         $this->db = $db;
-        $this->ensureSchema();
-    }
-
-    private function ensureSchema()
-    {
-        if (!class_exists('ApprovalFlow')) {
-            require_once __DIR__ . '/ApprovalFlow.php';
-        }
-        new ApprovalFlow($this->db);
-
-        $hasParent = $this->db->fetchRow("SHOW COLUMNS FROM departments LIKE 'parent_id'");
-        if (!$hasParent) {
-            $this->db->query("ALTER TABLE departments ADD COLUMN parent_id INT NULL AFTER description");
-            $this->db->query("ALTER TABLE departments ADD INDEX idx_departments_parent_id (parent_id)");
-        }
-
-        $hasRoute = $this->db->fetchRow("SHOW COLUMNS FROM departments LIKE 'approval_route_id'");
-        if (!$hasRoute) {
-            $this->db->query("ALTER TABLE departments ADD COLUMN approval_route_id INT NULL AFTER parent_id");
-        }
-
-        $idxRoute = $this->db->fetchRow("
-            SELECT COUNT(*) AS cnt
-            FROM information_schema.statistics
-            WHERE table_schema = DATABASE()
-              AND table_name = 'departments'
-              AND index_name = 'idx_departments_approval_route_id'
-        ");
-        if (!$idxRoute || intval($idxRoute['cnt']) === 0) {
-            $this->db->query("CREATE INDEX IF NOT EXISTS idx_departments_approval_route_id ON departments(approval_route_id)");
-        }
     }
 
     private function assertNoCircularParent($departmentId, $parentId)
