@@ -75,20 +75,21 @@ async function run(file) {
                 await video.play();
                 await new Promise(resolve => video.requestVideoFrameCallback(resolve));
                 video.pause();
-                return video.currentTime;
+                const time = video.currentTime;
+                video.removeAttribute('src');
+                video.load();
+                return time;
             },url);
             assert.ok(playback >= 1190);
             console.log('Decoded at',playback);
         }
     } finally {
         await browser.close();
-
+        console.log('Browser closed');
     }
 }
 assert.ok(process.argv.length > 2);
-// Playwright's response sockets can outlive closed browsers on large range requests.
-Promise.allSettled(process.argv.slice(2).map(run)).then(results => {
-    const failed = results.filter(result=>result.status==='rejected');
-    for (const result of failed) console.error(result.reason);
-    process.exit(failed.length ? 1 : 0);
+Promise.all(process.argv.slice(2).map(run)).catch(error=>{
+    console.error(error);
+    process.exitCode=1;
 });
