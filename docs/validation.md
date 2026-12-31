@@ -6,8 +6,8 @@
 
 Caddy to PHP-FPM, private MariaDB, synthetic data. Run the tests below separately on an isolated seeded installation with DISPOSABLE_DB=yes, NX_TLS=yes, NODE_EXTRA_CA_CERTS pointing to the test CA and DEMO_PASSWORD injected privately.
 
-- node tests/acceptance.js: 77 HTTP checks, including department CSV import, approval, blocking pending shares, learning assignment and logout revocation.
-- node tests/screens.js chromium and node tests/screens.js webkit: navigation, dashboard separation, opening the manual editor and typing Japanese and ASCII into a new knowledge draft. WebKit used a narrow viewport, not physical hardware.
+- node tests/acceptance.js: 89 HTTP checks, including department CSV import, approval, blocking pending shares, learning assignment, two-item skill progress bulk save, OJT task progress readback and logout revocation.
+- node tests/screens.js chromium and node tests/screens.js webkit: navigation, dashboard separation, opening the manual editor and typing Japanese and ASCII into a new knowledge draft. WebKit used a narrow viewport, not physical hardware. CI also runs the screen test on Firefox over loopback HTTP.
 - CHROME_CHANNEL=chrome node tests/media-browser.js /path/to/test.mp4: 2,399,786,960 bytes, 1,200 seconds, interrupted after three chunks, resumed with 287 total acknowledged requests, SHA-256 matched, anonymous 404, authenticated 206 and Chrome decoded at 1190.0201 seconds.
 - node tests/integrations.js /path/to/speech.mp4: local faster-whisper recognized “Inspect the package. Check the label. Record the result.” Tesseract indexed a synthetic PNG found by a word absent from its parent article. Requires server-configured local tools, English language data and Chrome. Also checked four nonpublic file paths.
 - Restored a disposable dump into a second schema (61 tables in each), checked subtitle and OCR records, and compared extracted uploads recursively. Not a full disaster recovery exercise.

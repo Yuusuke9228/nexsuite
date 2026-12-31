@@ -80,6 +80,17 @@ async function run() {
     const maps = await api(admin,'skill-maps&department_id=1');
     if (!maps.length) await api(admin,'skill-maps',{...item,version_month:'2026-10'});
     assert.ok((await api(admin,'skill-maps&department_id=1')).length);
+    const {map} = await api(admin,'skill-maps',{title:'QA map',department_id:2,version_month:new Date().toISOString().slice(0,7)});
+    const mapUrl = 'skill-maps&id='+map.id;
+    const {categories} = await api(admin,mapUrl+'&action=items',{categories:[
+        {name:'Inspection',items:['Visual','Measure'].map(name=>({name,difficulty:2,target_count:3}))}
+    ]});
+    const {members} = await api(admin,mapUrl);
+    assert.ok(members.length);
+    const entries = categories[0].items.map(row=>({skill_item_id:row.id,user_id:members[0].user_id || members[0].id,acquired_count:2}));
+    assert.equal(entries.length,2);
+    assert.equal((await api(admin,'skill-progress&action=bulk',{entries})).updated_count,2);
+    await api(admin,mapUrl,undefined,200,'DELETE');
     const {plan} = await api(admin,'ojt-plans',item);
     assert.ok((await api(admin,'ojt-tasks',{plan_id:plan.id,title:'Check progress'})).task.id);
     await workflows(admin,item);
@@ -90,6 +101,17 @@ async function run() {
 
 // Round-trip the department CSV, approval decision and learning assignment.
 async function workflows(admin,item) {
+    const {plan} = await api(admin,'ojt-plans',{title:'Orientation',department_id:1});
+    const {task} = await api(admin,'ojt-tasks',{plan_id:plan.id,title:'Inspect'});
+    const endpoint = 'ojt-tasks&id='+task.id;
+    await api(admin,endpoint,{progress:75,status:'in_progress'},200,'PUT');
+    const list = 'ojt-tasks&plan_id='+plan.id;
+    const saved = (await api(admin,list)).tasks.find(row=>row.id===task.id);
+    assert.equal(Number(saved.progress),75);
+    assert.equal(saved.status,'in_progress');
+    await api(admin,endpoint,undefined,200,'DELETE');
+    assert.equal((await api(admin,list)).tasks.length,0);
+    await api(admin,'ojt-plans&id='+plan.id,undefined,200,'DELETE');
     const {csv} = await api(admin,'csv-template&target=departments');
     const form = new FormData();
     form.set('target','departments');
