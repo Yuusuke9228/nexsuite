@@ -66,6 +66,8 @@ async function run(file) {
             assert.equal((await range.body()).length,1024);
             assert.equal(range.headers()['content-range'],'bytes 1048576-1049599/'+size);
             console.log('Anonymous denied, range OK');
+            // Stop interception before Chrome streams multi-gigabyte range responses.
+            await page.unrouteAll();
             const playback = await page.evaluate(async src => {
                 const video = document.createElement('video');
                 video.muted = true;
@@ -84,6 +86,7 @@ async function run(file) {
             console.log('Decoded at',playback);
         }
     } finally {
+        await Promise.all(browser.contexts().map(context => context.close()));
         await browser.close();
         console.log('Browser closed');
     }
